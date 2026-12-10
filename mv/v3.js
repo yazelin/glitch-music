@@ -54,7 +54,7 @@ async function drawShot(ctx, s, t, slot) {
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   const p = clamp((t - s.t0) / Math.max(0.5, s.t1 - s.t0), 0, 1);
   if (s.clip) {
-    const v = await clipFrame(slot, s.clip, (t - s.t0) * (s.speed || 1) + 0.05);
+    const v = await clipFrame(slot, s.clip, (t - s.t0) * (s.speed || 1) + 0.05 + (s.off || 0));
     const sc = Math.max(1920 / v.videoWidth, 1080 / v.videoHeight) * 1.01;
     ctx.drawImage(v, (1920 - v.videoWidth * sc) / 2, (1080 - v.videoHeight * sc) / 2, v.videoWidth * sc, v.videoHeight * sc);
   } else {
@@ -277,7 +277,7 @@ function kinetic(t, s, cur, k) {
   const key = k + (left ? 'L' : 'R');
   if (kinKey !== key) {
     kinKey = key; K.innerHTML = '';
-    const rows = bug ? cur.text.split('，').map((r, i, a) => r + (i < a.length - 1 ? '，' : '')) : wrap(cur.text, 8);
+    const rows = bug ? cur.text.split('，').map((r, i, a) => r + (i < a.length - 1 ? '，' : '')) : (cam ? wrap(cur.text, 8) : chunk(cur.text, 5));   // H3 鏡人多在畫面中央：一行最多 5 字，留在左側不壓到臉
     let n = 0;
     rows.forEach((r, ri) => {
       const row = document.createElement('div'); row.className = 'row';
@@ -300,6 +300,11 @@ function kinetic(t, s, cur, k) {
     sp.style.color = [pal[0], pal[1], '#ffffff', '#6fffc8'][(i + k) % 4];
     sp.style.textShadow = `0 0 24px rgba(${pal[2]},.95),0 7px 0 rgba(18,10,36,.85)`;
   }
+}
+function chunk(text, n) {
+  const out = []; let s = text;
+  while (s.length > n) { let c = n; const p = s.slice(0, n + 1).search(/[，、…][^，、…]*$/); if (p >= 2) c = p + 1; out.push(s.slice(0, c)); s = s.slice(c).replace(/^…+/, ''); }
+  if (s) out.push(s); return out;
 }
 function wrap(text, n) {
   if (text.length <= n + 2) return [text];

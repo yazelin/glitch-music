@@ -57,13 +57,17 @@ for l in L:
 FRAMES = {'wide': (0.82, 1160, 465), 'mid': (1.0, 1190, 330), 'close': (1.75, 1080, 430), 'closeL': (1.65, 760, 420), 'midL': (1.05, 720, 345),
           'xclose': (2.3, 960, 470)}
 snap = lambda t: min(B, key=lambda b: abs(b - t)) if min(abs(b - t) for b in B) < 0.2 else t
-shots, cams, clips = [], [], {}
+shots, cams, clips, uses = [], [], {}, {}
 for s in TL:
     o = dict(id=s['id'], t0=s['t0'], t1=s['t1'], kind=s['kind'], zone=s['zone'], tx=s['tx'], sec=s['sec'])
     if s['kind'] == 'h3':
         key = s['frame'] if s['frame'].startswith('d') else s['id']
         o.update(key=key, img=art(s['frame']), speed=s.get('speed', 1.0))
         if (MV / 'clips' / f'{key}.mp4').exists(): o['clip'] = f'clips/{key}.mp4'
+        # 同一段舞蹈片段被多個鏡頭用到時，每次往後取一段，避免重複同一個動作（片段約 4.4 秒）
+        n = uses.get(key, 0); uses[key] = n + 1
+        span = (s['t1'] - s['t0']) * s.get('speed', 1.0)
+        o['off'] = round(min(1.3 * n, max(0.0, 4.3 - span)), 2) if key.startswith('d') else 0.0
     else:
         o['theme'] = s['theme']
         # 景別：字幕在左＝臉放右；在右＝臉放左；大字口白＝中景與全景輪替；其他依句子輪替近景

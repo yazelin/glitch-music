@@ -57,11 +57,12 @@ DANCE = {
     '7': 'Glitch spins around once on the spot and freezes on the beat on tiptoe with both arms raised in a V, peace signs on both hands, hair still swinging.',
     '9': 'Glitch leans toward the camera and reaches one open hand out, palm up as an invitation, with a warm hopeful smile.',
 }
+GROOVE = ' She dances to the beat with her whole body the entire time: her shoulders and hips sway from side to side and she bounces lightly on her knees, like an idol dancing on stage.'
 BIG = ' The movement is bigger and faster, full of energy.'
 
 
 def dance(id, t0, t1, k, suf, sec, zone, tx='cut', tech='T7'):
-    h3(id, t0, t1, f'd{k}{suf}', DANCE[k] + (BIG if suf == 'k' else ''), zone, tx, sec, cam=STILL if k in '17' else 'The camera holds a medium shot and pushes in slightly on the beat.', tech=tech)
+    h3(id, t0, t1, f'd{k}{suf}', DANCE[k] + GROOVE + (BIG if suf == 'k' else ''), zone, tx, sec, cam=STILL if k in '17' else 'The camera holds a medium shot and pushes in slightly on the beat.', tech=tech)
 
 
 def bursts(prefix, t0, t1, suf, sec):

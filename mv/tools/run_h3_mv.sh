@@ -7,7 +7,7 @@ LIST=$(realpath "$1"); WF=~/vendor/shanshiba-workflow-colab; LOG=$(dirname "$LIS
 ROUNDS=${ROUNDS:-6}; GPUS=${GPUS:-"G4 H100 A100 L4"}
 cd "$WF"
 cleanup() {
-  python3 cloud/colab_h3.py --name h3mv stop >/dev/null 2>&1
+  python3 cloud/colab_h3.py --name ${SESSION:-h3mv} stop >/dev/null 2>&1
   echo "[關機] 完成；帳號狀態：$(colab usage 2>&1 | grep -E 'balance|rate|Active' | tr '\n' ' ')" | tee -a "$LOG"
 }
 trap cleanup EXIT INT TERM
@@ -17,15 +17,15 @@ got=""
 for r in $(seq 1 "$ROUNDS"); do
   for g in $GPUS; do
     inst=1; [ "$g" = G4 ] && inst=2
-    if python3 cloud/colab_h3.py --name h3mv start --gpu "$g" --instances "$inst" --h3-only >>"$LOG" 2>&1; then got=$g; break 2; fi
+    if python3 cloud/colab_h3.py --name ${SESSION:-h3mv} start --gpu "$g" --instances "$inst" --h3-only >>"$LOG" 2>&1; then got=$g; break 2; fi
     echo "[第 $r 輪] $g 分不到" | tee -a "$LOG"
-    python3 cloud/colab_h3.py --name h3mv stop >/dev/null 2>&1
+    python3 cloud/colab_h3.py --name ${SESSION:-h3mv} stop >/dev/null 2>&1
   done
   [ "$r" -lt "$ROUNDS" ] && { echo "[等待] 10 分鐘後再試" | tee -a "$LOG"; sleep 600; }
 done
 if [ -z "$got" ]; then echo "[失敗] 所有 GPU 都分不到" | tee -a "$LOG"; exit 2; fi
 echo "[$got] 開到了，整批在這台跑" | tee -a "$LOG"
 inst=1; [ "$got" = G4 ] && inst=2
-python3 cloud/colab_h3.py --name h3mv batch --gpu "$got" --instances "$inst" --h3-only "${SPECS[@]}" >>"$LOG" 2>&1
+python3 cloud/colab_h3.py --name ${SESSION:-h3mv} batch --gpu "$got" --instances "$inst" --h3-only "${SPECS[@]}" >>"$LOG" 2>&1
 ok=$(for s in "${SPECS[@]}"; do [ -s "$(dirname "$s")/clip.mp4" ] && echo y; done | wc -l)
 echo "[結束] $(date) 成品 $ok / ${#SPECS[@]}" | tee -a "$LOG"
