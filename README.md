@@ -35,6 +35,39 @@
 - iOS 加入主畫面（standalone）：歷史上有鎖屏暫停災情，需真機驗證；本站已避開
   最大地雷（背景掛起的 AudioContext 讓聲音跟著斷），iOS 一律不把音訊接進 Web Audio。
 
+## MV（〈格莉奇 4KB〉16:9）
+
+成片不進 git（`mv/glitch-4kb-mv-16x9.mp4`，1920×1080、30fps、H.264＋AAC）。進 git 的是分鏡、腳本與縮小的插圖 WebP，照下面重出：
+
+| 檔案 | 用途 |
+| --- | --- |
+| `mv/storyboard.json` | 分鏡表：每鏡的秒數、歌詞、畫面內容、推鏡方向、產圖提示詞；`kind=rig` 是骨架演唱鏡 |
+| `mv/style-lock.txt` | 每張插圖固定接在提示詞前面的畫風與角色規格（含臉頰標記、背帶的畫面方位） |
+| `mv/lyrics.lrc` | MV 專用字幕時間軸。用 whisper 逐字時間戳重對過，副歌二、最後副歌、主歌二比站上 `tracks.json` 的 LRC 準 |
+| `mv/rig_cues.json` | 副歌骨架的表情、歪頭、眨眼、揮手時間點 |
+| `mv/art/*.webp` | 選定插圖（1920×1080）。原圖在 `mv/art/raw/`，不進 git |
+
+```bash
+# 1. 人聲分離（嘴型只吃人聲；原曲是混音）
+python3 -m venv --system-site-packages /tmp/dmx && /tmp/dmx/bin/pip install demucs
+/tmp/dmx/bin/python -m demucs --two-stems=vocals -n htdemucs -o /tmp/sep audio/glitch-4kb.mp3
+python3 mv/tools/vocal_env.py /tmp/sep/htdemucs/glitch-4kb/vocals.wav    # → mv/build/env.json，間奏低於門檻嘴巴閉上
+
+# 2. 插圖（一律走 .11 codex-image，帶三視圖＋骨架正面兩張參考圖；重產加 --take b，從提示詞重產）
+python3 mv/tools/gen11.py s01 s02 … --parallel 3                          # → mv/art/raw/<id>.png
+#    選用哪一版寫在 storyboard 該鏡的 take 欄
+
+# 3. 骨架逐格渲染（要先在 ~/glitch-2d 起 python3 -m http.server 8790）
+for s in c1 c2 c3; do node mv/tools/rig_render.cjs $s; done             # → mv/build/rig/<段>/，約 2.4 GB
+
+# 4. 合成（要先在 repo 根目錄起 python3 -m http.server 8792）
+python3 mv/build.py                                                        # → mv/build/data.js、mv/art/*.webp
+node mv/tools/render.cjs                                                   # → mv/glitch-4kb-mv-16x9.mp4，約 30 分鐘
+node mv/tools/render.cjs 28 40                                             # 只出一段預覽
+```
+
+音訊直接用原曲轉 AAC，不做濾波（原曲 -13.5 LUFS、峰值 -2.6 dBTP）。總覽圖 `mv/contact-sheet.webp`，上傳用的標題、說明、標籤在 `mv/youtube.md`，縮圖 `mv/thumbnail.jpg` 由 `mv/tools/thumbnail.py` 合成。
+
 ## 開發
 
 純 HTML/CSS/JS，無框架、無建置步驟。

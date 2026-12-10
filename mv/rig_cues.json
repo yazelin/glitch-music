@@ -1,0 +1,371 @@
+{
+ "_說明": "骨架演唱的表情。每段 from/to 秒、skip 是插圖蓋住的區間（照樣推時間、不截圖）。cue：expr 表情（neutral/happy/curious/sleepy/shy）、params 骨架參數（headZ 歪頭 -1～1、headX 頭左右）、blink 眨眼、wave 揮手。時間對齊 mv/lyrics.lrc。口白「忘記你喔？」害羞歪頭，「逼——嗶！」眨眼往另一邊歪，副歌兩次「逼——嗶」各眨一次眼左右歪。",
+ "c1": {
+  "from": 28.0,
+  "to": 60.5,
+  "skip": [
+   [
+    53.09,
+    55.43
+   ]
+  ],
+  "cues": [
+   {
+    "t": 28.07,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 28.42,
+    "wave": true
+   },
+   {
+    "t": 32.11,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 35.75,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 39.07,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 42.25,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 44.15,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 44.6,
+    "blink": true
+   },
+   {
+    "t": 44.9,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 48.27,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 49.41,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 51.65,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 52.199999999999996,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 52.75,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 53.09,
+    "expr": "curious"
+   },
+   {
+    "t": 55.43,
+    "expr": "happy"
+   },
+   {
+    "t": 57.3,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   },
+   {
+    "t": 59.8,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   }
+  ]
+ },
+ "c2": {
+  "from": 103.6,
+  "to": 134.77,
+  "skip": [
+   [
+    124.1,
+    127.47
+   ]
+  ],
+  "cues": [
+   {
+    "t": 103.61,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 103.96,
+    "wave": true
+   },
+   {
+    "t": 107.81,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 111.43,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 114.73,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 117.93,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 119.81,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 120.26,
+    "blink": true
+   },
+   {
+    "t": 120.85,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 124.1,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 125.25,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 127.47,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 128.02,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 128.57,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 128.95,
+    "expr": "curious"
+   },
+   {
+    "t": 131.17,
+    "expr": "happy"
+   },
+   {
+    "t": 132.55,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   }
+  ]
+ },
+ "c3": {
+  "from": 153.0,
+  "to": 186.31,
+  "skip": [],
+  "cues": [
+   {
+    "t": 153.0,
+    "expr": "neutral"
+   },
+   {
+    "t": 155.5,
+    "expr": "happy"
+   },
+   {
+    "t": 157.25,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 157.60000000000002,
+    "wave": true
+   },
+   {
+    "t": 161.33,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 164.97,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 168.33,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 171.47,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 173.31,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 173.76,
+    "blink": true
+   },
+   {
+    "t": 174.1,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 177.25,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 178.69,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 181.13,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 181.68,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 182.23,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 182.39,
+    "expr": "curious"
+   },
+   {
+    "t": 184.61,
+    "expr": "happy"
+   },
+   {
+    "t": 186.31,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   }
+  ]
+ }
+}

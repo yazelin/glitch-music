@@ -1,0 +1,5 @@
+# MV 大檔：原圖、骨架影格、預覽與成片不進 git（只提交分鏡、腳本、縮小的 WebP）
+mv/art/raw/
+mv/build/
+mv/*.mp4
+mv/thumbnail.png
