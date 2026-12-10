@@ -11,6 +11,18 @@ MV = Path(__file__).resolve().parents[1]
 W, H = 1344, 768
 SB = {s['id']: s for s in json.load(open(MV / 'storyboard.json'))['shots'] + json.load(open(MV / 'storyboard.json')).get('backgrounds', [])}
 SHOTS = {s['id']: s for s in json.load(open(MV / 'anime_shots.json'))['shots']}
+SB.update({f['id']: f for f in json.load(open(MV / 'storyboard.json')).get('v3_frames', [])})
+# v3 時間軸的 H3 鏡：同一張舞蹈首幀（d*）只生一組，剪接時不同鏡取同一段的不同位置
+for t in json.load(open(MV / 'timeline_v3.json'))['shots']:
+    if t['kind'] != 'h3': continue
+    key = t['frame'] if t['frame'].startswith('d') else t['id']
+    dur = max(t['t1'] - t['t0'] + 0.6, 4.0) / t.get('speed', 1.0)
+    if key in SHOTS: SHOTS[key]['dur'] = max(SHOTS[key]['dur'], dur); continue
+    SHOTS[key] = {'id': key, 'frame': t['frame'], 'dur': round(dur, 2), 'seeds': [11, 12, 13] if key.startswith('d') else [11, 12],
+                  'sing': (t['t0'] - 0.1) if t.get('sing') else None, 'camera': t['cam'],
+                  'action': 'Starting from <Picture 1>, ' + t['move'][0].lower() + t['move'][1:] +
+                            (' She sings with a bright smile, her mouth moving naturally with the soundtrack, eyes looking into the camera.' if t.get('sing') else
+                             ' Her hair and the tips of her cat-ear antennas move naturally with her motion.')}
 VOCALS = os.environ.get('VOCALS', '/tmp/claude-1000/s/765037284324/scratchpad/sep/htdemucs/glitch-4kb/vocals.wav')
 STYLE = ("a modern Japanese TV-anime music video: clean cel shading with soft airbrushed gradients, thin dark-violet line art, soft bloom, "
          "pastel colors with neon purple, cyber pink, mint and cyan accents, smooth high-quality key animation that keeps the exact drawing style, "
@@ -38,6 +50,7 @@ def first_frame(src, dst):
 
 
 batch, ids = sys.argv[1], sys.argv[2:]
+if ids == ['all']: ids = [k for k in SHOTS if not k.startswith('t_')]
 out = []
 for sid in ids:
     s = SHOTS[sid]
