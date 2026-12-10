@@ -44,7 +44,8 @@
 | `mv/storyboard.json` | 分鏡表：每鏡的秒數、歌詞、畫面內容、推鏡方向、產圖提示詞；`kind=rig` 是骨架演唱鏡 |
 | `mv/style-lock.txt` | 每張插圖固定接在提示詞前面的畫風與角色規格（含臉頰標記、背帶的畫面方位） |
 | `mv/lyrics.lrc` | MV 專用字幕時間軸。用 whisper 逐字時間戳重對過，副歌二、最後副歌、主歌二比站上 `tracks.json` 的 LRC 準 |
-| `mv/rig_cues.json` | 副歌骨架的表情、歪頭、眨眼、揮手時間點 |
+| `mv/rig_cues.json` | 片頭（c0）與副歌骨架的表情、歪頭、眨眼、揮手時間點 |
+| `mv/tools/beats.py` | librosa 算拍點與人聲起音 → `mv/build/beats.json`；骨架鏡換景別、拍上縮放、「逼——嗶」故障、大字逐字跳出都對這份 |
 | `mv/art/*.webp` | 選定插圖（1920×1080）。原圖在 `mv/art/raw/`，不進 git |
 
 ```bash
@@ -58,7 +59,8 @@ python3 mv/tools/gen11.py s01 s02 … --parallel 3                          # �
 #    選用哪一版寫在 storyboard 該鏡的 take 欄
 
 # 3. 骨架逐格渲染（要先在 ~/glitch-2d 起 python3 -m http.server 8790）
-for s in c1 c2 c3; do node mv/tools/rig_render.cjs $s; done             # → mv/build/rig/<段>/，約 2.4 GB
+/tmp/dmx/bin/pip install librosa && /tmp/dmx/bin/python mv/tools/beats.py audio/glitch-4kb.mp3 /tmp/sep/htdemucs/glitch-4kb/vocals.wav
+for s in c0 c1 c2 c3; do node mv/tools/rig_render.cjs $s; done          # → mv/build/rig/<段>/，約 2.4 GB
 
 # 4. 合成（要先在 repo 根目錄起 python3 -m http.server 8792）
 python3 mv/build.py                                                        # → mv/build/data.js、mv/art/*.webp
