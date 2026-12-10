@@ -67,7 +67,7 @@ def b64(path):
 
 def shots():
     sb = json.load(open(ROOT / "storyboard.json", encoding="utf-8"))
-    return {s["id"]: s for s in sb["shots"] + sb.get("backgrounds", []) if s.get("prompt")}
+    return {s["id"]: s for s in sb["shots"] + sb.get("backgrounds", []) + sb.get("v3_frames", []) if s.get("prompt")}
 
 
 def gen(sid, take):
@@ -77,6 +77,10 @@ def gen(sid, take):
     if not s.get("character", True):
         prompt = (ROOT / "style-lock-bg.txt").read_text("utf-8").strip() + "\n\nSCENE: " + s["prompt"].strip()
     refs = REFS if s.get("character", True) else []
+    if s.get("pose_ref"):   # 姿勢線稿（reference-gallery，只存本機不進 git）：第三張參考圖只拿姿勢
+        refs = refs + [str(ROOT / "art" / "raw" / "poses" / s["pose_ref"])]
+        prompt += ("\nPOSE: image 3 is a faceless grey mannequin pose reference. Copy only its body pose and arm/hand positions onto Glitch; "
+                   "do not draw the mannequin, its joint lines or its grey color. Glitch's proportions follow image 1, not the mannequin.")
     name = sid + (f"-{take}" if take else "")
     out = ROOT / "art" / "raw" / f"{name}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
