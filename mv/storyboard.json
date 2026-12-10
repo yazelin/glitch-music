@@ -589,15 +589,14 @@
   {
    "id": "d4",
    "scene": "招牌舞 M4（房間）",
-   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch makes a rectangular camera frame with her thumbs and index fingers of both hands held in front of her face, peeking at the viewer through the frame with one eye and a playful smile. A faint glowing square outline like a file icon appears inside the finger frame. Each hand has exactly five fingers: thumb and index finger stretched out to make the frame corner, the other three fingers curled into the palm.",
-   "pose_ref": "pose_upper80v2_P018_front.png",
-   "take": "c"
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame.",
+   "take": "j"
   },
   {
    "id": "d6",
    "scene": "招牌舞 M6（房間）",
-   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs.",
-   "take": "d"
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand.",
+   "take": "e"
   },
   {
    "id": "d7",
@@ -631,13 +630,12 @@
   {
    "id": "d4s",
    "scene": "招牌舞 M4（霓虹街）",
-   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch makes a rectangular camera frame with her thumbs and index fingers of both hands held in front of her face, peeking at the viewer through the frame with one eye and a playful smile. A faint glowing square outline like a file icon appears inside the finger frame.",
-   "pose_ref": "pose_upper80v2_P018_front.png"
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame."
   },
   {
    "id": "d6s",
    "scene": "招牌舞 M6（霓虹街）",
-   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs.",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand.",
    "take": "d"
   },
   {
@@ -672,14 +670,14 @@
   {
    "id": "d4k",
    "scene": "招牌舞 M4（星空屋頂）",
-   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch makes a rectangular camera frame with her thumbs and index fingers of both hands held in front of her face, peeking at the viewer through the frame with one eye and a playful smile. A faint glowing square outline like a file icon appears inside the finger frame. Bigger, more energetic version of the move, the most exciting moment of the music video.",
-   "pose_ref": "pose_upper80v2_P018_front.png"
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "take": "k"
   },
   {
    "id": "d6k",
    "scene": "招牌舞 M6（星空屋頂）",
-   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Bigger, more energetic version of the move, the most exciting moment of the music video.",
-   "take": "b"
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Bigger, more energetic version of the move, the most exciting moment of the music video. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand. The camera is at her chest height; her pleated skirt hangs down naturally over her thighs.",
+   "take": "e"
   },
   {
    "id": "d7k",

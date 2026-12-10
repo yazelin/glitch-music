@@ -55,7 +55,7 @@ out = []
 for sid in ids:
     s = SHOTS[sid]
     dur = max(4.0, s['dur'])
-    for seed in s['seeds']:
+    for seed in ([int(x) for x in os.environ['SEEDS'].split(',')] if os.environ.get('SEEDS') else s['seeds']):
         d = MV / 'h3' / f'{sid}_s{seed}'; d.mkdir(parents=True, exist_ok=True)
         first_frame(frame_path(s['frame'], s.get('take')), d / 'first.png')
         if s.get('sing') is not None:

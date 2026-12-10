@@ -52,9 +52,9 @@ DANCE = {
     '1': 'Glitch snaps her finger-gun toward the camera on the beat, tilts her head and winks; her antenna tips flash bright cyan.',
     '2': 'Glitch taps both index fingers on her temples twice in rhythm, tilting her head left then right with a playful smile.',
     '3': 'Glitch makes a heart with both hands in front of her chest, holds it toward the camera, then pulls it softly back against her chest with a sweet smile.',
-    '4': 'Glitch frames a rectangle with her thumbs and index fingers in front of her face, peeks through it with one eye, then shifts the frame once to the side in rhythm.',
+    '4': 'Glitch holds the small glowing file-icon hologram beside her face, winks, then gives it a little shake in rhythm and bobs her head left and right with her peace sign.',
     '6': 'Glitch hops on the beat, alternating finger-guns left and right with a cheeky grin, her hair bouncing.',
-    '7': 'Glitch spins around once on the spot and freezes on the beat on tiptoe with both arms raised in a V, peace signs on both hands, hair still swinging.',
+    '7': 'Glitch faces the camera the whole time, bounces up on her toes twice on the beat and pumps both arms high in a V with peace signs on both hands, hair swinging.',
     '9': 'Glitch leans toward the camera and reaches one open hand out, palm up as an invitation, with a warm hopeful smile.',
 }
 GROOVE = ' She dances to the beat with her whole body the entire time: her shoulders and hips sway from side to side and she bounces lightly on her knees, like an idol dancing on stage.'
