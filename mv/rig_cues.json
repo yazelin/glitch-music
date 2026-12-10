@@ -1,5 +1,5 @@
 {
- "_說明": "骨架演唱的表情。每段 from/to 秒、skip 是插圖蓋住的區間（照樣推時間、不截圖）。cue：expr 表情（neutral/happy/curious/sleepy/shy）、params 骨架參數（headZ 歪頭 -1～1、headX 頭左右）、blink 眨眼、wave 揮手。時間對齊 mv/lyrics.lrc。口白「忘記你喔？」害羞歪頭，「逼——嗶！」眨眼往另一邊歪，副歌兩次「逼——嗶」各眨一次眼左右歪。",
+ "_說明": "骨架演唱的表情。每段 from/to 秒、skip 是插圖蓋住的區間（照樣推時間、不截圖）。cue：expr 表情（neutral/happy/curious/sleepy/shy）、params 骨架參數（headZ 歪頭 -1～1、headX 頭左右）、blink 眨眼、wave 揮手。時間對齊 mv/lyrics.lrc。口白「忘記你喔？」害羞歪頭，「逼——嗶！」眨眼往另一邊歪，副歌兩次「逼——嗶」各眨一次眼左右歪。 c0 是片頭：先看旁邊，0.9 秒轉頭看鏡頭、眨眼，1.75 秒開唱第一句。",
  "c1": {
   "from": 28.0,
   "to": 60.5,
@@ -364,6 +364,43 @@
     "expr": "shy",
     "params": {
      "headZ": 0.35
+    }
+   }
+  ]
+ },
+ "c0": {
+  "from": 0.0,
+  "to": 3.5,
+  "skip": [],
+  "cues": [
+   {
+    "t": 0.0,
+    "expr": "neutral",
+    "params": {
+     "headX": -0.9,
+     "headZ": -0.4,
+     "gazeX": -1,
+     "gazeY": 0.2
+    }
+   },
+   {
+    "t": 0.9,
+    "expr": "happy",
+    "params": {
+     "headX": 0,
+     "headZ": 0.3,
+     "gazeX": 0,
+     "gazeY": 0
+    }
+   },
+   {
+    "t": 1.35,
+    "blink": true
+   },
+   {
+    "t": 2.4,
+    "params": {
+     "headZ": 0
     }
    }
   ]
