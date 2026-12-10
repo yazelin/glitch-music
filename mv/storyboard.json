@@ -536,8 +536,8 @@
   {
    "id": "o1",
    "scene": "片頭：深藍虛空，她蜷著身子漂浮，身體還有一半是散開的像素方塊，剛要醒來。",
-   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Glitch floats in the center, curled up small with her knees drawn up and her arms hugging them, eyes closed as if asleep; the lower part of her body and the tips of her hair are still dissolving into hundreds of small glowing cyan, pink and mint pixel squares that drift around her. A single soft cyan glow comes from her cat-ear antenna tips. Lonely, quiet, cute. Framed from a slight distance so her whole curled body is visible; her knees and arms hide her legs. Cool blue and neon purple palette.",
-   "take": "b"
+   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Glitch floats in the center, curled up small with her knees drawn up and her arms hugging them, eyes closed as if asleep; the lower part of her body and the tips of her hair are still dissolving into hundreds of small glowing cyan, pink and mint pixel squares that drift around her. A single soft cyan glow comes from her cat-ear antenna tips. Lonely, quiet, cute. Framed from a slight distance so her whole curled body is visible; her knees and arms hide her legs. Cool blue and neon purple palette. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin. Her hands are clasped neatly over her knees with all fingers visible.",
+   "take": "c"
   },
   {
    "id": "m1",
@@ -566,8 +566,8 @@
   {
    "id": "e1",
    "scene": "結尾餘韻：深藍星空，她背對鏡頭坐在屋頂邊緣，雙手捧著一顆小小的像素心，心往天上飄去。",
-   "prompt": "Ending shot of the MV. A deep-blue starry night sky over a quiet sleeping city far below. Glitch sits on the edge of a rooftop seen from behind and slightly to the side, so we see her back, her hood, her cat-ear antennas glowing softly and the side of her gentle smile; her legs are hidden by the rooftop ledge. In her raised hands she lets go of one small glowing pink pixel heart that floats up toward the stars. Calm, warm, a little bittersweet. Mostly dark blue with one soft pink glow.",
-   "take": "b"
+   "prompt": "Ending shot of the MV. A deep-blue starry night sky over a quiet sleeping city far below. Glitch sits on the edge of a rooftop seen from behind and slightly to the side, so we see her back, her hood, her cat-ear antennas glowing softly and the side of her gentle smile; her legs are hidden by the rooftop ledge. In her raised hands she lets go of one small glowing pink pixel heart that floats up toward the stars. Calm, warm, a little bittersweet. Mostly dark blue with one soft pink glow. From this angle we see only her left cheek, which is clean smooth skin; her cheek mark sits on the hidden far cheek. Both hair clips sit on the visible left side of her head as in the reference.",
+   "take": "c"
   },
   {
    "id": "d1",
@@ -589,13 +589,15 @@
   {
    "id": "d4",
    "scene": "招牌舞 M4（房間）",
-   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch makes a rectangular camera frame with her thumbs and index fingers of both hands held in front of her face, peeking at the viewer through the frame with one eye and a playful smile. A faint glowing square outline like a file icon appears inside the finger frame.",
-   "pose_ref": "pose_upper80v2_P018_front.png"
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch makes a rectangular camera frame with her thumbs and index fingers of both hands held in front of her face, peeking at the viewer through the frame with one eye and a playful smile. A faint glowing square outline like a file icon appears inside the finger frame. Each hand has exactly five fingers: thumb and index finger stretched out to make the frame corner, the other three fingers curled into the palm.",
+   "pose_ref": "pose_upper80v2_P018_front.png",
+   "take": "c"
   },
   {
    "id": "d6",
    "scene": "招牌舞 M6（房間）",
-   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing."
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs.",
+   "take": "d"
   },
   {
    "id": "d7",
@@ -635,7 +637,8 @@
   {
    "id": "d6s",
    "scene": "招牌舞 M6（霓虹街）",
-   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing."
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs.",
+   "take": "d"
   },
   {
    "id": "d7s",
@@ -675,7 +678,8 @@
   {
    "id": "d6k",
    "scene": "招牌舞 M6（星空屋頂）",
-   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Bigger, more energetic version of the move, the most exciting moment of the music video."
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "take": "b"
   },
   {
    "id": "d7k",
