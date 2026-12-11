@@ -818,12 +818,14 @@
   {
    "id": "s03c",
    "scene": "B03 近一點的版本：胸牌在畫面裡夠大，H3 動作中比較不會糊字（12-11 全身版 12 個種子胸牌都錯）",
-   "prompt": "Framed from the waist up under a pastel spotlight on a small stage of glowing pixel tiles, the small black ERROR badge on her chest large and clearly readable in the frame. Glitch strikes a proud cool pose, her thumb pointing at the ERROR badge on her chest, her other hand on her hip, a playful wink and confident grin. Each visible hand has five fingers."
+   "prompt": "Framed from the waist up under a pastel spotlight on a small stage of glowing pixel tiles, the small black ERROR badge on her chest large and clearly readable in the frame. Glitch strikes a proud cool pose, her thumb pointing at the ERROR badge on her chest, her other hand on her hip, a playful wink and confident grin. Each visible hand has five fingers.",
+   "take": "c"
   },
   {
    "id": "s18c",
    "scene": "G01 近一點的版本：腰上景，胸牌夠大（12-11 全身版 7 個種子胸牌都錯）",
-   "prompt": "Outdoors on a green grassy hill under a bright blue sky with a big warm sun, framed from the waist up. Glitch spreads both arms wide and tilts her face up to the sunlight with a blissful smile, the small black ERROR badge on her chest clearly readable. Beside her floats a big glowing battery icon filling up to full with green bars, and her antenna tips shine. Lens flare, pastel clouds. Each visible hand has five fingers."
+   "prompt": "Outdoors on a green grassy hill under a bright blue sky with a big warm sun, framed from the waist up. Glitch spreads both arms wide and tilts her face up to the sunlight with a blissful smile, the small black ERROR badge on her chest clearly readable. Beside her floats a big glowing battery icon filling up to full with green bars, and her antenna tips shine. Lens flare, pastel clouds. Each visible hand has five fingers.",
+   "take": "a"
   }
  ]
 }

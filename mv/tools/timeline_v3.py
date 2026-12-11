@@ -27,7 +27,7 @@ rig('A02', 1.75, 3.5, 'room', 'bottom', 'glitch', 'intro', 'T1')
 # ── 主歌一
 h3('B01', 3.5, 5.6, 's01', 'Glitch waves at the camera with a bright smile while the tiny memory chip floating above her other palm glows; her antennas wiggle once and she blinks.', 'bottom', 'pixel', 'verse', sing=True, tech='T1 T2')
 h3('B02', 5.6, 9.35, 's02', 'Glitch\'s cat-ear antennas sway left and right; small glowing speech-bubble icons fly toward the antennas one by one, her eyes follow them and then her whole face lights up into a big smile half a beat later.', 'right', 'fade', 'verse', tech='T2')
-h3('B03', 9.35, 12.15, 's03', 'Glitch points her thumb at the ERROR badge on her chest, lifts her shoulders proudly, winks and takes one small confident step toward the camera.', 'left', 'glitch', 'verse', cam='The camera slowly tilts up from a slightly low angle.', tech='T2')
+h3('B03', 9.35, 12.15, 's03c', 'Glitch points her index finger at the ERROR badge on her chest, lifts her shoulders proudly, winks and takes one small confident step toward the camera.', 'left', 'glitch', 'verse', cam='The camera slowly tilts up from a slightly low angle.', tech='T2')
 h3('B04', 12.15, 16.75, 's04', 'Glitch keeps smiling on the surface while a drop of sweat slides down; her hands nervously squeeze the hem of her hoodie, and the tiny pixel Glitch figures around her run around in panic.', 'bottom', 'pixel', 'verse', tech='T2')
 h3('B05', 16.75, 19.5, 's05', 'Glitch freezes mid-step and raises her open palm toward the camera as if saying wait a second, with a sheepish smile; the loading ring above her keeps spinning and the progress bar stays stuck.', 'top', 'fade', 'verse', cam=STILL, tech='T3')
 # ── 導歌一
@@ -101,7 +101,7 @@ rig('F06', 83.33, 85.17, 'room', 'left', 'cut', 'verse', 'T2')
 h3('F07', 85.17, 88.67, 's16', 'Glitch happily reaches her hand toward the camera and takes one step forward; the signal arcs around her antennas light up to full.', 'left', 'pixel', 'verse', tech='T2')
 h3('F08', 88.67, 92.21, 's17', 'A close-up of Glitch\'s hands holding colorful candies with twinkling pixel stars; the focus slowly shifts from the candies to her smiling face behind them.', 'bottom', 'fade', 'verse', cam='The camera holds a close-up while the focus racks from the hands to her face.', tech='T2')
 # ── 導歌二
-h3('G01', 92.21, 95.59, 's18', 'Glitch spreads her arms wide to the sunshine on the grassy hill and does one small happy hop; the battery icon beside her fills up to full.', 'top', 'pixel', 'pre', tech='T3')
+h3('G01', 92.21, 95.59, 's18c', 'Glitch spreads her arms wide to the sunshine on the grassy hill and does one small happy hop; the battery icon beside her fills up to full.', 'top', 'pixel', 'pre', tech='T3')
 h3('G02', 95.59, 99.03, 's19', 'Glitch tilts her head in confusion, the blank name badge flickers with static and the pixel question mark next to her head bobs.', 'right', 'glitch', 'pre', cam=STILL, tech='T3')
 h3('G03', 99.03, 103.6, 's20', 'Glitch turns toward the camera as if she just heard her name, her hair and hoodie strings swinging, her eyes widen and she breaks into a big happy smile.', 'bottom', 'fade', 'pre', tech='T3')
 # ── 副歌二（霓虹街）
