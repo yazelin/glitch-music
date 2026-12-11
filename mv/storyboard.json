@@ -572,8 +572,9 @@
   {
    "id": "d1",
    "scene": "招牌舞 M1（房間）",
-   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch does a playful idol dance pose: one hand makes a finger-gun pointing straight at the viewer (thumb up, index finger out, other fingers curled), the other hand on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
-   "pose_ref": "pose_upper80v2_P022_front.png"
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "m"
   },
   {
    "id": "d2",
@@ -613,8 +614,9 @@
   {
    "id": "d1s",
    "scene": "招牌舞 M1（霓虹街）",
-   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch does a playful idol dance pose: one hand makes a finger-gun pointing straight at the viewer (thumb up, index finger out, other fingers curled), the other hand on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
-   "pose_ref": "pose_upper80v2_P022_front.png"
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "m"
   },
   {
    "id": "d2s",
@@ -653,8 +655,9 @@
   {
    "id": "d1k",
    "scene": "招牌舞 M1（星空屋頂）",
-   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch does a playful idol dance pose: one hand makes a finger-gun pointing straight at the viewer (thumb up, index finger out, other fingers curled), the other hand on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy. Bigger, more energetic version of the move, the most exciting moment of the music video.",
-   "pose_ref": "pose_upper80v2_P022_front.png"
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "n"
   },
   {
    "id": "d2k",
