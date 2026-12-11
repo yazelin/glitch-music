@@ -102,7 +102,7 @@ h3('F07', 85.17, 88.67, 's16', 'Glitch happily reaches her hand toward the camer
 h3('F08', 88.67, 92.21, 's17', 'A close-up of Glitch\'s hands holding colorful candies with twinkling pixel stars; the focus slowly shifts from the candies to her smiling face behind them.', 'bottom', 'fade', 'verse', cam='The camera holds a close-up while the focus racks from the hands to her face.', tech='T2')
 # ── 導歌二
 h3('G01', 92.21, 95.59, 's18c', 'Glitch spreads her arms wide to the sunshine on the grassy hill and does one small happy hop; the battery icon beside her fills up to full.', 'top', 'pixel', 'pre', tech='T3')
-h3('G02', 95.59, 99.03, 's19', 'Glitch tilts her head in confusion, the blank name badge flickers with static and the pixel question mark next to her head bobs.', 'right', 'glitch', 'pre', cam=STILL, tech='T3')
+h3('G02', 95.59, 99.03, 's19c', 'Glitch keeps her head tilted in confusion and blinks twice, tilting it a little further; the pixel question mark beside her head bobs up and down, and the blank badge on her chest flickers with static.', 'right', 'glitch', 'pre', cam=STILL, tech='T3')
 h3('G03', 99.03, 103.6, 's20', 'Glitch turns toward the camera as if she just heard her name, her hair and hoodie strings swinging, her eyes widen and she breaks into a big happy smile.', 'bottom', 'fade', 'pre', tech='T3')
 # ── 副歌二（霓虹街）
 rig('H01', 103.6, 111.43, 'street', 'big', 'glitch', 'chorus', 'T4')
