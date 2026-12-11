@@ -830,37 +830,44 @@
   {
    "id": "o1c",
    "scene": "A01 近景版：12-11 全身版胸牌錯字、頰標記糊成色斑；膝蓋擋住胸牌、臉放大",
-   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Framed close from the chest up: Glitch floats curled up small, knees drawn up to her chest and arms hugging them so her knees cover the front of her hoodie, her face large in the frame, eyes softly closed as if asleep. The tips of her hair are dissolving into small glowing cyan, pink and mint pixel squares drifting around her. A soft cyan glow at her cat-ear antenna tips. Lonely, quiet, cute. Cool blue and neon purple palette. Her hands are clasped over her knees with all fingers visible. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Framed close from the chest up: Glitch floats curled up small, knees drawn up to her chest and arms hugging them so her knees cover the front of her hoodie, her face large in the frame, eyes softly closed as if asleep. The tips of her hair are dissolving into small glowing cyan, pink and mint pixel squares drifting around her. A soft cyan glow at her cat-ear antenna tips. Lonely, quiet, cute. Cool blue and neon purple palette. Her hands are clasped over her knees with all fingers visible. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
   },
   {
    "id": "s05c",
    "scene": "B05 起始姿勢版：12-11 首幀已舉掌、動作沒過程；改成走路中雙手自然下垂、腰上景胸牌放大",
-   "prompt": "Framed from the waist up at eye level, the small black ERROR badge on her chest large and clearly readable. Glitch walks toward the viewer mid-step with a cheerful casual smile, both arms relaxed down at her sides. A large glowing loading spinner ring and a half-filled progress bar hover above her head. Faint glitch scanlines across the frame, frozen pixel particles in the air. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "Framed from the waist up at eye level, the small black ERROR badge on her chest large and clearly readable. Glitch walks toward the viewer mid-step with a cheerful casual smile, both arms relaxed down at her sides. A large glowing loading spinner ring and a half-filled progress bar hover above her head. Faint glitch scanlines across the frame, frozen pixel particles in the air. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "c"
   },
   {
    "id": "s14c",
    "scene": "F04 近景版：12-11 怪物從頭到尾沒戳到臉；首幀就讓小怪物的手指碰在她臉頰上",
-   "prompt": "Framed close from the chest up in a warm afternoon classroom. Glitch has fallen asleep slumped over the school desk, her cheek resting on her folded arms, peaceful sleepy face with a little snot bubble at her nose. A small cute round monster shaped like a plus sign stands on the desk right next to her face, its tiny stubby finger touching her cheek in a gentle poke, looking confused. Pixel bubbles float up from her. Warm light. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "Framed close from the chest up in a warm afternoon classroom. Glitch has fallen asleep slumped over the school desk, her cheek resting on her folded arms, peaceful sleepy face with a little snot bubble at her nose. A small cute round monster shaped like a plus sign stands on the desk right next to her face, its tiny stubby finger touching her cheek in a gentle poke, looking confused. Pixel bubbles float up from her. Warm light. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "c"
   },
   {
    "id": "s21c",
    "scene": "H07 視線版：12-11 她始終沒目送圖示；首幀就讓頭和眼睛轉向畫面右側正在飄走的圖示",
-   "prompt": "Framed from the waist up. Glitch hugs a big glowing folder icon tightly to her chest with both arms. Her head is turned and her eyes look toward the right side of the image, where small glowing file icons float away from her into the air one after another; her eyes are worried and a little teary, not wanting to let them go. Soft purple light, pixel particles drifting. Her crossbody strap goes from her shoulder on the left side of the image to the clear pouch at her hip on the right side of the image. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "Framed from the waist up. Glitch hugs a big glowing folder icon tightly to her chest with both arms. Her head is turned and her eyes look toward the right side of the image, where small glowing file icons float away from her into the air one after another; her eyes are worried and a little teary, not wanting to let them go. Soft purple light, pixel particles drifting. Her crossbody strap goes from her shoulder on the left side of the image to the clear pouch at her hip on the right side of the image. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "a"
   },
   {
    "id": "s22c",
    "scene": "I01 偷看版：12-11 四個種子都直接睜開雙眼；首幀就是單眼偷看，動作只維持定格",
-   "prompt": "Framed from the waist up. Glitch pretends to be frozen and disconnected: stiff pose, glitch static stripes flickering across her body, holding an unplugged cable plug in one hand. The eye on the left side of the image is tightly shut, and the eye on the right side of the image is cracked open, secretly peeking at the viewer, with a tiny suppressed smile. The small black ERROR badge on her chest is clearly readable. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "Framed from the waist up. Glitch pretends to be frozen and disconnected: stiff pose, glitch static stripes flickering across her body, holding an unplugged cable plug in one hand. The eye on the left side of the image is tightly shut, and the eye on the right side of the image is cracked open, secretly peeking at the viewer, with a tiny suppressed smile. The small black ERROR badge on her chest is clearly readable. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "a"
   },
   {
    "id": "x1c",
    "scene": "J06 展臂前版：12-11 首幀已張臂、看不到展臂過程，胸牌錯字；改成雙手垂下、腰上景",
-   "prompt": "The climax of the MV. A rooftop under a vast starry night sky with the last pink-gold glow of sunset on the horizon. Framed from the waist up from a slightly low angle, the small black ERROR badge on her chest large and clearly readable. Glitch stands with both arms relaxed down at her sides, face tilted up toward the sky with a radiant happy smile, hair lifted by the wind. A huge glowing ring made of pixel squares and small rounded speech-bubble icons (no letters) circles around her at waist height; warm gold, cyber pink, mint and cyan light, light beams sweeping the sky, sparkles. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "The climax of the MV. A rooftop under a vast starry night sky with the last pink-gold glow of sunset on the horizon. Framed from the waist up from a slightly low angle, the small black ERROR badge on her chest large and clearly readable. Glitch stands with both arms relaxed down at her sides, face tilted up toward the sky with a radiant happy smile, hair lifted by the wind. A huge glowing ring made of pixel squares and small rounded speech-bubble icons (no letters) circles around her at waist height; warm gold, cyber pink, mint and cyan light, light beams sweeping the sky, sparkles. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
   },
   {
    "id": "n4c",
    "scene": "J08a 撲近版：12-11 四個種子都只上下浮、沒撲向鏡頭；首幀就是半空中逼近鏡頭",
-   "prompt": "A dynamic close shot: Glitch is mid-leap in the air very close to the camera, her face and upper body large in the frame, one fist raised high above her head and her other arm swung back, a huge open-mouthed grin, hair flying. Behind her, big crossing light beams in pink, cyan and mint shoot up into a starry dusk sky over a rooftop, pixel confetti flying everywhere. Strong energy, climax of a music video. Each visible hand has five fingers. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin."
+   "prompt": "A dynamic close shot: Glitch is mid-leap in the air very close to the camera, her face and upper body large in the frame, one fist raised high above her head and her other arm swung back, a huge open-mouthed grin, hair flying. Behind her, big crossing light beams in pink, cyan and mint shoot up into a starry dusk sky over a rooftop, pixel confetti flying everywhere. Strong energy, climax of a music video. Each visible hand has five fingers. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
   }
  ]
 }
