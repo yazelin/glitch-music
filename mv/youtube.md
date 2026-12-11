@@ -1,6 +1,6 @@
 # 〈格莉奇 4KB〉MV：YouTube 上傳資料
 
-上傳前要亞澤點頭。影片：`mv/glitch-4kb-mv-16x9.mp4`；v3 動畫版是 `mv/glitch-4kb-mv-v3.mp4`（都不進 git），縮圖：`mv/thumbnail.jpg`（1280×720，`mv/tools/thumbnail.py` 合成）。
+上傳前要亞澤點頭。影片：`mv/glitch-4kb-mv-16x9.mp4`；動畫版最新是 `mv/glitch-4kb-mv-v5.mp4`（都不進 git），縮圖：`mv/thumbnail.jpg`（1280×720，`mv/tools/thumbnail.py` 合成）。
 
 ## 標題
 

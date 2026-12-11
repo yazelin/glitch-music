@@ -72,15 +72,17 @@ node mv/tools/render.cjs 28 40                                             # 只
 
 ### v3 動畫版
 
-日本動畫風的版本：H3（MiniMax 影片）讓插圖動起來，加上招牌舞 M1–M9、卡拉 OK 逐字字幕、段落調色與母題。成片 `mv/glitch-4kb-mv-v3.mp4`（1920×1080、30fps，不進 git）。規劃與驗收規則在 `mv/anime-plan.md`。
+日本動畫風的版本：H3（MiniMax 影片）讓插圖動起來，加上招牌舞 M1–M9、卡拉 OK 逐字字幕、段落調色與母題。v5 起沒有骨架鏡：原本的骨架唱歌鏡全部換成 H3 唱歌分段（把人聲軌送進 H3 對嘴）。成片 `mv/glitch-4kb-mv-v5.mp4`、前 30 秒預覽 `mv/mv-v5-preview-0-30.mp4`（1920×1080、30fps，不進 git）。規劃與驗收規則在 `mv/anime-plan.md`。
 
 | 檔案 | 用途 |
 | --- | --- |
-| `mv/tools/timeline_v3.py` | 逐鏡時間軸與舞步描述 → `mv/timeline_v3.json`（78 鏡，58 鏡 H3） |
+| `mv/tools/timeline_v3.py` | 逐鏡時間軸與舞步描述 → `mv/timeline_v3.json`；`CUT` 逐鏡指定取段起點與倍速，`SING_ALT` 是取代骨架鏡的唱歌分段（`build_v3.py` 在某骨架鏡的分段全選好時整鏡換掉） |
 | `mv/tools/h3_specs.py` | 把 H3 鏡轉成 Colab 批次 spec；`SEEDS=21,22,23` 指定種子，一次多跑幾個再挑 |
 | `mv/tools/run_h3_mv.sh` | 在 Colab 上依序試 G4、H100、A100、L4，開到哪台就整批在那台跑，結束一定關機 |
 | `mv/tools/used_windows.py` | 只抽成片實際用到的時段（`FPS=4`），給逐格稽核 |
 | `mv/tools/h3_audit_prompt.txt` | codex 逐格稽核清單：每隻手逐根數到五指、臉頰標記、ERROR 胸牌、天線、背帶等 |
+| `mv/tools/sing_audit.py` | 唱歌鏡對嘴稽核素材：每秒 6 格、檔名標「唱／停」，附歌詞時間 |
+| `mv/tools/cut_table.py` | 列每鏡用到片段的哪一段（起點、倍速、占比） |
 | `mv/tools/take_clip.sh` | 選定種子 → `mv/clips/<鍵>.mp4`（全關鍵格，合成頁逐格取） |
 | `mv/build_v3.py`、`mv/v3.html`、`mv/v3.js` | 合成頁；`OFF` 指定個別鏡頭從片段第幾秒開始取，避開出錯的格 |
 
@@ -89,7 +91,7 @@ SEEDS=21,22,23,24,25 python3 mv/tools/h3_specs.py <批次名> <鏡 id> …     #
 SESSION=h3mvX bash mv/tools/run_h3_mv.sh mv/h3/<批次名>.txt               # Colab 同時最多兩台
 FPS=4 python3 mv/tools/used_windows.py <抽格資料夾> <鍵> …                  # 交 codex 稽核
 bash mv/tools/take_clip.sh <鍵> <種子>
-python3 mv/build_v3.py && PAGE=v3.html OUT=mv/glitch-4kb-mv-v3.mp4 node mv/tools/render.cjs   # 約 30 分鐘
+python3 mv/build_v3.py && PAGE=v3.html OUT=mv/glitch-4kb-mv-v5.mp4 node mv/tools/render.cjs   # 約 30 分鐘
 ```
 
 ## 開發
