@@ -71,6 +71,20 @@ def clip_len(key):
     return _LEN[key]
 
 
+# 骨架鏡換成 H3 唱歌鏡：某骨架鏡底下的唱歌分段片段全部選好（clips/<id>.mp4 都在）才整鏡換掉，缺一段就維持骨架
+ALT = json.load(open(MV / 'timeline_v3.json')).get('sing_alt', [])
+def with_sing_alt(tl):
+    out = []
+    for s in tl:
+        segs = [a for a in ALT if a['rig'] == s['id']]
+        if s['kind'] == 'rig' and segs and all((MV / 'clips' / f"{a['id']}.mp4").exists() for a in segs):
+            for i, a in enumerate(sorted(segs, key=lambda a: a['t0'])):
+                out.append(dict(a, zone=s['zone'], tx=s['tx'] if i == 0 else 'cut', sec=s['sec']))
+        else:
+            out.append(s)
+    return out
+TL = with_sing_alt(TL)
+
 shots, cams, clips, uses = [], [], {}, {}
 for s in TL:
     o = dict(id=s['id'], t0=s['t0'], t1=s['t1'], kind=s['kind'], zone=s['zone'], tx=s['tx'], sec=s['sec'])
@@ -86,6 +100,7 @@ for s in TL:
             # 非舞蹈鏡：H3 是圖生影片，開頭幾乎等於首幀，動作在後段才發生 → 取段對齊片段尾端（唱歌鏡要對嘴，維持從頭取）
             o['off'] = round(max(0.0, clip_len(key) - span - 0.1), 2)
             if 'clip_a' in s: o['off'] = round(max(0.0, min(s['clip_a'] - 0.05, clip_len(key) - span - 0.1)), 2)   # 逐鏡指定的取段起點
+        if s.get('sing'): o['off'] = 0.05   # 唱歌鏡（含分段）：送進 H3 的人聲從 t0-0.1 起，取段 +0.05 剛好對上歌
         if s['id'] in OFF: o['off'] = OFF[s['id']]
     else:
         o['theme'] = s['theme']
@@ -125,4 +140,4 @@ data = dict(dur=DUR, titleEnd=3.4, endT=SB['end_card']['t'], shots=shots, lines=
             strength=BEATS['strength'], bursts=bursts, rig=rig, rigseg=RIGSEG, themes=THEMES, sec=SEC)
 (MV / 'build').mkdir(exist_ok=True)
 (MV / 'build' / 'data3.js').write_text('const MV = ' + json.dumps(data, ensure_ascii=False) + ';\n', encoding='utf-8')
-print(len(shots), '鏡；有 H3 片段', sum('clip' in s for s in shots), '；歌詞', len(L), '句；骨架鏡頭', len(cams), '；爆閃', len(bursts))
+print(len(shots), '鏡；換成唱歌鏡', sum(1 for s in TL if s.get('rig')), '段；有 H3 片段', sum('clip' in s for s in shots), '；歌詞', len(L), '句；骨架鏡頭', len(cams), '；爆閃', len(bursts))
