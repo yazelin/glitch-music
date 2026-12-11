@@ -22,14 +22,14 @@ def rig(id, t0, t1, theme, zone='auto', tx='cut', sec='chorus', tech=''):
 
 STILL = 'The camera holds a static shot on a tripod.'
 # ── 開場
-h3('A01', 0.0, 1.75, 'o1', 'Glitch floats curled up in the dark-blue void with her eyes closed; the drifting pixel squares around her stream inward and join her body, her cat-ear antenna tips pulse with cyan light twice, then she slowly opens her eyes and lifts her head.', 'none', 'cut', 'intro', cam=STILL, tech='T1')
+h3('A01', 0.0, 1.75, 'o1c', 'Glitch floats curled up in the dark-blue void with her eyes closed; the drifting pixel squares around her stream inward and join her body, then she slowly opens her eyes and lifts her head.', 'none', 'cut', 'intro', cam=STILL, tech='T1')
 rig('A02', 1.75, 3.5, 'room', 'bottom', 'glitch', 'intro', 'T1')
 # ── 主歌一
 h3('B01', 3.5, 5.6, 's01', 'Glitch waves at the camera with a bright smile while the tiny memory chip floating above her other palm glows; her antennas wiggle once and she blinks.', 'bottom', 'pixel', 'verse', sing=True, tech='T1 T2')
 h3('B02', 5.6, 9.35, 's02', 'Glitch\'s cat-ear antennas sway left and right; small glowing speech-bubble icons fly toward the antennas one by one, her eyes follow them and then her whole face lights up into a big smile half a beat later.', 'right', 'fade', 'verse', tech='T2')
 h3('B03', 9.35, 12.15, 's03c', 'Glitch points her index finger at the ERROR badge on her chest, lifts her shoulders proudly, winks and takes one small confident step toward the camera.', 'left', 'glitch', 'verse', cam='The camera slowly tilts up from a slightly low angle.', tech='T2')
 h3('B04', 12.15, 16.75, 's04', 'Glitch keeps smiling on the surface while a drop of sweat slides down; her hands nervously squeeze the hem of her hoodie, and the tiny pixel Glitch figures around her run around in panic.', 'bottom', 'pixel', 'verse', tech='T2')
-h3('B05', 16.75, 19.5, 's05', 'Glitch freezes mid-step and raises her open palm toward the camera as if saying wait a second, with a sheepish smile; the loading ring above her keeps spinning and the progress bar stays stuck.', 'top', 'fade', 'verse', cam=STILL, tech='T3')
+h3('B05', 16.75, 19.5, 's05c', 'Glitch walks one step toward the camera, then suddenly freezes and raises one open palm toward the camera as if saying wait a second, with a sheepish smile; the loading ring above her keeps spinning and the progress bar stays stuck.', 'top', 'fade', 'verse', cam=STILL, tech='T3')
 # ── 導歌一
 rig('C01', 19.5, 20.5, 'room', 'right', 'glitch', 'pre', 'T3')
 h3('C02', 20.5, 23.3, 's06', 'Colorful cables tangle tighter around Glitch\'s head, her spiral eyes spin, then she shakes her head quickly from side to side to throw them off.', 'left', 'cut', 'pre', tech='T3')
@@ -95,7 +95,7 @@ h3('E02', 66.5, 73.4, 's10', 'Glitch holds the gathered light dots in her cupped
 h3('F01', 73.4, 75.67, 's11', 'Glitch raises her pencil proudly, spins it once between her fingers and grins confidently.', 'left', 'glitch', 'verse', tech='T9')
 h3('F02', 75.67, 77.63, 's12', 'Glitch zones out with unfocused eyes, her mouth slightly open; the pencil slips out of her fingers and the tiny loading ring above her head spins.', 'top', 'cut', 'verse', cam=STILL, tech='T9')
 h3('F03', 77.63, 79.27, 's13', 'The cute math-symbol monsters climb out of the test paper and grow taller as they lean toward Glitch, and she leans back in surprise.', 'bottom', 'cut', 'verse', tech='T9')
-h3('F04', 79.27, 81.33, 's14', 'Glitch sleeps slumped on the desk, a bubble growing and shrinking at her mouth, while a math monster pokes her cheek in confusion.', 'top', 'fade', 'verse', cam=STILL, tech='T9')
+h3('F04', 79.27, 81.33, 's14c', 'Glitch keeps sleeping on the desk while the little plus-sign monster pokes her cheek twice with its tiny finger, her cheek squishing a little each time; the bubble at her nose grows and shrinks with her breathing.', 'top', 'fade', 'verse', cam=STILL, tech='T9')
 h3('F05', 81.33, 83.33, 's15', 'Glitch puts her hands on her hips and puffs out her chest proudly, then the big red pixel X above her head flashes and a sweat drop appears.', 'right', 'glitch', 'verse', tech='T2')
 rig('F06', 83.33, 85.17, 'room', 'left', 'cut', 'verse', 'T2')
 h3('F07', 85.17, 88.67, 's16', 'Glitch happily reaches her hand toward the camera and takes one step forward; the signal arcs around her antennas light up to full.', 'left', 'pixel', 'verse', tech='T2')
@@ -111,14 +111,14 @@ rig('H03', 117.93, 119.81, 'street', 'big', 'cut', 'chorus', 'T4')
 dance('H04', 119.81, 120.85, '1', 's', 'chorus', 'big', 'glitch', 'T5')
 dance('H05', 120.85, 121.45, '2', 's', 'chorus', 'right')
 dance('H06', 121.45, 124.1, '3', 's', 'chorus', 'bottom')
-h3('H07', 124.1, 125.25, 's21', 'Glitch hugs the glowing folder icon tightly while small temp-file icons drift away from her one by one, and she looks after them reluctantly.', 'right', 'cut', 'chorus', tech='T10')
+h3('H07', 124.1, 125.25, 's21c', 'Glitch keeps hugging the glowing folder icon tightly; the small file icons drift further away toward the right side of the image one by one, and her eyes follow them reluctantly as they float off.', 'right', 'cut', 'chorus', tech='T10')
 rig('H08', 125.25, 127.47, 'street', 'left', 'cut', 'chorus', 'T2')
 bursts('H09_', 127.47, 128.95, 's', 'chorus')
 dance('H10', 128.95, 131.17, '7', 's', 'chorus', 'big', 'glitch', 'T6')
 rig('H11', 131.17, 132.55, 'street', 'right', 'cut', 'chorus', 'T7')
 dance('H12', 132.55, 134.77, '9', 's', 'chorus', 'bottom', 'fade')
 # ── 橋段
-h3('I01', 134.77, 136.55, 's22', 'Glitch pretends to freeze like a crashed program, static stripes flicker across her, then she secretly opens one eye to peek.', 'left', 'cut', 'bridge', cam=STILL, tech='T11')
+h3('I01', 134.77, 136.55, 's22c', 'Glitch holds her stiff frozen pose like a crashed program while static stripes flicker across her; she keeps one eye shut, and her peeking eye glances left and right as she tries not to smile.', 'left', 'cut', 'bridge', cam=STILL, tech='T11')
 h3('I02', 136.55, 138.57, 's23', 'Glitch blushes and slowly lifts her long sleeve to hide half of her face, her eyes glancing away shyly.', 'right', 'fade', 'bridge', tech='T11')
 h3('I03', 138.57, 140.21, 'b1', 'In the dim room lit by one warm lamp, Glitch slowly raises her eyes; the single cyan pixel square drifts closer and its light reaches her eyes, she takes a small breath and her lips part slightly.', 'bottom', 'fade', 'bridge', speed=0.8, cam='The camera very slowly pushes in on her face.', tech='T11')
 h3('I04', 140.21, 142.07, 's24', 'The broken pixels on Glitch\'s body slowly fly back into place one by one as the warm hand reaches in; her eyes glisten with tears and she breaks into a relieved smile.', 'bottom', 'fade', 'bridge', speed=0.8, tech='T11')
@@ -134,11 +134,11 @@ h3('J03', 164.97, 168.33, 'n5', 'Glitch lifts the glowing core hard-drive crysta
 rig('J04', 168.33, 173.31, 'sky', 'big', 'cut', 'final', 'T4')
 dance('J05a', 173.31, 174.1, '1', 'k', 'final', 'big', 'glitch', 'T5')
 dance('J05b', 174.1, 174.93, '2', 'k', 'final', 'right')
-h3('J06', 174.93, 177.25, 'x1', 'Glitch spreads her arms under the starry sky as the huge glowing rings of pixel squares and speech bubbles rotate around her, her hair lifting in the wind, laughing up at the sky.', 'bottom', 'glitch', 'final', cam='The camera arcs slowly halfway around her at a steady speed.', tech='T13')
+h3('J06', 174.93, 177.25, 'x1c', 'Glitch slowly spreads both arms wide toward the starry sky and laughs up at it, as the huge glowing ring of pixel squares and speech bubbles rotates around her and her hair lifts in the wind.', 'bottom', 'glitch', 'final', cam='The camera arcs slowly halfway around her at a steady speed.', tech='T13')
 dance('J07a', 177.25, 178.69, '4', 'k', 'final', 'right')
 rig('J07b', 178.69, 181.13, 'sky', 'left', 'cut', 'final', 'T2')
 bursts('J07c_', 181.13, 182.39, 'k', 'final')
-h3('J08a', 182.39, 183.4, 'n4', 'Glitch leaps toward the camera with one fist raised and her other hand reaching out, hair flying, light beams crossing behind her.', 'big', 'glitch', 'final', cam=STILL, tech='T13')
+h3('J08a', 182.39, 183.4, 'n4c', 'Glitch flies toward the camera with her fist raised high, her grin growing bigger as she comes closer, hair flying, light beams crossing behind her.', 'big', 'glitch', 'final', cam='The camera rushes quickly in toward her face.', tech='T13')
 dance('J08b', 183.4, 184.61, '7', 'k', 'final', 'big', 'cut', 'T6')
 rig('J09a', 184.61, 185.5, 'sky', 'right', 'cut', 'final', 'T13')
 dance('J09b', 185.5, 186.31, '9', 'k', 'final', 'right', 'cut', 'T13')
@@ -209,7 +209,7 @@ CUT = {
     'I02': (1.3, 1.25),   # 動作 1.75-3.75 秒：雙袖從首格就遮住下半臉，取中後段細微的視線偏移和推近時更清楚的紅暈。；12-11 換新首幀 s23-d 的 s24（抬袖在 1.3 秒後）
     'I03': (1.25, 0.8),   # 動作 1.50-2.50 秒：維持原定慢鏡，保留她抬眼、青色光點靠近並映亮眼睛，以及嘴唇微張的變化。
     'I04': (0.0, 1.0),   # 動作 0.25-1.75 秒：用正常速度保留袖口與身側像素閃動、輪廓逐漸清楚的過程，暖色的手和含淚笑容從首格就已入畫。
-    'I05': (0.05, 1.0),   # 動作 1.50-3.75 秒：從轉身前切入，保留完整一圈、回正後的抬手與掃臂，以及隨手勢繞過身體的霓虹光帶。；稽核後改：轉身段手指黏連、多指形，改回前段
+    'I05': (0.2, 1.1),   # s33：0.2 秒起掃臂轉一整圈，1.1 倍收在 2.25 秒、避開 2.33 秒那格四指
     'I06': (0.0, 1.06),   # 動作 0.00-2.00 秒：從首格的俏皮眨眼切入，保留臉頰旁的像素往上彈開、閉著的眼睛重新張開的過程。
     'I07': (0.5, 1.03),   # 動作 0.50-4.50 秒：保留行人從前景掠過、短暫遮住她又讓她重新露出的過程，Glitch 始終手貼胸口望著鏡頭。
     'J02b': (0.1, 1.03),   # 動作 0.25-2.75 秒：保留張臂連轉兩圈、手邊光軌和轉回正面的笑容，在近景停姿拖長前出鏡。
@@ -223,7 +223,7 @@ for s in S:
     if s['id'] in CUT: s['clip_a'], s['speed'] = CUT[s['id']]
 
 # 重跑用（12-11 做到極致）：原片段動作太晚、成片要加速 1.4 倍以上的鏡，提示詞改成動作一開始就發生，挑節奏合的種子後不再靠加速
-EARLY = {'A01', 'H07', 'J08a', 'I01'}
+EARLY = {'A01', 'J08a'}   # 12-12 換起始姿勢首幀：H07、I01 首幀已在動作中，不必再催
 for s in S:
     if s['id'] in EARLY: s['move'] = 'Right from the very first second, ' + s['move'][0].lower() + s['move'][1:]
 
