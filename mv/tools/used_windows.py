@@ -3,7 +3,7 @@
   python3 mv/tools/used_windows.py                       → 印出 鍵: [(起, 訖), ...]
   python3 mv/tools/used_windows.py <輸出資料夾> <鍵> ...  → 每個鍵的每個種子，在用到的時段每秒 8 格抽到資料夾
 時段來自 build/data3.js（先跑 build_v3.py）；片段取格位置＝(t - t0) * speed + 0.05 + off。"""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 MV = Path(__file__).resolve().parents[1]
 d = (MV / 'build' / 'data3.js').read_text()
@@ -22,5 +22,5 @@ for k in sys.argv[2:]:
         tag = clip.parent.name
         for i, (a, b) in enumerate(W.get(k, [])):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, a - 0.05)), '-i', str(clip), '-t', str(b - a + 0.1),
-                            '-vf', 'fps=8', '-q:v', '2', str(out / f'{tag}_w{i}_%02d.jpg')], check=True)
+                            '-vf', f"fps={os.environ.get('FPS', '8')}", '-q:v', '2', str(out / f'{tag}_w{i}_%02d.jpg')], check=True)
 print(len(list(out.glob('*.jpg'))), 'frames')
