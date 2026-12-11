@@ -29,16 +29,23 @@ function beatIdx(t) {
 function pulse(t) { const i = beatIdx(t); if (i < 0) return [0, -1, 0]; const k = t - MV.beats[i]; return [Math.exp(-k / 0.15) * (0.4 + 0.6 * (MV.strength[i] || 0)), i, k]; }
 const hot = s => s.sec === 'chorus' || s.sec === 'final';
 
-/* ── H3 片段：兩個 video 輪流，逐格 seek ── */
+/* ── H3 片段：兩個 video 輪流，逐格 seek ──
+   片段先 fetch 成 blob URL 再給 video：python http.server 不支援 Range，Chrome 對這種來源設 currentTime 會跳回 0，
+   結果每個 H3 鏡都停在第 0 格（v2～v4 預覽都中過）。seek 後對不上目標就直接丟錯，讓 render 失敗，不默默出靜態圖。 */
 const vids = [$('vA'), $('vB')];
 async function clipFrame(slot, src, ct) {
   const v = vids[slot];
   if (v.dataset.src !== src) {
-    v.dataset.src = src; v.src = src;
-    await new Promise(r => { v.onloadeddata = r; v.onerror = r; });
+    if (v.dataset.url) URL.revokeObjectURL(v.dataset.url);
+    const r = await fetch(src);
+    if (!r.ok) throw new Error(`片段讀不到：${src}（${r.status}）`);
+    const url = URL.createObjectURL(await r.blob());
+    v.dataset.src = src; v.dataset.url = url;
+    await new Promise((ok, bad) => { v.onloadeddata = ok; v.onerror = () => bad(new Error(`片段解不開：${src}`)); v.src = url; });
   }
   const tt = clamp(ct, 0, (v.duration || 99) - 0.05);
   if (Math.abs(v.currentTime - tt) > 0.001) { await new Promise(r => { v.onseeked = r; v.currentTime = tt; }); }
+  if (Math.abs(v.currentTime - tt) > 0.05) throw new Error(`片段 seek 失敗：${src} 要 ${tt.toFixed(3)} 秒，實際 ${v.currentTime.toFixed(3)}`);
   return v;
 }
 const film = $('film').getContext('2d');
