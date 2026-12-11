@@ -23,13 +23,14 @@ const OUT = process.env.OUT || path.join(ROOT, 'mv', a || b ? `build/preview-${a
   const write = buf => new Promise(r => ff.stdin.write(buf) ? r() : ff.stdin.once('drain', r));
   const start = Date.now();
   for (let f = 0; f < n; f++) {
-    await page.evaluate(t => window.renderAt(t), t0 + f / FPS);
+    try { await page.evaluate(t => window.renderAt(t), t0 + f / FPS); }
+    catch (e) { console.error(`第 ${(t0 + f / FPS).toFixed(2)} 秒算圖失敗：`, e.message); ff.kill('SIGKILL'); await browser.close(); process.exit(1); }
     await write(await page.screenshot({ type: 'jpeg', quality: 94 }));
     if (f % 600 === 0) console.log(`${(t0 + f / FPS).toFixed(1)}s  ${((Date.now() - start) / (f + 1)).toFixed(0)}ms/格`);
   }
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));
   await browser.close();
-  if (errs.length) console.log('page errors:', errs);
+  if (errs.length) { console.error('page errors:', errs); process.exit(1); }
   console.log('wrote', OUT);
 })();
