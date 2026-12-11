@@ -7,14 +7,15 @@
    "t1": 1.75,
    "kind": "h3",
    "frame": "o1",
-   "move": "Glitch floats curled up in the dark-blue void with her eyes closed; the drifting pixel squares around her stream inward and join her body, her cat-ear antenna tips pulse with cyan light twice, then she slowly opens her eyes and lifts her head.",
+   "move": "Right from the very first second, glitch floats curled up in the dark-blue void with her eyes closed; the drifting pixel squares around her stream inward and join her body, her cat-ear antenna tips pulse with cyan light twice, then she slowly opens her eyes and lifts her head.",
    "zone": "none",
    "tx": "cut",
    "sec": "intro",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.46,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T1"
+   "tech": "T1",
+   "clip_a": 0.9
   },
   {
    "id": "A02",
@@ -53,9 +54,10 @@
    "tx": "fade",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.07,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.25
   },
   {
    "id": "B03",
@@ -68,9 +70,10 @@
    "tx": "glitch",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.16,
    "cam": "The camera slowly tilts up from a slightly low angle.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.25
   },
   {
    "id": "B04",
@@ -83,9 +86,10 @@
    "tx": "pixel",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.02,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.25
   },
   {
    "id": "B05",
@@ -100,7 +104,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 0.05
   },
   {
    "id": "C01",
@@ -124,9 +129,10 @@
    "tx": "cut",
    "sec": "pre",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.07,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 1.15
   },
   {
    "id": "C03",
@@ -141,7 +147,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 0.5
   },
   {
    "id": "D01",
@@ -165,9 +172,10 @@
    "tx": "pixel",
    "sec": "chorus",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.01,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T4 T10"
+   "tech": "T4 T10",
+   "clip_a": 0.0
   },
   {
    "id": "D03",
@@ -344,9 +352,10 @@
    "tx": "fade",
    "sec": "inter",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.19,
    "cam": "The camera trucks slowly to the right in one continuous move.",
-   "tech": "T8"
+   "tech": "T8",
+   "clip_a": 0.0
   },
   {
    "id": "E02",
@@ -361,7 +370,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T8 T10"
+   "tech": "T8 T10",
+   "clip_a": 0.5
   },
   {
    "id": "F01",
@@ -374,9 +384,10 @@
    "tx": "glitch",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.32,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T9"
+   "tech": "T9",
+   "clip_a": 0.5
   },
   {
    "id": "F02",
@@ -389,9 +400,10 @@
    "tx": "cut",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.02,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T9"
+   "tech": "T9",
+   "clip_a": 0.0
   },
   {
    "id": "F03",
@@ -404,9 +416,10 @@
    "tx": "cut",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.37,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T9"
+   "tech": "T9",
+   "clip_a": 0.25
   },
   {
    "id": "F04",
@@ -421,7 +434,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T9"
+   "tech": "T9",
+   "clip_a": 0.25
   },
   {
    "id": "F05",
@@ -434,9 +448,10 @@
    "tx": "glitch",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.12,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.15
   },
   {
    "id": "F06",
@@ -462,7 +477,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.65
   },
   {
    "id": "F08",
@@ -475,9 +491,10 @@
    "tx": "fade",
    "sec": "verse",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.06,
    "cam": "The camera holds a close-up while the focus racks from the hands to her face.",
-   "tech": "T2"
+   "tech": "T2",
+   "clip_a": 0.0
   },
   {
    "id": "G01",
@@ -490,9 +507,10 @@
    "tx": "pixel",
    "sec": "pre",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.01,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 0.1
   },
   {
    "id": "G02",
@@ -505,9 +523,10 @@
    "tx": "glitch",
    "sec": "pre",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.02,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 0.25
   },
   {
    "id": "G03",
@@ -520,9 +539,10 @@
    "tx": "fade",
    "sec": "pre",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.04,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T3"
+   "tech": "T3",
+   "clip_a": 0.5
   },
   {
    "id": "H01",
@@ -546,9 +566,10 @@
    "tx": "pixel",
    "sec": "chorus",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.05,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T10"
+   "tech": "T10",
+   "clip_a": 0.25
   },
   {
    "id": "H03",
@@ -612,14 +633,15 @@
    "t1": 125.25,
    "kind": "h3",
    "frame": "s21",
-   "move": "Glitch hugs the glowing folder icon tightly while small temp-file icons drift away from her one by one, and she looks after them reluctantly.",
+   "move": "Right from the very first second, glitch hugs the glowing folder icon tightly while small temp-file icons drift away from her one by one, and she looks after them reluctantly.",
    "zone": "right",
    "tx": "cut",
    "sec": "chorus",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.48,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T10"
+   "tech": "T10",
+   "clip_a": 2.55
   },
   {
    "id": "H08",
@@ -720,14 +742,15 @@
    "t1": 136.55,
    "kind": "h3",
    "frame": "s22",
-   "move": "Glitch pretends to freeze like a crashed program, static stripes flicker across her, then she secretly opens one eye to peek.",
+   "move": "Right from the very first second, glitch pretends to freeze like a crashed program, static stripes flicker across her, then she secretly opens one eye to peek.",
    "zone": "left",
    "tx": "cut",
    "sec": "bridge",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.4,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T11"
+   "tech": "T11",
+   "clip_a": 0.4
   },
   {
    "id": "I02",
@@ -740,9 +763,10 @@
    "tx": "fade",
    "sec": "bridge",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.24,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T11"
+   "tech": "T11",
+   "clip_a": 1.5
   },
   {
    "id": "I03",
@@ -757,7 +781,8 @@
    "sing": false,
    "speed": 0.8,
    "cam": "The camera very slowly pushes in on her face.",
-   "tech": "T11"
+   "tech": "T11",
+   "clip_a": 1.25
   },
   {
    "id": "I04",
@@ -770,9 +795,10 @@
    "tx": "fade",
    "sec": "bridge",
    "sing": false,
-   "speed": 0.8,
+   "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T11"
+   "tech": "T11",
+   "clip_a": 0.0
   },
   {
    "id": "I05",
@@ -787,7 +813,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T12"
+   "tech": "T12",
+   "clip_a": 0.05
   },
   {
    "id": "I06",
@@ -800,9 +827,10 @@
    "tx": "cut",
    "sec": "bridge",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.06,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T12"
+   "tech": "T12",
+   "clip_a": 0.0
   },
   {
    "id": "I07",
@@ -815,9 +843,10 @@
    "tx": "fade",
    "sec": "bridge",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.03,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T12"
+   "tech": "T12",
+   "clip_a": 0.5
   },
   {
    "id": "I08",
@@ -863,9 +892,10 @@
    "tx": "pixel",
    "sec": "final",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.03,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T13"
+   "tech": "T13",
+   "clip_a": 0.1
   },
   {
    "id": "J03",
@@ -878,9 +908,10 @@
    "tx": "glitch",
    "sec": "final",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.12,
    "cam": "The camera slowly tilts up following the light.",
-   "tech": "T10 T13"
+   "tech": "T10 T13",
+   "clip_a": 0.5
   },
   {
    "id": "J04",
@@ -936,7 +967,8 @@
    "sing": false,
    "speed": 1.0,
    "cam": "The camera arcs slowly halfway around her at a steady speed.",
-   "tech": "T13"
+   "tech": "T13",
+   "clip_a": 0.05
   },
   {
    "id": "J07a",
@@ -1011,14 +1043,15 @@
    "t1": 183.4,
    "kind": "h3",
    "frame": "n4",
-   "move": "Glitch leaps toward the camera with one fist raised and her other hand reaching out, hair flying, light beams crossing behind her.",
+   "move": "Right from the very first second, glitch leaps toward the camera with one fist raised and her other hand reaching out, hair flying, light beams crossing behind her.",
    "zone": "big",
    "tx": "glitch",
    "sec": "final",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.44,
    "cam": "The camera holds a static shot on a tripod.",
-   "tech": "T13"
+   "tech": "T13",
+   "clip_a": 2.65
   },
   {
    "id": "J08b",
@@ -1072,9 +1105,10 @@
    "tx": "fade",
    "sec": "outro",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.01,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
-   "tech": "T14"
+   "tech": "T14",
+   "clip_a": 0.65
   },
   {
    "id": "K02",
@@ -1087,9 +1121,48 @@
    "tx": "fade",
    "sec": "outro",
    "sing": false,
-   "speed": 0.9,
+   "speed": 1.0,
    "cam": "The camera slowly pulls back at a gentle, steady speed.",
-   "tech": "T14"
+   "tech": "T14",
+   "clip_a": 0.0
+  }
+ ],
+ "sing_alt": [
+  {
+   "id": "A02v",
+   "t0": 1.75,
+   "t1": 3.5,
+   "kind": "h3",
+   "frame": "vA02",
+   "rig": "A02",
+   "sing": true,
+   "speed": 1.0,
+   "move": "Glitch sways gently to the beat and her antenna tips glow softly.",
+   "cam": "The camera slowly pushes in at a gentle, steady speed."
+  },
+  {
+   "id": "D03va",
+   "t0": 39.07,
+   "t1": 41.61,
+   "kind": "h3",
+   "frame": "vD03",
+   "rig": "D03",
+   "sing": true,
+   "speed": 1.0,
+   "move": "Glitch sways gently to the beat and her antenna tips glow softly.",
+   "cam": "The camera slowly pushes in at a gentle, steady speed."
+  },
+  {
+   "id": "D03vb",
+   "t0": 41.61,
+   "t1": 44.15,
+   "kind": "h3",
+   "frame": "vD03",
+   "rig": "D03",
+   "sing": true,
+   "speed": 1.0,
+   "move": "Glitch sways gently to the beat and her antenna tips glow softly.",
+   "cam": "The camera slowly pushes in at a gentle, steady speed."
   }
  ]
 }
