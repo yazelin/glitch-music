@@ -523,10 +523,10 @@
    "tx": "glitch",
    "sec": "pre",
    "sing": false,
-   "speed": 1.02,
+   "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
    "tech": "T3",
-   "clip_a": 0.25
+   "clip_a": 0.0
   },
   {
    "id": "G03",
