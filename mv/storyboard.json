@@ -360,8 +360,9 @@
    "lyric": "其實是在偷偷害羞",
    "move": "in",
    "scene": "她臉紅，用連帽衫長袖遮住半張臉，粉紅光暈。",
-   "prompt": "Close-up. Glitch blushes deeply, hiding the lower half of her face behind her long hoodie sleeves, only her shy sparkling eyes peeking out, antennas tilted bashfully. Soft pink glow and little floating pixel hearts.",
-   "tx": "pixel"
+   "prompt": "Close-up. Glitch blushes deeply, hiding the lower half of her face behind her long hoodie sleeves, only her shy sparkling eyes peeking out, antennas tilted bashfully. Soft pink glow and little floating pixel hearts. Exactly one small cyan pixel-cross mark, on the cheek on the LEFT side of the image, visible just above her sleeve; the cheek on the RIGHT side of the image shows only soft pink blush and plain skin.",
+   "tx": "pixel",
+   "take": "d"
   },
   {
    "id": "s24",
