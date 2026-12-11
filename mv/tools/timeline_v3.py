@@ -203,6 +203,11 @@ CUT = {
 for s in S:
     if s['id'] in CUT: s['clip_a'], s['speed'] = CUT[s['id']]
 
+# 重跑用（12-11 做到極致）：原片段動作太晚、成片要加速 1.4 倍以上的鏡，提示詞改成動作一開始就發生，挑節奏合的種子後不再靠加速
+EARLY = {'A01', 'H07', 'J08a', 'I01'}
+for s in S:
+    if s['id'] in EARLY: s['move'] = 'Right from the very first second, ' + s['move'][0].lower() + s['move'][1:]
+
 S.sort(key=lambda s: s['t0'])
 for a, b in zip(S, S[1:]):
     assert abs(a['t1'] - b['t0']) < 0.02, (a['id'], a['t1'], b['id'], b['t0'])
