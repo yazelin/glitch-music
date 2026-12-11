@@ -706,6 +706,96 @@
    "scene": "H3 唱歌鏡 D03（副歌一）：臥室半身微側開口唱",
    "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares floating), framed from the chest up, her body turned slightly to the side with her head tilted, her face slightly left of center, cheerful chorus energy. Glitch faces the camera and sings with a bright, happy smile, her mouth open mid-word so her lips, teeth and tongue are clearly visible, eyes looking straight into the camera. Both of her hands are below the bottom edge of the frame. Slender teen proportions as in the reference.",
    "take": "a"
+  },
+  {
+   "id": "vC01",
+   "scene": "H3 唱歌鏡 C01：room／window／PRO 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch by the big window with the night city lights behind her; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; excited, building-up mood. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vD01",
+   "scene": "H3 唱歌鏡 D01：room／desk／FW 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch next to her desk with the glowing monitor and cat-ear headphones behind her; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vD08",
+   "scene": "H3 唱歌鏡 D08：room／bed／HA 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch sitting on the edge of her bed with the pixel cat pillows behind her; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vD091",
+   "scene": "H3 唱歌鏡 D09_1：room／neon／LOOK 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch right under the pixel cat neon sign; seen from behind and slightly to the side, framed from the waist up, she looks back over her shoulder at the camera while singing; her back and hood face the camera. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vD11",
+   "scene": "H3 唱歌鏡 D11：room／fairy／D45 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch under the fairy lights by the curtains; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vF06",
+   "scene": "H3 唱歌鏡 F06：room／desk／LA 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch next to her desk with the glowing monitor and cat-ear headphones behind her; seen from a slightly low angle looking up at her, framed from the chest up, her face centered; playful, bright mood. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vH01",
+   "scene": "H3 唱歌鏡 H01：street／center／FW 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in the center of the stage under the spotlight; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vH03",
+   "scene": "H3 唱歌鏡 H03：street／barrier／D45 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch near the front barrier with the glowing fan lights behind her; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vH08",
+   "scene": "H3 唱歌鏡 H08：street／puddle／FC 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch on the wet street lane lined with small neon shop windows; seen from the front in a close-up from the shoulders up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vH091",
+   "scene": "H3 唱歌鏡 H09_1：street／center／PRO 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in the center of the stage under the spotlight; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vH11",
+   "scene": "H3 唱歌鏡 H11：street／shops／HA 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in front of glowing neon shop windows at the side of the stage; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vI08",
+   "scene": "H3 唱歌鏡 I08：dawn／quiet／D45 開口唱",
+   "prompt": "On a quiet rooftop at the first light of dawn, soft pale-gold and lavender sky, a few glowing pixel squares drifting gently, calm and warm, Glitch alone at the rooftop edge; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; a gentle, moved smile with glistening eyes. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ01",
+   "scene": "H3 唱歌鏡 J01：sky／railing／FW 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch at the rooftop railing with the city skyline far below; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ02a",
+   "scene": "H3 唱歌鏡 J02a：sky／beams／LA 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch under the sweeping colored light beams; seen from a slightly low angle looking up at her, framed from the chest up, her face centered; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ04",
+   "scene": "H3 唱歌鏡 J04：sky／tank／FC 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch beside a rooftop water tank and antenna mast; seen from the front in a close-up from the shoulders up, her face slightly left of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ07b",
+   "scene": "H3 唱歌鏡 J07b：sky／railing／HA 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch at the rooftop railing with the city skyline far below; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ07c1",
+   "scene": "H3 唱歌鏡 J07c_1：sky／beams／LOOK 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch under the sweeping colored light beams; seen from behind and slightly to the side, framed from the waist up, she looks back over her shoulder at the camera while singing; her back and hood face the camera. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
+  },
+  {
+   "id": "vJ09a",
+   "scene": "H3 唱歌鏡 J09a：sky／stars／PRO 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch against the open starry sky; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference."
   }
  ]
 }
