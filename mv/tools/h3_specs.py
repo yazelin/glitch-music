@@ -13,7 +13,8 @@ SB = {s['id']: s for s in json.load(open(MV / 'storyboard.json'))['shots'] + jso
 SHOTS = {s['id']: s for s in json.load(open(MV / 'anime_shots.json'))['shots']}
 SB.update({f['id']: f for f in json.load(open(MV / 'storyboard.json')).get('v3_frames', [])})
 # v3 時間軸的 H3 鏡：同一張舞蹈首幀（d*）只生一組，剪接時不同鏡取同一段的不同位置
-for t in json.load(open(MV / 'timeline_v3.json'))['shots']:
+_TL = json.load(open(MV / 'timeline_v3.json'))
+for t in _TL['shots'] + _TL.get('sing_alt', []):
     if t['kind'] != 'h3': continue
     key = t['frame'] if t['frame'].startswith('d') else t['id']
     dur = max(t['t1'] - t['t0'] + 0.6, 4.0) / t.get('speed', 1.0)
