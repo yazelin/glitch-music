@@ -12,10 +12,10 @@
    "tx": "cut",
    "sec": "intro",
    "sing": false,
-   "speed": 1.46,
+   "speed": 1.2,
    "cam": "The camera holds a static shot on a tripod.",
    "tech": "T1",
-   "clip_a": 0.9
+   "clip_a": 0.8
   },
   {
    "id": "A02",
@@ -105,7 +105,7 @@
    "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
    "tech": "T3",
-   "clip_a": 0.05
+   "clip_a": 0.5
   },
   {
    "id": "C01",
@@ -435,7 +435,7 @@
    "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
    "tech": "T9",
-   "clip_a": 0.25
+   "clip_a": 0.6
   },
   {
    "id": "F05",
@@ -638,10 +638,10 @@
    "tx": "cut",
    "sec": "chorus",
    "sing": false,
-   "speed": 1.48,
+   "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
    "tech": "T10",
-   "clip_a": 2.55
+   "clip_a": 0.3
   },
   {
    "id": "H08",
@@ -747,10 +747,10 @@
    "tx": "cut",
    "sec": "bridge",
    "sing": false,
-   "speed": 1.4,
+   "speed": 1.0,
    "cam": "The camera holds a static shot on a tripod.",
    "tech": "T11",
-   "clip_a": 0.4
+   "clip_a": 0.1
   },
   {
    "id": "I02",
@@ -965,10 +965,10 @@
    "tx": "glitch",
    "sec": "final",
    "sing": false,
-   "speed": 1.0,
+   "speed": 1.15,
    "cam": "The camera arcs slowly halfway around her at a steady speed.",
    "tech": "T13",
-   "clip_a": 0.05
+   "clip_a": 0.5
   },
   {
    "id": "J07a",
@@ -1048,10 +1048,10 @@
    "tx": "glitch",
    "sec": "final",
    "sing": false,
-   "speed": 1.44,
+   "speed": 1.2,
    "cam": "The camera rushes quickly in toward her face.",
    "tech": "T13",
-   "clip_a": 2.65
+   "clip_a": 0.46
   },
   {
    "id": "J08b",

@@ -8,7 +8,7 @@ from pathlib import Path
 MV = Path(__file__).resolve().parents[1]
 d = (MV / 'build' / 'data3.js').read_text()
 shots = json.loads(re.search(r'"shots":\s*(\[.*?\])\s*,\s*"', d, re.S).group(1))
-TL = {s['id']: s for s in json.load(open(MV / 'timeline_v3.json'))['shots']}
+_J = json.load(open(MV / 'timeline_v3.json')); TL = {s['id']: s for s in _J['shots'] + _J.get('sing_alt', [])}
 
 
 def clip_len(p):
