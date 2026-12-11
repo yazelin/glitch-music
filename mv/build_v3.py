@@ -58,7 +58,7 @@ FRAMES = {'wide': (0.82, 1160, 465), 'mid': (1.0, 1190, 330), 'close': (1.75, 10
           'xclose': (2.3, 960, 470)}
 snap = lambda t: min(B, key=lambda b: abs(b - t)) if min(abs(b - t) for b in B) < 0.2 else t
 # 逐格稽核後手動指定的取段起點（秒）：避開片段裡手指出錯的那幾格
-OFF = {'D09_0': 0.5, 'D10': 0.7}
+OFF = {'D09_0': 0.5, 'D10': 0.7, 'J07c_2': 0.3}   # J07c_2：d1k 片段 1.3 秒後變雙拳，改取前段
 shots, cams, clips, uses = [], [], {}, {}
 for s in TL:
     o = dict(id=s['id'], t0=s['t0'], t1=s['t1'], kind=s['kind'], zone=s['zone'], tx=s['tx'], sec=s['sec'])
