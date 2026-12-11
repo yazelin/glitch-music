@@ -2,7 +2,7 @@
 """v3 動畫版合成資料：mv/timeline_v3.json＋lyrics.lrc＋拍點＋卡拉 OK 逐字時間 → mv/build/data3.js（v3.html 讀）。
 H3 片段放在 mv/clips/<鍵>.mp4（選定的那一版，全幀關鍵格方便逐格取）；還沒有的鏡用首幀插圖推鏡代替。
   python3 mv/build_v3.py"""
-import json, os, sys
+import json, os, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
@@ -59,6 +59,18 @@ FRAMES = {'wide': (0.82, 1160, 465), 'mid': (1.0, 1190, 330), 'close': (1.75, 10
 snap = lambda t: min(B, key=lambda b: abs(b - t)) if min(abs(b - t) for b in B) < 0.2 else t
 # 逐格稽核後手動指定的取段起點（秒）：避開片段裡手指出錯的那幾格
 OFF = {'D09_0': 0.5, 'D10': 0.7, 'J07c_2': 0.3}   # J07c_2：d1k 片段 1.3 秒後變雙拳，改取前段
+_LEN = {}
+
+
+def clip_len(key):
+    """mv/clips/<鍵>.mp4 的長度（秒）。"""
+    if key not in _LEN:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(MV / 'clips' / f'{key}.mp4')],
+                           capture_output=True, text=True, check=True)
+        _LEN[key] = float(r.stdout.strip())
+    return _LEN[key]
+
+
 shots, cams, clips, uses = [], [], {}, {}
 for s in TL:
     o = dict(id=s['id'], t0=s['t0'], t1=s['t1'], kind=s['kind'], zone=s['zone'], tx=s['tx'], sec=s['sec'])
@@ -70,6 +82,10 @@ for s in TL:
         n = uses.get(key, 0); uses[key] = n + 1
         span = (s['t1'] - s['t0']) * s.get('speed', 1.0)
         o['off'] = round(min(1.3 * n, max(0.0, 4.3 - span)), 2) if key.startswith('d') else 0.0
+        if not key.startswith('d') and not s.get('sing') and 'clip' in o:
+            # 非舞蹈鏡：H3 是圖生影片，開頭幾乎等於首幀，動作在後段才發生 → 取段對齊片段尾端（唱歌鏡要對嘴，維持從頭取）
+            o['off'] = round(max(0.0, clip_len(key) - span - 0.1), 2)
+            if 'clip_a' in s: o['off'] = round(max(0.0, min(s['clip_a'] - 0.05, clip_len(key) - span - 0.1)), 2)   # 逐鏡指定的取段起點
         if s['id'] in OFF: o['off'] = OFF[s['id']]
     else:
         o['theme'] = s['theme']
