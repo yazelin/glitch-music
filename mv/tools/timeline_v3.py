@@ -160,6 +160,25 @@ sing_alt('A02v', 1.75, 3.5, 'vA02', 'A02')
 sing_alt('D03va', 39.07, 41.61, 'vD03', 'D03')
 sing_alt('D03vb', 41.61, 44.15, 'vD03', 'D03')
 
+# 其餘 18 鏡（12-11 亞澤：骨架一鏡都不留）。運鏡每鏡一種輕運鏡，相鄰鏡錯開；幅度小，對嘴優先
+CAMS = ['The camera slowly orbits a little to the left around her, keeping her face in view.',
+        'Gentle handheld camera with a slight natural sway.',
+        'The camera slowly orbits a little to the right around her, keeping her face in view.',
+        'The camera slowly tilts up from a slightly lower position.',
+        'The camera slowly pushes in at a gentle, steady speed.']
+_rest = [('C01', 19.5, 20.5), ('D01', 28.0, 32.11), ('D08', 49.41, 51.65), ('D09_1', 52.245, 52.709), ('D11', 55.43, 57.3),
+         ('F06', 83.33, 85.17), ('H01', 103.6, 111.43), ('H03', 117.93, 119.81), ('H08', 125.25, 127.47), ('H09_1', 127.919, 128.383),
+         ('H11', 131.17, 132.55), ('I08', 149.81, 153.0), ('J01', 153.0, 157.55), ('J02a', 157.55, 161.33), ('J04', 168.33, 173.31),
+         ('J07b', 178.69, 181.13), ('J07c_1', 181.464, 181.928), ('J09a', 184.61, 185.5)]
+_k = 0
+for rid, a, b in _rest:
+    fid = 'v' + rid.replace('_', '')
+    n = 2 if b - a > 4.4 else 1   # 長於約 4.4 秒的切段各自生成
+    for j in range(n):
+        sa, sb = a + (b - a) * j / n, a + (b - a) * (j + 1) / n
+        sing_alt(f"{rid}v{'ab'[j] if n > 1 else ''}", round(sa, 3), round(sb, 3), fid, rid)
+        SING_ALT[-1]['cam'] = CAMS[_k % len(CAMS)]; _k += 1
+
 # 剪接取段：非舞蹈 H3 鏡在 build_v3.py 一律對齊片段尾端（動作在後段才發生）。
 # 鏡太短、關鍵動作塞不進去的加速（最多 1.5 倍）；逐鏡判斷的結果與理由寫在註解。
 # 每鏡 (片段取段起點秒, speed)：codex 看整段每秒 4 格、照 move 欄找出關鍵動作在片段的時段後決定（12-11）。
