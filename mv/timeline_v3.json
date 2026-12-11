@@ -70,10 +70,10 @@
    "tx": "glitch",
    "sec": "verse",
    "sing": false,
-   "speed": 1.16,
+   "speed": 1.0,
    "cam": "The camera slowly tilts up from a slightly low angle.",
    "tech": "T2",
-   "clip_a": 0.25
+   "clip_a": 0.3
   },
   {
    "id": "B04",
@@ -491,7 +491,7 @@
    "tx": "fade",
    "sec": "verse",
    "sing": false,
-   "speed": 1.06,
+   "speed": 1.0,
    "cam": "The camera holds a close-up while the focus racks from the hands to her face.",
    "tech": "T2",
    "clip_a": 0.0
@@ -507,10 +507,10 @@
    "tx": "pixel",
    "sec": "pre",
    "sing": false,
-   "speed": 1.01,
+   "speed": 1.0,
    "cam": "The camera slowly pushes in at a gentle, steady speed.",
    "tech": "T3",
-   "clip_a": 0.1
+   "clip_a": 0.2
   },
   {
    "id": "G02",
