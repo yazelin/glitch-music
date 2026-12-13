@@ -149,7 +149,7 @@ python3 mv/tools/gen11.py o1 s01 s02 --parallel 3   # id 是 v3_frames 的 id（
 python3 mv/tools/gen11.py s05 --take b              # 重產另一版 → mv/art/raw/s05-b.png；選哪版寫在 v3_frames 該項的 take 欄
 ```
 
-格莉奇 MV 用的是自架在 .11 主機的 codex-image 服務（用 ChatGPT 帳號額度畫圖，帶參考圖）。沒有 .11 或任何同規格的服務時：
+格莉奇 MV 用的是作者自架的 codex-image 服務（用 ChatGPT 帳號額度畫圖，帶參考圖）。沒有同規格的服務時：
 
 ```bash
 python3 mv/tools/gen11.py o1 s01 --dry-run          # → mv/art/raw/<id>.prompt.json：完整提示詞、參考圖路徑、要存成的檔名

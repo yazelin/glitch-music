@@ -1,5 +1,5 @@
 {
- "_說明": "〈格莉奇 4KB〉MV 分鏡表。kind=art 插圖（prompt 給 .11 產圖，前面固定接 style-lock.txt）、rig 骨架演唱（mv/rig_cues.json 管表情）、bg 背景。start 是秒數，對齊 mv/lyrics.lrc（MV 專用字幕時間軸，比站上 tracks.json 的 LRC 準，見 README）。move：in 推近、out 拉遠、left/right 橫移。build.py 讀這份。 v2：rig 鏡有 theme（room/street/sky 各配背景）；插圖鏡 tx 是進場轉場（fade 淡入、pixel 像素溶解、glitch 故障切）。",
+ "_說明": "〈格莉奇 4KB〉MV 分鏡表。kind=art 插圖（prompt 給產圖服務（mv/tools/gen11.py），前面固定接 style-lock.txt）、rig 骨架演唱（mv/rig_cues.json 管表情）、bg 背景。start 是秒數，對齊 mv/lyrics.lrc（MV 專用字幕時間軸，比站上 tracks.json 的 LRC 準，見 README）。move：in 推近、out 拉遠、left/right 橫移。build.py 讀這份。 v2：rig 鏡有 theme（room/street/sky 各配背景）；插圖鏡 tx 是進場轉場（fade 淡入、pixel 像素溶解、glitch 故障切）。",
  "audio": "../audio/glitch-4kb.mp3",
  "title": "格莉奇 4KB",
  "end_card": {
