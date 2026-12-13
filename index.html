@@ -141,6 +141,22 @@
   .music-volume .music-range{height:4px}
   .music-volume output{width:34px;text-align:right;font-variant-numeric:tabular-nums}
 
+  /* MV：只有 tracks.json 帶 mv（YouTube id）的歌才出現按鈕；點了先顯示縮圖，再點才載入 YouTube */
+  .mv-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,10,.86);backdrop-filter:blur(4px)}
+  .mv-overlay[hidden]{display:none}
+  .mv-box{width:min(960px,100%);display:flex;flex-direction:column;gap:10px}
+  .mv-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mv-head h3{margin:0;color:var(--ink);font-size:.95rem}
+  .mv-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(var(--cy-rgb),.25)}
+  .mv-frame iframe,.mv-lite,.mv-lite img{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .mv-lite{padding:0;margin:0;background:#000;cursor:pointer}
+  .mv-lite img{object-fit:cover}
+  .mv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:rgba(255,0,60,.9);box-shadow:0 6px 22px rgba(0,0,0,.5)}
+  .mv-play::after{content:"";position:absolute;left:30px;top:15px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+  .mv-lite:hover .mv-play,.mv-lite:focus-visible .mv-play{background:#ff003c}
+  .mv-links{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem}
+  .mv-links a{color:var(--cy)}
+  .mv-links a[hidden]{display:none}
   .music-lyrics-panel{position:absolute;inset:0 0 0 auto;z-index:8;width:min(350px,88%);display:flex;flex-direction:column;
     background:rgba(var(--panel2-rgb),.97);border-left:1px solid rgba(var(--purple-rgb),.22);box-shadow:-18px 0 45px rgba(0,0,0,.52);
     transform:translateX(102%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
@@ -290,7 +306,7 @@
     <div class="music-controls">
       <div class="music-title-row">
         <div><div class="music-title" id="music-title">格莉奇 4KB</div><div class="music-artist" id="music-artist">yaze_lin_j303</div><div class="music-share-actions" id="music-share-actions" style="display:none"><button class="music-lyrics-toggle" id="music-save" type="button" title="存進本機曲庫，之後離線也能聽">存進曲庫</button><button class="music-lyrics-toggle" id="music-dl" type="button" title="把 mp3 存成檔案">下載</button></div></div>
-        <div class="music-title-actions"><span class="music-status" id="music-status">準備播放</span><button class="music-lyrics-toggle" id="music-mode" type="button" title="播放模式">循環</button><button class="music-lyrics-toggle" id="music-lyrics-toggle" type="button" aria-expanded="false" aria-controls="music-lyrics">歌詞</button></div>
+        <div class="music-title-actions"><span class="music-status" id="music-status">準備播放</span><button class="music-lyrics-toggle" id="music-mode" type="button" title="播放模式">循環</button><button class="music-lyrics-toggle" id="music-mv" type="button" title="看這首歌的 MV" hidden>看 MV</button><button class="music-lyrics-toggle" id="music-lyrics-toggle" type="button" aria-expanded="false" aria-controls="music-lyrics">歌詞</button></div>
       </div>
       <input class="music-range" id="music-progress" type="range" min="0" max="195" value="0" step="0.1" aria-label="播放進度">
       <div class="music-time"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div>
@@ -348,6 +364,13 @@
     <div class="music-lyrics-scroll" id="music-lyrics-scroll"></div>
   </aside>
 
+  <div class="mv-overlay" id="mv-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="mv-title">
+    <div class="mv-box">
+      <div class="mv-head"><h3 id="mv-title">MV</h3><button class="music-lyrics-close" id="mv-close" type="button" aria-label="關閉 MV">×</button></div>
+      <div class="mv-frame" id="mv-frame"><button class="mv-lite" id="mv-lite" type="button" aria-label="播放 MV（載入 YouTube）"><img id="mv-thumb" alt="" decoding="async"><span class="mv-play" aria-hidden="true"></span></button></div>
+      <div class="mv-links"><a id="mv-making" href="mv-making/" hidden>這支 MV 怎麼做的</a><a id="mv-yt" href="#" target="_blank" rel="noopener">到 YouTube 看</a></div>
+    </div>
+  </div>
   <div id="picker" hidden>
     <div class="picker-box">
       <div class="lib-head"><span>從曲庫加入</span><span class="lib-hint"></span><button class="chip" id="picker-done" type="button">完成</button></div>
@@ -383,6 +406,7 @@ try{if(location.hostname==="yazelin.github.io"&&navigator.sendBeacon)navigator.s
 import { parseId3 } from './js/id3.js';
 import { parseMp4Meta } from './js/mp4meta.js';
 import { parseLrc, lineIndexAt } from './js/lrc.js';
+import { validMvId, mvThumbUrl, mvEmbedUrl, mvWatchUrl } from './js/mv.js';
 
 const $=id=>document.getElementById(id);
 // 本機/同源曲走 audioLocal(可接頻譜 graph);網路曲/電台走 audioNet——
@@ -550,6 +574,7 @@ el.addEventListener('ended',e=>{if(e.target===audio)onEnded();});
 }
 function onPlayEvt(){
   hadError=false;document.body.classList.add('playing');
+  if(mvOpen)closeMv();
   playIcon.setAttribute('href','#i-pause');playBtn.title='暫停';playBtn.setAttribute('aria-label','暫停');statusEl.textContent='播放中';
   if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing';
   syncMini();startVisualizer();
@@ -1076,6 +1101,7 @@ $('radio-add').addEventListener('click',async()=>{
 function playStation(i){
   const st=stations[i];if(!st)return;
   radioMode=true;currentStation=i;document.body.classList.add('radio-on');
+  if(mvOpen)closeMv();setMvButton(null);
   $('music-title').textContent=st.name;$('music-artist').textContent=(st.desc||'')+' · 24/7 電台';
   $('music-cover').src='images/icon-v2-192.png';
   if(audio!==audioNet){audio.pause();audio=audioNet;audio.volume=Number(volume.value);}
@@ -1108,6 +1134,7 @@ window.addEventListener('popstate',e=>{
   const st=e.state||{v:'player',pl:null};
   if(!st.pk&&!$('picker').hidden){$('picker').hidden=true;renderDetail();}
   if(!st.lyr&&lyricsPanel.classList.contains('show'))setLyrics(false,true);
+  if(!st.mv&&mvOpen)closeMv(true);
   if(st.pl!==undefined)currentPl=st.pl;
   setView(st.v||'player',true);
 });
@@ -1302,6 +1329,40 @@ async function downloadShared(){
 saveBtn.addEventListener('click',saveSharedToLibrary);
 dlBtn.addEventListener('click',downloadShared);
 
+/* --- MV：看 MV 時暫停音樂；關掉時拿掉 iframe（YouTube 跟著停），音樂維持暫停，按播放就接著聽 --- */
+const mvBtn=$('music-mv'),mvOverlay=$('mv-overlay'),mvFrame=$('mv-frame'),mvLite=$('mv-lite');
+let mvOpen=false;
+function setMvButton(t){mvBtn.hidden=radioMode||!validMvId(t?.mv);}
+function resetMvFrame(){mvFrame.querySelector('iframe')?.remove();mvLite.hidden=false;}
+function openMv(){
+  const t=tracks[cursor];if(radioMode||!t||!validMvId(t.mv)||mvOpen)return;
+  history.pushState({v:document.body.dataset.view,pl:currentPl,mv:1},'');
+  audio.pause();
+  $('mv-title').textContent=t.title+' · MV';
+  $('mv-thumb').src=mvThumbUrl(t.mv);$('mv-thumb').alt=t.title+' MV 縮圖';
+  $('mv-yt').href=mvWatchUrl(t.mv);
+  const mk=$('mv-making');
+  if(typeof t.mvMaking==='string'&&/^[\w\-./]+$/.test(t.mvMaking)&&!t.mvMaking.includes('..')){mk.href=t.mvMaking;mk.hidden=false;}else mk.hidden=true;
+  resetMvFrame();mvOverlay.hidden=false;mvOpen=true;mvLite.focus();
+}
+function closeMv(fromPop){
+  if(!mvOpen)return;
+  if(!fromPop){history.back();return;} // 交給 popstate 關,保持 stack 平衡
+  resetMvFrame();mvOverlay.hidden=true;mvOpen=false;
+  if(!mvBtn.hidden)mvBtn.focus();
+}
+mvBtn.addEventListener('click',openMv);
+$('mv-close').addEventListener('click',()=>closeMv());
+mvOverlay.addEventListener('click',e=>{if(e.target===mvOverlay)closeMv();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mvOpen)closeMv();});
+mvLite.addEventListener('click',()=>{
+  const t=tracks[cursor];if(!t||!validMvId(t.mv))return;
+  const f=document.createElement('iframe');
+  f.src=mvEmbedUrl(t.mv);f.title=t.title+' MV';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  mvLite.hidden=true;mvFrame.appendChild(f);
+});
+
 function playTrack(i,autoplay){
   radioMode=false;currentStation=-1;document.body.classList.remove('radio-on');destroyHls();
   cursor=i;const t=tracks[i];if(!t)return;
@@ -1315,6 +1376,7 @@ function playTrack(i,autoplay){
   if(next!==audio){audio.pause();audio.removeAttribute('src');audio.load();audio=next;audio.volume=Number(volume.value);}
   audio.src=trackUrl(t);progress.max=t.duration||1;updateProgress();
   shareActions.style.display=t.kind==='shared'?'flex':'none';
+  if(mvOpen)closeMv();setMvButton(t);
   renderPlaylist();renderLyrics(t);setMediaSession(t);syncMini();
   kvSet('last',t.id).catch(()=>{});
   if(autoplay)toggle();

@@ -4,8 +4,8 @@
    yazelin.github.io 是共用 origin：只清 glmusic- 前綴，不碰其他站的快取。 */
 
 /* cache:start — scripts/update_sw_hashes.py 產生，勿手改 */
-const SHELL_CACHE = 'glmusic-shell-2ba6e4c8a6fb';
-const ASSET_CACHE = 'glmusic-assets-089c7947962a';
+const SHELL_CACHE = 'glmusic-shell-1b8e0dae8466';
+const ASSET_CACHE = 'glmusic-assets-b6d4a958378b';
 /* cache:end */
 const KEEP = [SHELL_CACHE, ASSET_CACHE];
 const MATCH = { ignoreSearch: true, ignoreVary: true };
@@ -13,7 +13,7 @@ const MATCH = { ignoreSearch: true, ignoreVary: true };
 const SHELL_FILES = [
 /* shell:start */
   './', './index.html', './manifest.webmanifest', './tracks.json',
-  './js/id3.js', './js/lrc.js', './js/mp4meta.js', './js/vendor-hls.light.min.js',
+  './js/id3.js', './js/lrc.js', './js/mp4meta.js', './js/mv.js', './js/vendor-hls.light.min.js',
   './images/icon-v2-192.png', './images/icon-v2-512.png', './images/icon-v2-maskable-512.png', './images/og-cover.jpg'
 /* shell:end */
 ];
