@@ -7,10 +7,15 @@ LIST=$(realpath "$1"); WF=$(cd "$(dirname "$0")/colab" && pwd); LOG=$(dirname "$
 ROUNDS=${ROUNDS:-6}; GPUS=${GPUS:-"G4 H100 A100 L4"}
 cd "$WF"
 cleanup() {
-  python3 cloud/colab_h3.py --name ${SESSION:-h3mv} stop >/dev/null 2>&1
-  echo "[關機] 完成；帳號狀態：$(colab usage 2>&1 | grep -E 'balance|rate|Active' | tr '\n' ' ')" | tee -a "$LOG"
+  python3 cloud/colab_h3.py --name ${SESSION:-h3mv} stop >>"$LOG" 2>&1
+  if colab sessions 2>&1 | grep -qw "${SESSION:-h3mv}"; then
+    echo "[關機] 失敗：session ${SESSION:-h3mv} 還在，請手動 colab stop" | tee -a "$LOG"
+  else
+    echo "[關機] 完成；帳號狀態：$(colab usage 2>&1 | grep -E 'balance|rate|Active' | tr '\n' ' ')" | tee -a "$LOG"
+  fi
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'echo "[中斷]" | tee -a "$LOG"; exit 130' INT TERM
 mapfile -t SPECS < "$LIST"
 echo "[開始] $(date) 共 ${#SPECS[@]} 段；餘額 $(colab usage 2>&1 | grep balance)" | tee "$LOG"
 got=""
@@ -27,5 +32,7 @@ if [ -z "$got" ]; then echo "[失敗] 所有 GPU 都分不到" | tee -a "$LOG"; 
 echo "[$got] 開到了，整批在這台跑" | tee -a "$LOG"
 inst=1; [ "$got" = G4 ] && inst=2
 python3 cloud/colab_h3.py --name ${SESSION:-h3mv} batch --gpu "$got" --instances "$inst" --h3-only "${SPECS[@]}" >>"$LOG" 2>&1
+rc=$?
 ok=$(for s in "${SPECS[@]}"; do [ -s "$(dirname "$s")/clip.mp4" ] && echo y; done | wc -l)
-echo "[結束] $(date) 成品 $ok / ${#SPECS[@]}" | tee -a "$LOG"
+echo "[結束] $(date) 成品 $ok / ${#SPECS[@]}（batch 結束碼 $rc）" | tee -a "$LOG"
+[ "$rc" -eq 0 ] && [ "$ok" -eq "${#SPECS[@]}" ] || exit 1

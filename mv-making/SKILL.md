@@ -188,11 +188,11 @@ SESSION=h3mvA bash mv/tools/run_h3_mv.sh mv/h3/fixA.txt                # → 每
 - `run_h3_mv.sh` 依序試 G4、H100、A100、L4，開到哪台就整批在那台跑；全部分不到就隔 10 分鐘再輪，最多 `ROUNDS` 輪（預設 6）。不管成功、失敗、中斷都會關機，log 記開始與結束的運算單元餘額。
 - 片段長度由時間軸算：取段起點（`CUT` 的第一個數）＋鏡長 × 倍速＋0.6 秒，最少 4 秒。
 - 同一個帳號同時最多開兩台；兩批並行時 `SESSION` 要不同名。
-- Colab 機器要從 Hugging Face 下載約 55 GB 權重，裝好約 20～30 分鐘，費用照算。權重是公開的不用金鑰；遇到限流，在 `mv/tools/colab/cloud/vm/setup_h3.py` 執行下載前設 `HF_TOKEN` 環境變數再重跑。下載紀錄在 log 裡。
+- Colab 機器要從 Hugging Face 下載約 55 GB 權重（6 個檔），開機後裝機這段照樣計費。2026-12-13 用這個 repo 實測一段：A100 每小時 9.59 單元，裝機 301 秒、生成一段 4.5 秒片段 347 秒，從開機到關機共花 1.50 單元。權重是公開的不用金鑰；遇到限流，在 `mv/tools/colab/cloud/vm/setup_h3.py` 執行下載前設 `HF_TOKEN` 環境變數再重跑。下載紀錄在 log 裡。
 - 重跑同一個鍵與種子前，先刪掉舊的 `mv/h3/<鍵>_s<種子>/clip.mp4`，不然 log 的「成品 N / N」會把舊檔算進去。
 - 費用參考：格莉奇 MV A100 一批 53 段約 4.2 小時、L4 一批 28 段約 4.8 小時；全片從 536.40 用到 246.32 單元。
 
-驗收：log 最後一行是 `[結束] … 成品 N / N`、`[關機] 完成` 且 `Active assignments: 0`；每個 `mv/h3/<鍵>_s<種子>/clip.mp4` 存在。開機沒成功時先 `colab sessions` 確認沒有殘留機器。
+驗收：log 最後是 `[結束] … 成品 N / N（batch 結束碼 0）`、`[關機] 完成` 且 `Active assignments: 0`（腳本會再查一次 `colab sessions`，session 還在就印 `[關機] 失敗`，這時手動 `colab stop`）；腳本結束碼 0 代表全部成功；每個 `mv/h3/<鍵>_s<種子>/clip.mp4` 存在。開機沒成功時先 `colab sessions` 確認沒有殘留機器。
 
 ## 步驟 6：稽核與挑片
 
