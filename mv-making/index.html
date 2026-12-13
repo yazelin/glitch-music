@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>〈格莉奇 4KB〉MV 製作全紀錄｜從意境到合成</title>
-<meta name="description" content="一支 195 秒的角色動畫 MV 怎麼做出來：意境與節拍、編舞、畫風鎖定、首幀產圖、H3 動畫、骨架對嘴、卡拉 OK 字幕、逐根數手指的驗收，到逐格合成。附半成品與工具說明。">
+<meta name="description" content="一支 195 秒、82 個鏡頭全部用 H3 生成的角色動畫 MV 怎麼做出來：意境與節拍、編舞、畫風鎖定、首幀產圖、H3 動畫、唱歌鏡對嘴、卡拉 OK 字幕、逐格驗收，到逐格合成。從 v1 到 v5 的歷程、半成品與工具說明。">
 <meta property="og:title" content="〈格莉奇 4KB〉MV 製作全紀錄">
-<meta property="og:description" content="意境、編舞、畫風鎖定、首幀、H3 動畫、骨架對嘴、卡拉 OK 字幕、驗收與合成，九個步驟的做法與踩過的坑。">
-<meta property="og:image" content="https://yazelin.github.io/glitch-music/mv-making/assets/firstframes-dance.webp">
+<meta property="og:description" content="意境、編舞、畫風鎖定、首幀、H3 動畫、唱歌鏡對嘴、卡拉 OK 字幕、驗收與合成，九個步驟的做法、五個版本的歷程與踩過的坑。">
+<meta property="og:image" content="https://yazelin.github.io/glitch-music/mv-making/assets/yt-poster.webp">
 <link rel="canonical" href="https://yazelin.github.io/glitch-music/mv-making/">
 <style>
 :root{--bg:#120e26;--panel:#1d1838;--panel2:#262049;--ink:#efeaff;--ink2:#b9b0da;--cy:#5ee7ff;--pink:#ff7ac6;--mint:#8ff0cf;--purple:#a98bff;--warn:#ffb36b;--line:#3a3366}
@@ -48,6 +48,14 @@ figcaption{color:var(--ink2);font-size:14px;margin-top:6px}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .vids figure{margin:0}
 .placeholder{border:2px dashed var(--pink);border-radius:14px;padding:40px 20px;text-align:center;color:var(--pink);font-size:20px;font-weight:800;background:repeating-linear-gradient(45deg,#1d1838,#1d1838 12px,#221c44 12px,#221c44 24px)}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;padding:0;color:inherit;font:inherit}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:60px;border-radius:16px;background:rgba(255,0,60,.88);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.yt .play::after{content:"";border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.yt:hover .play,.yt:focus-visible .play{background:#ff003c}
+.yt .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left;font-size:15px;color:#fff}
+blockquote{margin:12px 0;padding:8px 16px;border-left:4px solid var(--pink);background:var(--panel);border-radius:6px;color:var(--ink)}
+blockquote cite{display:block;font-style:normal;color:var(--ink2);font-size:14px;margin-top:2px}
 .placeholder small{display:block;font-weight:400;color:var(--ink2);font-size:15px;margin-top:6px}
 ul.tight li{margin:4px 0}
 .dl a{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);text-decoration:none}
@@ -64,21 +72,22 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
  <div class="wrap">
   <div class="kicker">格莉奇音樂｜MV 製作全紀錄</div>
   <h1>〈格莉奇 4KB〉動畫 MV<br>從意境到合成的九個步驟</h1>
-  <p class="lead">格莉奇是只有 4KB 記憶體的小 AI，這首歌講她從怕被忘記走到相信自己會被記得。這一頁把 195 秒的動畫 MV 怎麼做出來整理成九個步驟，每一步寫做什麼、為什麼、用哪支工具、踩過什麼坑，半成品也一起放上來。想替自己的角色做一支 MV 的人，可以照著走一遍。</p>
-  <p class="lead" style="font-size:15px">分工：方向、取捨和每一關的驗收由亞澤決定；分鏡、提示詞、腳本、產圖與合成由 AI 代理（Claude Code、codex）執行。</p>
+  <p class="lead">格莉奇是只有 4KB 記憶體的小 AI，這首歌講她從怕被忘記走到相信自己會被記得。這一頁把 195 秒的動畫 MV 怎麼做出來整理成九個步驟，每一步寫做什麼、為什麼、用哪支工具、踩過什麼坑，半成品也一起放上來。成片是第五版（v5）：82 個鏡頭全部是 H3 生成的動畫，連唱歌的近景也是。想替自己的角色做一支 MV 的人，可以照著走一遍。</p>
+  <p class="lead" style="font-size:15px">分工：MV 的做法與每一個決定由林亞澤做；分鏡、提示詞、腳本、產圖、動畫生成與合成由 Claude Code 執行，逐格稽核由 Codex 執行。</p>
  </div>
 </header>
 
 <nav class="toc" aria-label="目錄">
  <ol>
   <li><a href="#final">成片</a></li>
+  <li><a href="#versions">v1→v5</a></li>
   <li><a href="#terms">名詞</a></li>
   <li><a href="#s1">1 意境與節拍</a></li>
   <li><a href="#s2">2 編舞</a></li>
   <li><a href="#s3">3 畫風鎖定</a></li>
   <li><a href="#s4">4 首幀</a></li>
   <li><a href="#s5">5 H3 動畫</a></li>
-  <li><a href="#s6">6 骨架對嘴</a></li>
+  <li><a href="#s6">6 唱歌鏡</a></li>
   <li><a href="#s7">7 卡拉 OK 字幕</a></li>
   <li><a href="#s8">8 驗收</a></li>
   <li><a href="#s9">9 合成</a></li>
@@ -90,16 +99,63 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
 
 <section class="step" id="final">
  <h2>成片</h2>
- <div class="placeholder">v3 動畫版成片：待 v3<small>動畫片段還在產、合成還在跑。成片審過後會放在這裡，並附 YouTube 連結。</small></div>
+ <button class="yt" type="button" data-yt="bQKrFd35btA" aria-label="播放〈格莉奇 4KB〉MV（YouTube）">
+  <img src="assets/yt-poster.webp" alt="〈格莉奇 4KB〉MV 縮圖：格莉奇張嘴笑著唱" width="960" height="540" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+  <span class="cap">〈格莉奇 4KB〉格莉奇第一支 MV（v5）｜點了才載入 YouTube</span>
+ </button>
+ <p style="font-size:15px;color:var(--ink2)">YouTube 頻道：<a href="https://www.youtube.com/@glitch-4kb" target="_blank" rel="noopener">@glitch-4kb</a>｜<a href="https://youtu.be/bQKrFd35btA" target="_blank" rel="noopener">直接到 YouTube 看</a>｜歌曲在<a href="../">格莉奇音樂</a>可以聽，附動態歌詞。</p>
+ <div class="grid4">
+  <div class="card"><b>82</b> 個鏡頭，全部是 H3 生成的動畫</div>
+  <div class="card"><b>25</b> 個唱歌鏡，人聲軌一起送進 H3 對嘴</div>
+  <div class="card"><b>22</b> 個副歌招牌舞鏡</div>
+  <div class="card"><b>398</b> 段 H3 候選片段，從裡面挑</div>
+ </div>
  <figure>
-  <video src="assets/v3-chorus1-preview.mp4" controls playsinline preload="metadata"></video>
-  <figcaption>先看半成品：副歌一的合成預覽（12-11，30 秒）。成片以 v3 定稿為準。</figcaption>
+  <img src="assets/v5-contact-sheet.webp" alt="v5 每一鏡在鏡頭中段截一格，82 格依播出順序排成的總覽圖" loading="lazy" width="1948" height="1525">
+  <figcaption>v5 總覽：82 鏡各在鏡頭中段截一格，依播出順序由左到右、由上到下。</figcaption>
  </figure>
- <p>這支 MV 出過三版。v1 是 33 個鏡頭，用 28 張插圖慢慢推近，副歌由會動的 2D 角色唱；v2 改成每句換一次遠近、對準拍子切，加上故障閃光和逐字跳出的口白大字；v3 是這一頁主要記錄的版本，大部分鏡頭改成 AI 生成的動畫，副歌有一套固定的招牌舞。</p>
+</section>
+
+<section class="step" id="versions">
+ <h2>從 v1 到 v5</h2>
+ <p>這支 MV 從 12-10 晚上開工，到 12-12 清晨出 v5，一共出了五版。每一版都是亞澤看完之後決定往哪裡改。</p>
+ <div class="tablewrap"><table>
+  <tr><th>版本</th><th>出片</th><th>畫面怎麼來</th><th>為什麼往下一版改</th></tr>
+  <tr><td>v1</td><td>12-10 21:42</td><td>33 個鏡頭，28 張插圖慢慢推近；副歌由 2D 骨架角色唱</td><td>插圖不會動，角色幾乎只有揮手</td></tr>
+  <tr><td>v2</td><td>12-10 22:25</td><td>同一批插圖，每句換一次遠近、對準拍子切，加故障閃光、逐字跳出的口白大字、像素溶解轉場</td><td>亞澤要送 Colab 做成日本動畫風、要跳舞、要笑著唱</td></tr>
+  <tr><td>v3</td><td>12-11 13:53</td><td>78 鏡：58 個 H3 動畫鏡、20 個骨架唱歌鏡；副歌招牌舞 M1–M9、卡拉 OK 字幕</td><td>H3 鏡在成片裡全部停在第 0 格，看起來跟 v2 差不多</td></tr>
+  <tr><td>v4</td><td>12-11 15:40</td><td>修好第 0 格；非舞蹈鏡改取動作真正發生的那一段；骨架鏡還是 20 個</td><td>亞澤看過 H3 生成的對嘴，要骨架鏡能不用就不用</td></tr>
+  <tr><td>v5</td><td>12-12 06:49</td><td>82 鏡全部 H3：20 個骨架鏡換成 H3 唱歌分段，逐格稽核後挑片取段</td><td>定稿，12-13 上傳 YouTube</td></tr>
+ </table></div>
+ <h3>v1、v2：插圖推鏡</h3>
+ <p>v1 用插圖加推鏡撐畫面，唱歌的部分交給格莉奇的 2D 骨架（<a href="https://github.com/yazelin/glitch-2d">glitch-2d</a>），嘴型吃人聲音量。v2 在同一批插圖上加剪接節奏：每句換景別、切點對拍、故障特效、口白大字逐字跳出。這段時間亞澤提了幾件事：</p>
+ <blockquote>另外 他的MV我們是會送去colab google gpu 製作成動畫嗎? 就和之前夕生寶箱怪類似 拍成MV 日本動漫風?<cite>亞澤，12-10</cite></blockquote>
+ <blockquote>然後 她的動作感覺有一點少 只有揮手 是不是會跳舞會比較好一點?<cite>亞澤，12-10</cite></blockquote>
+ <blockquote>然後她唱歌時對嘴但是並不是笑著唱的感覺?<cite>亞澤，12-10</cite></blockquote>
+ <p>這三句變成 v3 的三個方向：插圖改成 H3 動畫（<a href="#s5">第 5 步</a>）、副歌排一套招牌舞（<a href="#s2">第 2 步</a>）、骨架換成笑口加腮紅的 MV 專用版。</p>
+ <h3>v3：H3 動畫版，但動畫沒有動</h3>
+ <p>v3 有 58 個鏡頭換成 H3 片段，副歌的唱段仍是骨架。亞澤看完：</p>
+ <blockquote>我怎麼看起來跟v2沒什麼差<cite>亞澤，12-11</cite></blockquote>
+ <blockquote>比如說第1段影片 不是應該格莉奇從抱腳到頭抬起張眼 怎麼在MV裡是一直抱著跟本是圖片不是影片???? 是不是剪錯了呢??是不是搞錯檔案了呢??<cite>亞澤，12-11</cite></blockquote>
+ <p>查下去是合成頁的錯：合成頁用 Python 內建的 http.server 讀 H3 片段，這個伺服器不支援 Range 請求，影片每次 seek 都跳回第 0 格。所以 v3 每個 H3 鏡在成片裡都是一張靜止的首幀，加上推鏡，看起來就跟 v2 的插圖一樣。修法寫在<a href="#s9">第 9 步</a>。</p>
  <figure>
-  <img src="assets/v2-contact-sheet.webp" alt="v2 版每一鏡截一格拼成的總覽圖" loading="lazy" width="1200" height="1490">
-  <figcaption>v2 總覽：每一鏡在鏡頭中段截一格（<span class="tool">mv/tools/contact.cjs</span>）。v3 的分鏡時間軸就是以 v2 為底。</figcaption>
+  <img src="assets/v3-vs-v5-frame0.webp" alt="第 1 鏡 A01 在 0.15、0.6、1.1、1.65 秒各一格：上排 v3 一直抱著腿不動，下排 v5 抬頭張眼" loading="lazy" width="1600" height="458">
+  <figcaption>第 1 鏡 A01，同樣四個時間點（0.15、0.6、1.1、1.65 秒）。上排 v3：H3 片段卡在第 0 格，她一直抱著腿。下排 v5：抬起頭、張開眼睛。</figcaption>
  </figure>
+ <h3>v4：修好第 0 格，取對段落</h3>
+ <p>H3 片段改用 blob URL 讀進來再 seek，片段真的動起來之後，另一個問題就看得到了：H3 片段約 4.5 秒，鏡頭常常只有 2 秒多，從頭取的話，關鍵動作還沒發生鏡頭就切走。v4 改成每個非舞蹈鏡逐鏡指定從片段第幾秒開始取，必要時最多加速到 1.5 倍，理由寫在時間軸的註解裡。v3 已經有一個 H3 唱歌鏡（主歌一的 B01，人聲一起送進 H3）。亞澤在 h3/ 資料夾看過 H3 片段後，問骨架唱的部分能不能都不要：</p>
+ <blockquote>對 我覺得能不用就不用 因為我看到她生成的對嘴比骨架能夠更動漫感<cite>亞澤，12-11</cite></blockquote>
+ <blockquote>甚至格莉奇也有可能不同角度拍她<cite>亞澤，12-11</cite></blockquote>
+ <blockquote>我就是要動畫 我們要做到極致 你忘了嗎<cite>亞澤，12-11</cite></blockquote>
+ <p>先拿 A02、D03 兩鏡試做 H3 唱歌版，跟 v4 的骨架版並排：</p>
+ <figure style="max-width:760px">
+  <video src="assets/sing-rig-vs-h3.mp4" controls playsinline preload="metadata"></video>
+  <figcaption>左：v4 的骨架唱歌鏡。右：H3 唱歌鏡（A02、D03 試做）。有聲音，對嘴要開聲音看。</figcaption>
+ </figure>
+ <h3>v5：一個骨架鏡都沒有</h3>
+ <p>20 個骨架鏡全部換成 H3 唱歌分段：長鏡切成兩段，相鄰兩段的景別、角度、背景角落錯開，同一句歌不會連續兩鏡長得一樣。換完是 82 鏡：24 段唱歌分段加上原本的 B01，共 25 個唱歌鏡。唱歌鏡另外做對嘴稽核（<a href="#s6">第 6 步</a>），全片的 H3 片段再跑兩輪逐格稽核，有問題的鏡頭重畫首幀、每鏡換 4 個種子重跑，再從稽核通過的片段裡挑。原片段動作太晚、成片要加速 1.4 倍以上的鏡頭，首幀改畫成動作的起始姿勢，提示詞改成動作一開始就發生，不再靠加速。全片前後一共產了 398 段 H3 候選。</p>
+ <p>Colab 的用量：MV 的 H3 開工前帳號餘額 536.40 運算單元，v5 最後一批跑完剩 246.32，共用掉約 290 運算單元（數字出自每批 log 記下的餘額）。</p>
 </section>
 
 <section class="step" id="terms">
@@ -111,8 +167,9 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
   <div class="card"><b>H3</b><br>MiniMax 的影片模型，把一張圖加一段動作描述，變成幾秒的動畫。</div>
   <div class="card"><b>Colab</b><br>Google 的雲端電腦，可以按小時租顯卡，費用用「運算單元」計算。</div>
   <div class="card"><b>種子</b><br>一個數字。同一份描述換不同種子，AI 會給出不同的版本，好的留下。</div>
-  <div class="card"><b>骨架（rig）</b><br>把角色拆成頭、眼、嘴、手等零件，用程式控制它們動，像電子紙娃娃。</div>
-  <div class="card"><b>合成</b><br>把動畫、骨架角色、字幕、特效疊成最後的一格一格畫面，再接成影片。</div>
+  <div class="card"><b>骨架（rig）</b><br>把角色拆成頭、眼、嘴、手等零件，用程式控制它們動，像電子紙娃娃。v1 到 v4 用它唱歌，v5 拿掉了。</div>
+  <div class="card"><b>唱歌鏡</b><br>把那一段人聲一起送進 H3，讓生成的動畫跟著歌對嘴。</div>
+  <div class="card"><b>合成</b><br>把動畫片段、字幕、特效疊成最後的一格一格畫面，再接成影片。</div>
  </div>
 </section>
 
@@ -146,14 +203,14 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
 
 <section class="step" id="s2">
  <h2><span class="num">2</span>編舞：招牌副歌舞</h2>
- <p><b>做什麼：</b>參考偶像和 VTuber 原創曲的副歌舞，每句歌詞配一個手勢，手勢對準歌詞的字，三段副歌用同一套，觀眾才記得住。每個動作是一段 1.5–3 秒的 H3 動畫，靠剪接串成一支舞，跟骨架對嘴的近景交錯。</p>
+ <p><b>做什麼：</b>參考偶像和 VTuber 原創曲的副歌舞，每句歌詞配一個手勢，手勢對準歌詞的字，三段副歌用同一套，觀眾才記得住。每個動作是一段 1.5–3 秒的 H3 動畫，靠剪接串成一支舞，跟唱歌鏡的近景交錯。</p>
  <div class="tablewrap"><table>
   <tr><th>編號</th><th>歌詞</th><th>動作</th><th>對拍</th></tr>
   <tr><td>M1</td><td>逼——嗶！</td><td>單手比槍指向鏡頭，歪頭眨眼，天線閃</td><td>「嗶」落在拍上</td></tr> <!-- speak-tw-ok 歌詞引用 -->
   <tr><td>M2</td><td>記憶體，記憶體</td><td>雙手食指點太陽穴兩下，頭左右點</td><td>每個「記憶體」一下</td></tr>
   <tr><td>M3</td><td>把你放在心裡</td><td>雙手胸前比心，收到胸口</td><td>「心」落拍收手</td></tr>
   <tr><td>M4</td><td>暫存檔，暫存檔</td><td>一手捏發光的檔案圖示貼在臉旁、眨眼，另一手比 V（12-11 改過，見<a href="#s8">驗收</a>）</td><td>兩個「暫存檔」各晃一次</td></tr>
-  <tr><td>M5</td><td>我最怕你離去</td><td>抱住自己、小委屈，再抬眼笑（骨架近景）</td><td>句首委屈，句尾回笑</td></tr>
+  <tr><td>M5</td><td>我最怕你離去</td><td>抱住自己、小委屈，再抬眼笑（唱歌鏡近景；v4 以前是骨架）</td><td>句首委屈，句尾回笑</td></tr>
   <tr><td>M6</td><td>逼嗶逼嗶</td><td>左右手輪流比槍，小跳步</td><td>每個「嗶」一刀</td></tr>
   <tr><td>M7</td><td>這不是 Bug，是 Feature！</td><td>面向鏡頭踮腳彈兩下，雙手高舉成 V（12-11 改過）</td><td>「Feature」定格在強拍</td></tr> <!-- speak-tw-ok 歌詞引用 -->
   <tr><td>M8</td><td>記憶體，記憶體（第二次）</td><td>同 M2，動作加大</td><td>同 M2</td></tr>
@@ -210,10 +267,10 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
  <h2><span class="num">5</span>H3 動畫（Colab）</h2>
  <p><b>做什麼：</b>把首幀和一段動作描述送進 H3，生成 1344×768、每秒 24 格（24fps）的動畫片段，每段幾秒。H3 很吃顯卡，所以送到 Google Colab 租雲端顯卡跑，用的是公開的 <a href="https://github.com/yazelin/shanshiba-workflow-colab">shanshiba-workflow-colab</a> 工作流。</p>
  <ul class="tight">
-  <li><b>設定：</b>14 步（模型反覆修正畫面的次數）、非草稿模式。每鏡至少 2 個種子，跳舞鏡 3 個，挑動作最自然、臉最穩的一段。</li>
+  <li><b>設定：</b>14 步（模型反覆修正畫面的次數）、非草稿模式。v3 每鏡至少 2 個種子、跳舞鏡 3 個；v5 修正的鏡頭每鏡跑 4 個種子。挑動作最自然、臉最穩的一段，全片前後共 398 段候選。</li>
   <li><b>產工單：</b><span class="tool">h3_specs.py</span> 把時間軸的每一鏡轉成 H3 的工單檔（spec）：畫風、角色描述、動作、鏡頭。唱歌鏡把那一段人聲軌當固定音軌送進去，讓嘴型跟著唱，提示詞寫明笑著唱、看鏡頭。</li>
   <li><b>開機與關機：</b><span class="tool">run_h3_mv.sh</span> 依序試 G4 → H100 → A100 → L4 四種顯卡，開到哪一台就整批在那台跑；全部分不到就隔 10 分鐘再輪，最多輪 6 次。不管成功、失敗還是中斷，結束一定關機，每批在 log 記下開始和結束時的運算單元餘額。</li>
-  <li><b>預算：</b>上限 450 運算單元，用到 400 時回報。</li>
+  <li><b>預算：</b>上限 450 運算單元，用到 400 時回報。實際從 536.40 用到 246.32，約 290 運算單元。</li>
   <li><b>入庫：</b>選定的種子用 <span class="tool">take_clip.sh</span> 轉成每一格都是完整畫面（全關鍵格）、無聲的 mp4，合成時才能精準取出任何一格。</li>
  </ul>
  <div class="box pit">顯卡常常分不到。12-11 凌晨幾批都是 G4、H100、A100 輪一圈落空，最後在 L4 上跑，一批 9 段花了約 94 分鐘；A100 那批 53 段花了約 4.2 小時。批次腳本一開始就寫好輪試和一定關機，半夜跑也不會忘了關、白燒單元。</div>
@@ -228,21 +285,24 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
   <figure><video src="assets/clip-d7.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>M7 踮腳高舉 V（改過的版本）</figcaption></figure>
   <figure><video src="assets/clip-d9.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>M9 向鏡頭伸手</figcaption></figure>
  </div>
- <p>其他劇情鏡的 H3 還在產，選定後補上。</p>
-</section>
+ </section>
 
 <section class="step" id="s6">
- <h2><span class="num">6</span>骨架對嘴</h2>
- <p><b>做什麼：</b>看得清臉、正在唱的近景，交給格莉奇的 2D 骨架（<a href="https://github.com/yazelin/glitch-2d">glitch-2d</a>）逐格渲染，跟 H3 動作鏡交錯。骨架的嘴型直接吃人聲音量，對嘴比影片模型準。</p>
+ <h2><span class="num">6</span>唱歌鏡：讓 H3 對嘴</h2>
+ <p><b>做什麼：</b>看得清臉、正在唱的鏡頭，把那一段人聲軌當固定音軌跟首幀一起送進 H3，生成的動畫就會跟著歌開口。v5 的 25 個唱歌鏡都是這樣做的。</p>
  <ul class="tight">
-  <li><b>嘴型：</b><span class="tool">vocal_env.py</span> 從分出來的人聲軌算每一格（每秒 30 格）嘴巴要張多大，視窗 768 樣本（約 16 毫秒），字跟字之間的起伏比較明顯；間奏低於門檻就閉嘴。</li>
-  <li><b>笑著唱：</b><span class="tool">make_mv_rig.py</span> 做一份 MV 專用的骨架設定，嘴換成 D 字笑口、加腮紅。它只在渲染時攔截請求換上，原本的骨架專案不改。</li>
-  <li><b>表情跟著句子：</b>主歌俏皮笑、導歌有點慌、副歌燦爛笑、橋段溫柔害羞；「我最怕你離去」短暫委屈、用 O 型嘴，唱完回笑。^^ 笑眼只用在長音和句尾，其他時間張眼看鏡頭。跟拍點頭、身體左右搖，天線和頭髮跟著晃（<span class="tool">v3_rig_cues.py</span>）。</li>
-  <li><b>渲染：</b><span class="tool">rig_render.cjs</span> 自己推動畫時鐘，把瀏覽器的音訊分析換成預先算好的嘴型值，逐格輸出透明 PNG，只渲時間軸用得到的格。</li>
+  <li><b>首幀：</b>唱歌鏡一律畫近景或腰上景、開口笑著唱、看鏡頭。v4 時剩下的 18 個唱歌鏡每鏡先畫三版首幀，交給 codex 稽核，景別寬一點可以接受，有硬傷的版本不選。</li>
+  <li><b>對齊：</b>送進 H3 的人聲從鏡頭開始前 0.1 秒切起，合成時從片段第 0.05 秒取，嘴型剛好對上歌。</li>
+  <li><b>長鏡切段：</b>原本一個長的骨架鏡切成兩段唱歌鏡，相鄰的景別、角度、背景角落錯開（<code>timeline_v3.py</code> 的 <code>SING_ALT</code>）。<span class="tool">build_v3.py</span> 只在某個骨架鏡底下的分段全部選好時才整鏡換掉，缺一段就維持原樣，半途也能出片。</li>
+  <li><b>對嘴稽核：</b><span class="tool">sing_audit.py</span> 把唱歌鏡每秒抽 6 格，檔名標「唱」或「停」和歌詞時間，codex 對照著看：該唱的地方嘴有沒有開、句間停的地方有沒有閉上。</li>
+  <li><b>笑著唱：</b>提示詞寫 smiling while singing、眼神看鏡頭。</li>
  </ul>
+ <div class="box pit">胸口的 ERROR 牌是 H3 最常寫錯的字。B03、G01 的全身版首幀跑了 12 個種子，胸牌全部錯字，改成腰上景、胸牌放大才過。J07c_1v 的側面版四個種子胸牌都錯字，改成背面回頭的構圖，胸牌不入鏡。</div>
+ <h3>v1 到 v4 用過的骨架</h3>
+ <p>v4 以前，這些鏡頭交給格莉奇的 2D 骨架逐格渲染：嘴型從人聲軌的音量算（<span class="tool">vocal_env.py</span>）、MV 專用的骨架設定換上笑口和腮紅（<span class="tool">make_mv_rig.py</span>）、表情和點頭跟著句子（<span class="tool">v3_rig_cues.py</span>）、<span class="tool">rig_render.cjs</span> 逐格輸出透明 PNG。骨架的嘴型很準，但是只有一個角度、動作有限。亞澤看過 H3 唱歌鏡之後，決定全部換掉（見 <a href="#versions">v4</a>）。</p>
  <figure style="max-width:640px">
   <video src="assets/rig-sing-sample.mp4" controls playsinline preload="metadata"></video>
-  <figcaption>笑著唱的骨架樣片（半成品，10 秒）。</figcaption>
+  <figcaption>v3 時的骨架笑著唱樣片（10 秒）。v5 沒有用到。</figcaption>
  </figure>
 </section>
 
@@ -253,11 +313,11 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
   <li><b>逐字時間：</b>用 whisper（OpenAI 的語音辨識模型）聽出每個字在幾秒唱出來（<code>asr_words.json</code>）。<span class="tool">karaoke.py</span> 取每句時間窗內辨識出的字，依字序比例對到歌詞的每個字，辨識錯字也不影響時間；再保證遞增、不超出句尾。</li>
   <li><b>字型：</b>歌詞用 jf open 粉圓 2.1（OFL 開源字型授權，可商用），重點詞（4KB、記憶體、暫存檔、逼——嗶、Bug、Feature）用 Noto Sans CJK TC Black 放大 1.3–1.6 倍，填色瞬間彈一下。Bug 先錯位一格，Feature 對齊。</li> <!-- speak-tw-ok 歌詞引用 -->
   <li><b>配色跟段落：</b>主歌青綠、導歌紫、副歌粉加青、橋段暖橘金、結尾淡粉。粗深紫描邊（6–8 px）加外光暈，任何背景上都看得清楚。</li>
-  <li><b>位置跟構圖走：</b>分鏡表每鏡指定字幕區（下、上、左、右），避開臉；骨架鏡依景別自動放在臉的另一側；H3 鏡的口白大字也避開臉。</li>
+  <li><b>位置跟構圖走：</b>分鏡表每鏡指定字幕區（下、上、左、右），避開臉；唱歌分段沿用原本那一鏡的字幕區；口白大字也避開臉。</li>
   <li><b>進出場：</b>主歌滑入、導歌像素拼出、副歌故障閃入；出場一律 0.2 秒淡出加微上移。</li>
   <li>另出一份 YouTube 用的 <code>.srt</code>，一句一條。</li>
  </ul>
- <p>字幕實際的樣子，看頁首的<a href="#final">副歌一合成預覽</a>：每句歌詞跟著人聲一個字一個字亮起來。</p>
+ <p>字幕實際的樣子，看頁首的<a href="#final">成片</a>：每句歌詞跟著人聲一個字一個字亮起來。</p>
 </section>
 
 <section class="step" id="s8">
@@ -266,8 +326,9 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
  <ul class="tight">
   <li>臉頰標記在畫面左側、ERROR 只在胸口且拼對、天線兩根、呆毛一根、髮夾在畫面右側、背帶方向、過膝襪在畫面右側那條腿。</li>
   <li>頭身比約 6.3，頭不會突然變大，臉不會變成另一個人。</li>
-  <li>構圖得體。她裙下有穿安全褲，入鏡不算問題，不必為此重做。</li>
+  <li>構圖得體。她裙下有穿安全褲，安全褲或裙底入鏡（含低角度）只記錄、不判重做；只擋刻意從低角度拍裙底的構圖。</li>
   <li><b>手指逐根數。</b>首幀和 H3 片段裡每一隻看得見的手，都放大逐根數到五根。</li>
+  <li><b>動作自然、關鍵動作有入鏡。</b>v3 之後加的兩條：動作順不順、成片實際用到的那一段裡，關鍵動作有沒有發生。唱歌鏡另外判對嘴。</li>
  </ul>
  <h3>12-11 加的一條：逐根數手指</h3>
  <p>原本 H3 片段只抽頭、中、尾三格看。12-11 亞澤在副歌一 M4 那格抓到畫面右側的手多一根手指。之後改成：H3 片段每秒抽 3 格，每一格都數；比心、比 V、比槍、手指框這類手勢最容易多長一根，要特別仔細。抽格用 <span class="tool">h3_audit.sh</span>，再派 codex（OpenAI 的程式代理，這裡當獨立的驗收員看圖）照 <span class="tool">h3_audit_prompt.txt</span> 的清單逐格稽核，輸出「有問題的格」和「每段過／小瑕疵／重生」兩張表；多指、臉跑掉、正典錯一律判重生。</p>
@@ -288,27 +349,37 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
  <figure><img src="assets/fix-m7-after.webp" alt="M7 改後的 H3 片段抽格" loading="lazy" width="1648" height="283"><figcaption>改後：五格都面向鏡頭。完整片段在<a href="#s5">第 5 步</a>的 M7。</figcaption></figure>
  
  <div class="box why">M4 重生好幾輪都出同一種錯，加描述也救不回來，換成手形簡單的動作才過。同一個動作一直出同樣的錯時，換動作可能比換種子省時間。</div>
+ <h3>案例四：安全褲不算問題</h3>
+ <p>12-11 檢查 M7 改前的片段時，轉身那幾格拍到裙內。亞澤的判斷：</p>
+ <blockquote>他有穿安全褲沒差 那個沒關係<cite>亞澤，12-11</cite></blockquote>
+ <blockquote>應該不算是不能露出吧? 除非他改起來很方便 因為我是怕會又要等很久<cite>亞澤，12-11</cite></blockquote>
+ <p>之後稽核清單第 8 條改成：安全褲或裙底入鏡只記錄、不判重生，遇到時順手換備選或裁格；M7 改動作的原因是多畫長髮、天線變形和六指，跟安全褲無關。</p>
+ <h3>v5 的兩輪稽核：只看用到的那一段</h3>
+ <p>v4 之後每鏡只用片段的一部分，稽核也跟著只看用到的時段。<span class="tool">cut_table.py</span> 列出每鏡用到片段的哪一段（起點、倍速、占片段多少），並在那段的頭、中、尾各抽一格拼成一張；<span class="tool">used_windows.py</span> 只抽成片用到的時段（每秒 4 格）。codex 照 <code>move</code> 欄判斷關鍵動作有沒有入鏡，再照清單逐格看。fixB 那輪之後，七鏡（A01、B05、F04、H07、I01、J06、J08a）改用起始姿勢的首幀、改動作描述；fixC、fixD 兩輪再對修過的鏡頭各跑 4 個種子，稽核後選片、重新指定取段。</p>
 </section>
 
 <section class="step" id="s9">
  <h2><span class="num">9</span>合成</h2>
- <p><b>做什麼：</b>合成頁 <code>v3.html</code> 是一個網頁，給它一個時間 <code>renderAt(t)</code> 就畫出那一格：H3 片段、骨架 PNG、首幀推鏡、字幕、特效全部疊在一起。<span class="tool">render.cjs</span> 逐格截圖，直接送進 ffmpeg（把一張張圖接成影片的工具），影格不先存成檔案（1080p 幾千張存下來磁碟吃不消）。</p>
+ <p><b>做什麼：</b>合成頁 <code>v3.html</code> 是一個網頁，給它一個時間 <code>renderAt(t)</code> 就畫出那一格：H3 片段、字幕、特效全部疊在一起（v4 以前還有骨架 PNG 和首幀推鏡）。<span class="tool">render.cjs</span> 逐格截圖，直接送進 ffmpeg（把一張張圖接成影片的工具），影格不先存成檔案（1080p 幾千張存下來磁碟吃不消）。</p>
  <ul class="tight">
   <li><b>時間軸：</b><span class="tool">timeline_v3.py</span> 照逐鏡表寫 <code>timeline_v3.json</code>，合成頁、H3 spec、骨架 cue 都讀這一份。</li>
   <li><b>H3 逐格取：</b>H3 每秒 24 格，成片每秒 30 格，合成頁依時間取最接近的那一格；用 AI 補出中間格（補幀）只在明顯更好時才用。</li>
+  <li><b>取段：</b>每鏡從片段第幾秒開始取、用多少倍速，寫在 <code>timeline_v3.py</code> 的 <code>CUT</code>；舞蹈鏡和唱歌鏡從頭取，其他鏡取動作真正發生的那一段。</li>
   <li><b>特效：</b>強拍相機抖動、副歌強拍速度線、光束掃動、粒子密度隨段落加倍；景深、色差、亮部暈光。記憶體容量條是疊在畫面角落的小儀表（HUD），只有圖形：主歌快滿閃紅，副歌被粉色一格格填滿，橋段歸零再亮回，最後副歌溢出變成光環。</li>
   <li><b>光敏安全：</b>畫面閃太快可能讓光敏感的觀眾不舒服，所以全畫面閃光經過一道程式關卡（閃光閘門），每秒最多 3 次，第 4 次自動降成局部效果；字幕永遠在最上層，特效不蓋字幕。</li>
   <li><b>音訊：</b>直接用原曲轉 AAC 192k，不做任何濾波（不移調、不壓縮、不正規化）。</li>
   <li><b>輸出：</b>1920×1080、30fps、H.264＋AAC。<span class="tool">contact.cjs</span> 出總覽圖，<span class="tool">thumbnail.py</span> 合成 YouTube 縮圖，縮圖上的字用字型排版，不讓模型畫。</li>
  </ul>
- <div class="placeholder">v3 成片：待 v3<small>合成完成並審過後補上成片與總覽圖。</small></div>
+ <div class="box pit">v3 的 H3 鏡全部停在第 0 格。合成頁用 Python 的 http.server 讀片段，它不支援 Range 請求，<code>video.currentTime</code> 一設下去就跳回第 0 格，畫面上只剩靜止的首幀，渲染也沒有報錯。修法有三層：片段先 <code>fetch</code> 成 blob URL 再 seek；seek 完檢查實際時間，對不上就丟錯；<span class="tool">render.cjs</span> 遇到算圖錯誤或頁面錯誤就停下、以非 0 結束，不再默默輸出靜態畫面。這個錯一直到亞澤看了 v3 成片才被發現。</div>
+ <p>成片：<a href="#final">頁首的 YouTube</a>。總覽圖也在頁首。</p>
 </section>
 
 <section class="step" id="files">
  <h2>檔案與技能</h2>
  <ul class="tight">
   <li><a href="SKILL.md">SKILL.md</a>：把這套流程寫成通用步驟，換成別的角色、別的歌也能照做。可以直接放進 Claude Code 的 skills 資料夾。</li>
-  <li><a href="release-plan.md">release-plan.md</a>：之後會放上 GitHub Release 的大檔清單（首幀原圖、H3 片段、骨架影格、成片）。</li>
+  <li><a href="release-plan.md">release-plan.md</a>：之後會放上 GitHub Release 的大檔清單（首幀原圖、H3 片段、成片）。目前只列清單、還沒上傳。</li>
+  <li>成片：<a href="https://youtu.be/bQKrFd35btA" target="_blank" rel="noopener">YouTube</a>（不放進 repo）。</li>
   <li>歌曲本身：<a href="../">格莉奇音樂</a>可以直接聽〈格莉奇 4KB〉。</li>
  </ul>
  <p style="color:var(--ink2);font-size:15px">授權：見 repo 的 LICENSE 與 LICENSE-CODE。字型 jf open 粉圓為 OFL。</p>
@@ -324,6 +395,20 @@ footer.site{padding:40px 0 60px;text-align:center;color:var(--ink2);font-size:15
   <a href="https://buymeacoffee.com/yazelin" target="_blank" rel="noopener" aria-label="Buy Me a Coffee" title="請我喝咖啡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h15v3h1.5A2.5 2.5 0 0 1 22 10.5v1A2.5 2.5 0 0 1 19.5 14H18a6 6 0 0 1-6 5H9a6 6 0 0 1-6-6V5Zm15 5v2h1.5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5H18ZM3 21h15v1.5H3V21Z"/></svg>請我喝咖啡</a>
  </div>
 </footer>
+
+<script>
+document.querySelectorAll('.yt[data-yt]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+  f.title=b.getAttribute('aria-label')||'YouTube';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  var d=document.createElement('div');d.className=b.className;d.appendChild(f);
+  b.replaceWith(d);
+ },{once:true});
+});
+</script>
 
 <!-- yz-promo-footer v11 | 三件套+BMC 注意力效果 | https://github.com/yazelin/promo-footer-skill -->
 <script>
