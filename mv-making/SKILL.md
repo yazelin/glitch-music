@@ -230,7 +230,7 @@ FPS=4 python3 mv/tools/used_windows.py /tmp/used A01 B05   # 只抽成片實際�
 ## 步驟 8：出片
 
 ```bash
-python3 -m http.server 8792 &                                         # repo 根目錄
+python3 -m http.server 8792 &                                         # repo 根目錄；8792 被占用就換埠號，並設 BASE=http://localhost:<埠號>
 PAGE=v3.html OUT=mv/my-mv.mp4 node mv/tools/render.cjs                # 整首約 30 分鐘；1920×1080、30fps、H.264＋AAC；音訊讀 storyboard.json 的 audio（或環境變數 AUDIO）
 PAGE=v3.html OUT=mv/preview.mp4 node mv/tools/render.cjs 28 40        # 只出 28～40 秒預覽
 ```

@@ -13,7 +13,7 @@ const OUT = process.env.OUT || path.join(ROOT, 'mv', a || b ? `build/preview-${a
   const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
-  await page.goto(`http://localhost:8792/mv/${process.env.PAGE || 'mv.html'}`, { waitUntil: 'networkidle' });
+  await page.goto(`${process.env.BASE || 'http://localhost:8792'}/mv/${process.env.PAGE || 'mv.html'}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => window.ready);
   const dur = await page.evaluate(() => MV.dur);
   const t0 = a || 0, t1 = b || dur, n = Math.round((t1 - t0) * FPS);

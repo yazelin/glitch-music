@@ -6,7 +6,7 @@ const ROOT = path.resolve(__dirname, '../..'), OUT = process.argv[2] || path.joi
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto(`http://localhost:8792/mv/${process.env.PAGE || 'mv.html'}`, { waitUntil: 'networkidle' });
+  await p.goto(`${process.env.BASE || 'http://localhost:8792'}/mv/${process.env.PAGE || 'mv.html'}`, { waitUntil: 'networkidle' });
   await p.evaluate(() => window.ready);
   const shots = await p.evaluate(() => MV.shots);
   const times = [[1.0, '片頭']];
