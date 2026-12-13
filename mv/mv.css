@@ -1,0 +1,53 @@
+/* 〈格莉奇 4KB〉MV 合成頁。兩層交叉淡化、下緣一次一句歌詞、粒子層；
+   改成 1920×1080 固定畫布、時間由 renderAt(t) 決定（逐格截圖），所以這裡不用 CSS transition。 */
+@font-face{font-family:"MV Sans";src:local("Noto Sans CJK TC"),local("Noto Sans TC");font-weight:400 900}
+:root{--bg:#120a24;--ink:#fbf6ff;--pk:#ff6fd8;--mint:#6fffc8;--cy:#6fe8ff;--pu:#a777ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Noto Sans CJK TC","Noto Sans TC","MV Sans",sans-serif}
+.layer{position:absolute;inset:0;overflow:hidden}
+.film{z-index:0}
+.film i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform}
+/* 骨架演唱：背景板＋骨架 PNG＋地上的光暈 */
+#rig{opacity:0;transform-origin:60% 28%}
+#rigbg{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:blur(3px) brightness(.78) saturate(1.1)}
+#rigglow{position:absolute;left:62%;bottom:-140px;width:1100px;height:420px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,111,216,.45),rgba(167,119,255,.18) 60%,rgba(0,0,0,0))}
+#rigimg{position:absolute;left:58%;bottom:0;height:1080px;transform:translateX(-50%);filter:drop-shadow(0 0 22px rgba(111,232,255,.35))}
+.shade{background:linear-gradient(180deg,rgba(18,10,36,.28) 0%,rgba(18,10,36,0) 22%,rgba(18,10,36,0) 62%,rgba(18,10,36,.78) 100%)}
+.scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,rgba(0,0,0,0) 2px 4px);mix-blend-mode:overlay}
+#fx{position:absolute;inset:0}
+/* 換鏡的故障切片：只在換鏡後 0.2 秒出現 */
+#slice{position:absolute;inset:0;pointer-events:none;opacity:0}
+#slice b{position:absolute;left:0;right:0;mix-blend-mode:screen}
+/* 歌詞：一次一句，兩層交替 */
+.lyric{position:absolute;left:120px;right:120px;bottom:92px;height:90px}
+.lyric p{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-weight:700;font-size:54px;line-height:1.3;letter-spacing:.08em;
+  color:#fff;text-shadow:0 0 18px rgba(167,119,255,.95),0 0 4px rgba(18,10,36,1),0 3px 6px rgba(0,0,0,.85);opacity:0;white-space:nowrap}
+.lyric p.small{font-size:44px}
+/* 片頭與片尾字卡（字是合成的，不是模型畫的） */
+.card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;opacity:0}
+.card .t{margin:0;font-weight:900;font-size:150px;letter-spacing:.06em;color:#fff;
+  text-shadow:-5px 0 0 rgba(255,111,216,.85),5px 0 0 rgba(111,232,255,.85),0 0 40px rgba(167,119,255,.9)}
+.card .s{margin:18px 0 0;font-weight:500;font-size:40px;letter-spacing:.3em;color:#e9dcff;text-shadow:0 0 14px rgba(18,10,36,1)}
+#title{place-content:center start;justify-items:start;padding-left:110px;background:linear-gradient(90deg,rgba(12,6,26,.7),rgba(12,6,26,0) 60%)}
+.chip{position:absolute;left:56px;top:44px;margin:0;font-weight:900;font-size:40px;letter-spacing:.08em;color:#fff;opacity:0;
+  text-shadow:-2px 0 0 rgba(255,111,216,.85),2px 0 0 rgba(111,232,255,.85),0 0 16px rgba(18,10,36,1)}
+.chip small{display:block;font-weight:500;font-size:22px;letter-spacing:.25em;color:#e9dcff}
+#end{background:rgba(18,10,36,.6)}
+#end .u{margin:34px 0 0;font-family:"Noto Sans Mono CJK TC","DejaVu Sans Mono",monospace;font-size:42px;letter-spacing:.04em;color:var(--mint);
+  text-shadow:0 0 16px rgba(111,255,200,.6)}
+#end .s{font-size:44px;letter-spacing:.2em}
+#black{background:#000;opacity:0}
+
+/* v2 */
+#stage{position:absolute;inset:0;overflow:hidden}
+#rigimg{left:0;bottom:auto;transform:none;transform-origin:0 0}
+#beams{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#beams b{position:absolute;left:50%;bottom:-10%;width:260px;height:150%;transform-origin:50% 100%;
+  background:linear-gradient(0deg,rgba(255,255,255,.0),rgba(255,255,255,.55) 40%,rgba(255,255,255,0));filter:blur(18px)}
+#mosaic{position:absolute;inset:0;width:1920px;height:1080px;image-rendering:pixelated;opacity:0}
+#kin{position:absolute;inset:0;pointer-events:none}
+#kin .row{position:absolute;white-space:nowrap;font-weight:900;letter-spacing:.02em}
+#kin span{display:inline-block;-webkit-text-stroke:6px #120a24;paint-order:stroke fill;text-shadow:0 0 22px rgba(167,119,255,.9),0 6px 0 rgba(18,10,36,.85)}
+.fA-mask{-webkit-mask-size:100% 100%;mask-size:100% 100%}

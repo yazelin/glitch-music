@@ -1,0 +1,9 @@
+{
+  "name": "glitch-4kb-mv",
+  "private": true,
+  "description": "〈格莉奇 4KB〉MV 的合成與渲染工具（render.cjs、contact.cjs、rig_render.cjs 用的 playwright）",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

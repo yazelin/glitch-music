@@ -1,0 +1,12 @@
+{"_說明": "v3 動畫版 H3 鏡頭表。frame＝首幀插圖 id；dur 秒；seeds 多個＝同鏡多生幾版挑最好的；sing＝歌曲起點秒（送人聲軌讓嘴型對唱，null＝靜音不唱）。完整規劃見 mv/anime-plan.md。",
+ "shots": [
+  {"id": "t_s01", "frame": "s01", "dur": 4.2, "seeds": [101, 102], "sing": 3.4, "lyric": "記憶體只有四KB",
+   "camera": "The camera slowly pushes in toward her face at a gentle, steady speed.",
+   "action": "Starting from <Picture 1>, Glitch looks into the camera and sings the line with small natural mouth movements that follow the soundtrack. Her fluffy hair sways softly, her two cat-ear antennas wiggle once and their cyan tips pulse with light, she blinks once and tilts her head slightly to the side with a shy smile. Small glowing pixel squares drift slowly upward around her."},
+  {"id": "t_s26", "frame": "s26", "dur": 4.0, "seeds": [101, 102], "sing": null,
+   "camera": "The camera holds a close-up with a very slow push-in.",
+   "action": "Starting from <Picture 1>, Glitch keeps her winking eye closed for a moment, then opens it and gives a bright closed-mouth smile at the camera. Strands of her hair lift and flutter in a light breeze, the pixel-cross mark on her cheek flickers with cyan light twice, and tiny pixel squares around her face twinkle and float upward."},
+  {"id": "t_n4", "frame": "n4", "dur": 4.0, "seeds": [101, 102], "sing": null,
+   "camera": "The camera slowly pulls back while tilting up slightly, at a steady speed.",
+   "action": "Starting from <Picture 1>, Glitch leans forward toward the camera with her open hand reaching out, her raised fist pumps upward once, her hair and hoodie strings flutter strongly in the wind, and she keeps a wide happy smile. The colored light beams behind her sweep slowly across the starry sky and glowing pixel squares stream past the camera."}
+ ]}

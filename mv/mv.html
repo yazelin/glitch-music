@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>格莉奇 4KB · MV 合成頁</title>
+<link rel="stylesheet" href="mv.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="glx" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence id="glxN" type="fractalNoise" baseFrequency="0.0001 0.035" numOctaves="1" seed="3" result="n0"/>
+    <feComponentTransfer in="n0" result="n"><feFuncR type="discrete" tableValues="0.5 0.5 0.5 0.5 0.1 0.5 0.5 0.9 0.5 0.5"/><feFuncA type="discrete" tableValues="0.5"/></feComponentTransfer>
+    <feDisplacementMap id="glxD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="A" result="d"/>
+    <feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feOffset id="glxR" in="r" dx="0" result="ro"/>
+    <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb"/>
+    <feOffset id="glxB" in="gb" dx="0" result="gbo"/>
+    <feBlend in="ro" in2="gbo" mode="screen"/>
+  </filter>
+</svg>
+<div id="stage">
+  <div class="layer film" aria-hidden="true"><i id="fB"></i><i id="fA"></i></div>
+  <div class="layer" id="rig" aria-hidden="true"><div id="rigbg"></div><div id="beams"><b></b><b></b><b></b><b></b></div><div id="rigglow"></div><img id="rigimg" alt=""></div>
+  <canvas id="mosaic" aria-hidden="true"></canvas>
+  <div class="layer shade"></div>
+  <div class="layer scan"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="slice"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+</div>
+<div id="kin" aria-hidden="true"></div>
+<div class="lyric"><p id="lA"></p><p id="lB"></p></div>
+<div class="card" id="title"><p class="t" id="tt"></p><p class="s">格莉奇專屬單曲</p></div>
+<p class="chip" id="chip">格莉奇 4KB<small>yaze_lin_j303</small></p>
+<div class="card" id="end"><p class="t">格莉奇 4KB</p><p class="s">在格莉奇的音樂站聽完整首歌</p><p class="u">yazelin.github.io/glitch-music</p></div>
+<div class="layer" id="black"></div>
+<script src="build/data.js"></script>
+<script src="mv.js"></script>
+</body>
+</html>

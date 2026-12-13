@@ -1,0 +1,4 @@
+# 字幕規格（合成時用；不接進產圖提示詞，免得模型在圖裡畫字）
+SUBTITLES (composited in post, never drawn by the image model):
+Lyrics use the rounded font jf open 粉圓 2.1 (mv/fonts/, OFL); key words (4KB, 記憶體, 暫存檔, 逼——嗶, Bug, Feature) use Noto Sans CJK TC Black at 1.3x.
+Karaoke fill follows the vocal word by word; thick dark-violet outline with an outer glow; colors per section: verse mint/cyan, pre-chorus violet, chorus pink + cyan, bridge warm amber, ending pale pink.

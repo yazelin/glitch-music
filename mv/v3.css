@@ -1,0 +1,53 @@
+/* 〈格莉奇 4KB〉MV v3 動畫版合成頁。底子是 v2 的 mv.css；新增：H3 片段畫在 #film 畫布、卡拉 OK 字幕、容量條 HUD、段落調色、閃光層。
+   1920×1080 固定畫布，時間由 renderAt(t) 決定（逐格截圖），所以不用 CSS transition。 */
+@font-face{font-family:"Huninn";src:url("fonts/jf-openhuninn-2.1.ttf") format("truetype");font-weight:400 900}
+:root{--bg:#120a24;--ink:#fbf6ff;--pk:#ff6fd8;--mint:#6fffc8;--cy:#6fe8ff;--pu:#a777ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:"Huninn","Noto Sans CJK TC",sans-serif}
+video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.layer{position:absolute;inset:0;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#film{position:absolute;inset:0;width:1920px;height:1080px}
+#rig{opacity:0}
+#rigbg{position:absolute;inset:-5%;background-size:cover;background-position:center}
+#rigglow{position:absolute;bottom:-140px;width:1100px;height:420px;border-radius:50%}
+#rigimg{position:absolute;filter:drop-shadow(0 0 22px rgba(111,232,255,.35))}
+#beams{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#beams b{position:absolute;left:50%;bottom:-10%;width:260px;height:150%;transform-origin:50% 100%;filter:blur(18px)}
+#mosaic{position:absolute;inset:0;width:1920px;height:1080px;image-rendering:pixelated;opacity:0}
+#grade{mix-blend-mode:color;opacity:0}
+.shade{background:linear-gradient(180deg,rgba(18,10,36,.25) 0%,rgba(18,10,36,0) 20%,rgba(18,10,36,0) 64%,rgba(18,10,36,.55) 100%)}
+.scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 2px,rgba(0,0,0,0) 2px 4px);mix-blend-mode:overlay}
+#fx,#hud{position:absolute;inset:0;width:1920px;height:1080px}
+#slice{position:absolute;inset:0;pointer-events:none;opacity:0}
+#slice b{position:absolute;left:0;right:0;mix-blend-mode:screen}
+#flash{background:#fff;opacity:0;mix-blend-mode:screen}
+
+/* ── 字幕：卡拉 OK 逐字填色 ── */
+#lyr{position:absolute;inset:0;pointer-events:none}
+#lyr .ln{position:absolute;white-space:nowrap;font-weight:700;font-size:64px;line-height:1.25;letter-spacing:.06em}
+#lyr .c{position:relative;display:inline-block}
+#lyr .c i{font-style:normal;display:block;-webkit-text-stroke:9px #1a0b2e;paint-order:stroke fill}
+#lyr .c .b{color:#f6f0ff}
+#lyr .c .f{position:absolute;left:0;top:0}
+#lyr .c.key{font-family:"Noto Sans CJK TC",sans-serif;font-weight:900;font-size:1.3em}
+#kin{position:absolute;inset:0;pointer-events:none}
+#kin .row{position:absolute;white-space:nowrap;font-weight:900;letter-spacing:.02em}
+#kin span{display:inline-block;-webkit-text-stroke:10px #1a0b2e;paint-order:stroke fill}
+
+/* ── 片頭、片尾字卡 ── */
+.card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;opacity:0}
+.card .t{margin:0;font-weight:900;font-size:150px;letter-spacing:.06em;color:#fff;
+  text-shadow:-5px 0 0 rgba(255,111,216,.85),5px 0 0 rgba(111,232,255,.85),0 0 40px rgba(167,119,255,.9)}
+.card .s{margin:18px 0 0;font-weight:500;font-size:40px;letter-spacing:.3em;color:#e9dcff;text-shadow:0 0 14px rgba(18,10,36,1)}
+#title{place-content:center start;justify-items:start;padding-left:110px;background:linear-gradient(90deg,rgba(12,6,26,.6),rgba(12,6,26,0) 60%)}
+.chip{position:absolute;left:56px;top:44px;margin:0;font-weight:900;font-size:40px;letter-spacing:.08em;color:#fff;opacity:0;
+  text-shadow:-2px 0 0 rgba(255,111,216,.85),2px 0 0 rgba(111,232,255,.85),0 0 16px rgba(18,10,36,1)}
+.chip small{display:block;font-weight:500;font-size:22px;letter-spacing:.25em;color:#e9dcff}
+#end{background:rgba(10,8,30,.55)}
+#end .u{margin:34px 0 0;font-family:"Noto Sans Mono CJK TC","DejaVu Sans Mono",monospace;font-size:42px;letter-spacing:.04em;color:var(--mint);
+  text-shadow:0 0 16px rgba(111,255,200,.6)}
+#end .s{font-size:44px;letter-spacing:.2em}
+#black{background:#000;opacity:0}
