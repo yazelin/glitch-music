@@ -7,6 +7,13 @@
 - 開始聽：<https://yazelin.github.io/glitch-music/>
 - 格莉奇OS：<https://yazelin.github.io/ai-brain-site/>（站內「音樂」App 以 iframe 內嵌本站）
 
+## 〈格莉奇 4KB〉MV 製作全紀錄
+
+<https://yazelin.github.io/glitch-music/mv-making/>：一支 195 秒的角色動畫 MV 怎麼做出來，照製作順序分九步：意境與節拍、編舞、畫風鎖定、首幀、H3 動畫、唱歌鏡對嘴、卡拉 OK 字幕、驗收（含逐根數手指與改動作的案例）、合成，另有 v1 到 v5 的歷程。附首幀對照表、修正前後並排與壓小的動畫片段。成片（v5，82 鏡全部 H3 動畫）在 YouTube：<https://youtu.be/bQKrFd35btA>。
+
+- [`mv-making/SKILL.md`](mv-making/SKILL.md)：同一套流程寫成通用技能，換別的角色、別的歌也能照做。
+- [`mv-making/release-plan.md`](mv-making/release-plan.md)：之後放上 GitHub Release 的大檔清單（首幀原圖、H3 片段、成片）。
+
 ## 功能
 
 | 功能 | 說明 |
