@@ -1,6 +1,6 @@
 # 〈格莉奇 4KB〉MV 製作素材：GitHub Release 上傳計畫
 
-狀態：**只列清單，還沒上傳。** 成片 v5 已在 YouTube 公開（https://youtu.be/bQKrFd35btA），教學頁已更新到 v5。素材要不要上 Release、上哪些，等亞澤決定。
+狀態：**只列清單，還沒上傳。** 成片 v5 已在 YouTube 公開（https://youtu.be/bQKrFd35btA）；製作方法寫在亞澤的部落格，給 AI 代理的做法在 `mv-making/SKILL.md`，`mv/` 原始碼已合進 main。素材要不要上 Release、上哪些，等亞澤決定。
 
 - Release tag 建議：`mv-making-v5`（repo：yazelin/glitch-music）
 - GitHub Release 單一檔案上限 2 GB，下面每一包都壓在這之下。
@@ -17,20 +17,18 @@
 | 5 | 首幀提示詞 | `mv/art/raw/*.json` | 224 份，數百 KB | 轉成 `mv-firstframes-prompts.json` 一份 | 只留 `prompt`、`size` 和參考圖檔名；拿掉 `service`、`job`、本機路徑 |
 | 6 | 選定的 H3 片段 | `mv/clips/*.mp4` | 80 段，約 1.0 GB | `mv-h3-picks.zip` | 全關鍵格、無聲，可直接拿來剪 |
 | 7 | 全部 H3 試拍 | `mv/h3/*/clip.mp4` | 398 段，資料夾約 5.5 GB（要分包，每包 2 GB 以下） | `mv-h3-all-takes.zip`，檔名改成 `<鏡號>_s<種子>.mp4` | 每段旁邊的 `spec.json`、`prompt.txt` 一起放；`workflow_api.json`、`first.png`、`audio.wav` 不放（首幀已在 #4、音訊可從原曲切） |
-| 8 | 骨架與 H3 唱歌鏡對照 | `mv/compare-sing-rig-vs-h3.mp4` | 約 5 MB | 直接上傳 | 教學頁放的是壓小版 |
+| 8 | 骨架與 H3 唱歌鏡對照 | `mv/compare-sing-rig-vs-h3.mp4` | 約 5 MB | 直接上傳 | |
 | 9 | 骨架笑著唱樣片 | `mv/mv-smile-sing-sample.mp4` | 約 6 MB | 直接上傳 | |
 | 10 | 骨架逐格 PNG | `mv/build/rig/` | 約 1.5 GB | **不上傳** | v5 沒有用到骨架；用 `mv/tools/rig_render.cjs` 可重出 |
 
 ## 要先清理的地方（上傳前）
 
-- **#4、#7 上傳前要逐張逐段篩過。** 被退件的試拍要照教學頁的驗收清單篩過，構圖不得體的整段排除。`mv/h3/d7_s12`（M7 轉身版）轉身時露出的是安全褲，亞澤 12-11 說沒關係，可以照常放。
+- **#4、#7 上傳前要逐張逐段篩過。** 被退件的試拍要照 SKILL.md 步驟 6 的稽核清單篩過，構圖不得體的整段排除。`mv/h3/d7_s12`（M7 轉身版）轉身時露出的是安全褲，亞澤 12-11 說沒關係，可以照常放。
 
-- **`mv/` 原始碼還在本機分支 `mv/glitch-4kb`，沒有推上 GitHub。** 要一起公開前先清：
-  - `mv/tools/gen11.py` 寫了自架產圖服務的網址和讀金鑰的方式，公開版要改成讀環境變數、網址留空。
-  - `mv/tools/h3_audit_prompt.txt`、`mv/tools/run_h3_mv.sh` 有本機絕對路徑。
-  - `mv/art/raw/*.json` 的 `service`、`job`、`refs` 欄位（見 #5）。
+- `mv/` 原始碼已合進 main：產圖網址與金鑰改讀環境變數，本機絕對路徑已拿掉，Colab 程式搬進 `mv/tools/colab/`。
+  - 首幀的 `mv/art/raw/*.json` 仍有 `service`、`job`、`refs` 欄位，打包 #5 時照上面的做法清掉。
 - 打包後用 `grep -rIE "ddns|192\.168|/home/|Bearer|KEY="` 掃一次解開的內容，應該是零筆。
-- 姿勢線稿（`mv/art/raw/poses/`）任何形式都不上傳，教學頁只寫編號。
+- 姿勢線稿（`mv/art/raw/poses/`）任何形式都不上傳，文件只寫編號。
 
 ## 上傳指令（之後用，現在不要跑）
 
@@ -39,4 +37,4 @@ gh release create mv-making-v5 -R yazelin/glitch-music --title "〈格莉奇 4KB
 gh release upload mv-making-v5 -R yazelin/glitch-music <檔案…>
 ```
 
-上傳後把教學頁「檔案與技能」那一段補上各檔的下載連結。
+上傳後在 `mv-making/SKILL.md` 與部落格文章補上各檔的下載連結。

@@ -7,12 +7,32 @@
 - 開始聽：<https://yazelin.github.io/glitch-music/>
 - 格莉奇OS：<https://yazelin.github.io/ai-brain-site/>（站內「音樂」App 以 iframe 內嵌本站）
 
-## 〈格莉奇 4KB〉MV 製作全紀錄
+## 〈格莉奇 4KB〉MV
 
-<https://yazelin.github.io/glitch-music/mv-making/>：一支 195 秒的角色動畫 MV 怎麼做出來，照製作順序分九步：意境與節拍、編舞、畫風鎖定、首幀、H3 動畫、唱歌鏡對嘴、卡拉 OK 字幕、驗收（含逐根數手指與改動作的案例）、合成，另有 v1 到 v5 的歷程。附首幀對照表、修正前後並排與壓小的動畫片段。成片（v5，82 鏡全部 H3 動畫）在 YouTube：<https://youtu.be/bQKrFd35btA>。
+成片在 YouTube：<https://youtu.be/bQKrFd35btA>（v5，195 秒，82 個鏡頭全部是 MiniMax H3 生成的動畫，其中 25 個唱歌鏡、22 個副歌招牌舞鏡）。
 
-- [`mv-making/SKILL.md`](mv-making/SKILL.md)：同一套流程寫成通用技能，換別的角色、別的歌也能照做。
-- [`mv-making/release-plan.md`](mv-making/release-plan.md)：之後放上 GitHub Release 的大檔清單（首幀原圖、H3 片段、成片）。
+- 給人看的製作紀錄與完整方法：[亞澤的部落格文章](https://yazelin.github.io/ai/2026/12/12/glitch-4kb-mv-making.html)（v1 到 v5 每一版改了什麼、踩到的坑，後半是九個步驟的做法）。
+- 給 AI 代理照做的技能檔：[`mv-making/SKILL.md`](mv-making/SKILL.md)。環境安裝、每一步跑哪支工具、產出檔與驗收都在裡面，只 clone 這個 repo 就能做出一支新的 MV。
+- 網站上的 [`/mv-making/`](https://yazelin.github.io/glitch-music/mv-making/) 是一頁導引，連到上面兩份。
+- [`mv-making/release-plan.md`](mv-making/release-plan.md)：大檔（首幀原圖、H3 片段、成片）之後放 GitHub Release 的清單，還沒上傳。
+
+`mv/` 底下進 git 的是分鏡、時間軸、腳本、縮小的首幀 WebP 與字型；首幀原圖、H3 片段、合成中間檔與成片不進 git。
+
+| 檔案 | 用途 |
+| --- | --- |
+| `mv/anime-plan.md`、`mv/anime-reference.md` | 設計：情緒線、母題、招牌舞、逐鏡表、驗收規則；參考作品拆解 |
+| `mv/style-lock.txt`、`mv/style-lock-bg.txt`、`mv/refs/` | 每張首幀提示詞前面固定接的畫風與角色規格；三視圖與正面半身參考圖 |
+| `mv/storyboard.json` | 首幀提示詞（`v3_frames`）與片尾卡時間 |
+| `mv/tools/timeline_v3.py` → `mv/timeline_v3.json` | 逐鏡時間軸；`CUT` 逐鏡取段起點與倍速，`SING_ALT` 唱歌分段 |
+| `mv/lyrics.lrc`、`mv/asr_words.json` | MV 字幕時間軸；whisper 逐字時間（`mv/tools/asr_words.py` 產生），給卡拉 OK 逐字填色 |
+| `mv/tools/beats.py` | librosa 算拍點與人聲起音 → `mv/build/beats.json` |
+| `mv/tools/gen11.py` | 首幀產圖（環境變數 `CODEX_IMAGE_URL`、`CODEX_IMAGE_KEY`；沒有服務用 `--dry-run` 輸出提示詞） |
+| `mv/tools/h3_specs.py`、`mv/tools/run_h3_mv.sh`、`mv/tools/colab/` | 組 H3 工單、在 Google Colab 上整批生成（輪試 G4、H100、A100、L4，結束一定關機）。`colab/` 的程式複製自 MIT 授權的上游，授權見該資料夾 `LICENSE` |
+| `mv/tools/h3_audit.sh`、`mv/tools/sing_audit.py`、`mv/tools/h3_audit_prompt.txt` | 逐格稽核抽格與清單（手指逐根數、正典、動作、對嘴） |
+| `mv/tools/take_clip.sh`、`mv/tools/cut_table.py`、`mv/tools/used_windows.py` | 選定片段、檢查每鏡用到片段的哪一段 |
+| `mv/build_v3.py`、`mv/v3.html`、`mv/v3.js`、`mv/tools/render.cjs` | 合成頁與逐格出片（1920×1080、30fps、H.264＋AAC，音訊直接用原曲） |
+| `mv/youtube.md`、`mv/tools/thumbnail.py` | YouTube 標題、說明、標籤；縮圖 |
+| `mv/build.py`、`mv/mv.html`、`mv/tools/rig_render.cjs` 等 | v1～v4 的插圖推鏡版與 2D 骨架唱歌，v5 沒有用到 |
 
 ## 功能
 

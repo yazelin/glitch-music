@@ -1,0 +1,1016 @@
+{
+ "_說明": "骨架演唱的表情。每段 from/to 秒、skip 是插圖蓋住的區間（照樣推時間、不截圖）。cue：expr 表情（neutral/happy/curious/sleepy/shy）、params 骨架參數（headZ 歪頭 -1～1、headX 頭左右）、blink 眨眼、wave 揮手。時間對齊 mv/lyrics.lrc。口白「忘記你喔？」害羞歪頭，「逼——嗶！」眨眼往另一邊歪，副歌兩次「逼——嗶」各眨一次眼左右歪。 c0 是片頭：先看旁邊，0.9 秒轉頭看鏡頭、眨眼，1.75 秒開唱第一句。",
+ "c1": {
+  "from": 28.0,
+  "to": 60.5,
+  "skip": [
+   [
+    53.09,
+    55.43
+   ]
+  ],
+  "cues": [
+   {
+    "t": 28.07,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 28.42,
+    "wave": true
+   },
+   {
+    "t": 32.11,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 35.75,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 39.07,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 42.25,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 44.15,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 44.6,
+    "blink": true
+   },
+   {
+    "t": 44.9,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 48.27,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 49.41,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 51.65,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 52.199999999999996,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 52.75,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 53.09,
+    "expr": "curious"
+   },
+   {
+    "t": 55.43,
+    "expr": "happy"
+   },
+   {
+    "t": 57.3,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   },
+   {
+    "t": 59.8,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   }
+  ]
+ },
+ "c2": {
+  "from": 103.6,
+  "to": 134.77,
+  "skip": [
+   [
+    124.1,
+    127.47
+   ]
+  ],
+  "cues": [
+   {
+    "t": 103.61,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 103.96,
+    "wave": true
+   },
+   {
+    "t": 107.81,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 111.43,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 114.73,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 117.93,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 119.81,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 120.26,
+    "blink": true
+   },
+   {
+    "t": 120.85,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 124.1,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 125.25,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 127.47,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 128.02,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 128.57,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 128.95,
+    "expr": "curious"
+   },
+   {
+    "t": 131.17,
+    "expr": "happy"
+   },
+   {
+    "t": 132.55,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   }
+  ]
+ },
+ "c3": {
+  "from": 153.0,
+  "to": 186.31,
+  "skip": [],
+  "cues": [
+   {
+    "t": 153.0,
+    "expr": "neutral"
+   },
+   {
+    "t": 155.5,
+    "expr": "happy"
+   },
+   {
+    "t": 157.25,
+    "expr": "happy",
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 157.60000000000002,
+    "wave": true
+   },
+   {
+    "t": 161.33,
+    "params": {
+     "headZ": 0.3
+    }
+   },
+   {
+    "t": 164.97,
+    "expr": "curious",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 168.33,
+    "expr": "happy",
+    "wave": true
+   },
+   {
+    "t": 171.47,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.9,
+     "headX": 0.25
+    }
+   },
+   {
+    "t": 173.31,
+    "blink": true,
+    "expr": "happy",
+    "params": {
+     "headZ": -0.9,
+     "headX": -0.2
+    }
+   },
+   {
+    "t": 173.76,
+    "blink": true
+   },
+   {
+    "t": 174.1,
+    "params": {
+     "headZ": 0,
+     "headX": 0
+    }
+   },
+   {
+    "t": 177.25,
+    "params": {
+     "headZ": 0.4
+    }
+   },
+   {
+    "t": 178.69,
+    "expr": "shy",
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 181.13,
+    "expr": "happy",
+    "blink": true,
+    "params": {
+     "headZ": 0.8
+    }
+   },
+   {
+    "t": 181.68,
+    "blink": true,
+    "params": {
+     "headZ": -0.8
+    }
+   },
+   {
+    "t": 182.23,
+    "params": {
+     "headZ": 0
+    }
+   },
+   {
+    "t": 182.39,
+    "expr": "curious"
+   },
+   {
+    "t": 184.61,
+    "expr": "happy"
+   },
+   {
+    "t": 186.31,
+    "expr": "shy",
+    "params": {
+     "headZ": 0.35
+    }
+   }
+  ]
+ },
+ "c0": {
+  "from": 0.0,
+  "to": 3.5,
+  "skip": [],
+  "cues": [
+   {
+    "t": 0.0,
+    "expr": "neutral",
+    "params": {
+     "headX": -0.9,
+     "headZ": -0.4,
+     "gazeX": -1,
+     "gazeY": 0.2
+    }
+   },
+   {
+    "t": 0.9,
+    "expr": "happy",
+    "params": {
+     "headX": 0,
+     "headZ": 0.3,
+     "gazeX": 0,
+     "gazeY": 0
+    }
+   },
+   {
+    "t": 1.35,
+    "blink": true
+   },
+   {
+    "t": 2.4,
+    "params": {
+     "headZ": 0
+    }
+   }
+  ]
+ },
+ "t10": {
+  "from": 44.0,
+  "to": 54.0,
+  "skip": [],
+  "sing": true,
+  "moods": [
+   {
+    "t": 44.0,
+    "mood": "bright"
+   },
+   {
+    "t": 49.41,
+    "mood": "hurt"
+   },
+   {
+    "t": 50.6,
+    "mood": "bright"
+   }
+  ],
+  "cues": [
+   {
+    "t": 44.15,
+    "blink": true
+   },
+   {
+    "t": 48.27,
+    "blink": true
+   },
+   {
+    "t": 51.65,
+    "blink": true
+   },
+   {
+    "t": 52.2,
+    "blink": true
+   }
+  ],
+  "mvrig": true,
+  "smileEyes": [
+   [
+    45.45,
+    45.8
+   ],
+   [
+    47.7,
+    48.25
+   ],
+   [
+    53.4,
+    54.0
+   ]
+  ]
+ },
+ "v3a": {
+  "from": 1.75,
+  "to": 20.5,
+  "skip": [
+   [
+    3.95,
+    19.05
+   ]
+  ],
+  "sing": true,
+  "mvrig": true,
+  "moods": [
+   {
+    "t": 1.75,
+    "mood": "playful"
+   },
+   {
+    "t": 3.5,
+    "mood": "playful"
+   },
+   {
+    "t": 5.6,
+    "mood": "playful"
+   },
+   {
+    "t": 7.5,
+    "mood": "playful"
+   },
+   {
+    "t": 9.35,
+    "mood": "playful"
+   },
+   {
+    "t": 12.15,
+    "mood": "playful"
+   },
+   {
+    "t": 16.75,
+    "mood": "playful"
+   },
+   {
+    "t": 19.5,
+    "mood": "anxious"
+   }
+  ],
+  "smileEyes": [
+   [
+    5.05,
+    5.52
+   ],
+   [
+    8.8,
+    9.27
+   ],
+   [
+    16.2,
+    16.67
+   ]
+  ],
+  "cues": [
+   {
+    "t": 3.3,
+    "blink": true
+   },
+   {
+    "t": 7.3,
+    "blink": true
+   },
+   {
+    "t": 11.3,
+    "blink": true
+   },
+   {
+    "t": 15.3,
+    "blink": true
+   },
+   {
+    "t": 19.3,
+    "blink": true
+   }
+  ]
+ },
+ "v3f": {
+  "from": 83.33,
+  "to": 85.17,
+  "skip": [],
+  "sing": true,
+  "mvrig": true,
+  "moods": [
+   {
+    "t": 83.33,
+    "mood": "playful"
+   }
+  ],
+  "smileEyes": [],
+  "cues": []
+ },
+ "v3c1": {
+  "from": 28.0,
+  "to": 60.5,
+  "skip": [
+   [
+    32.56,
+    38.62
+   ],
+   [
+    44.6,
+    48.96
+   ],
+   [
+    53.16,
+    54.98
+   ],
+   [
+    57.75,
+    60.5
+   ]
+  ],
+  "sing": true,
+  "mvrig": true,
+  "moods": [
+   {
+    "t": 28.37,
+    "mood": "bright"
+   },
+   {
+    "t": 32.11,
+    "mood": "bright"
+   },
+   {
+    "t": 35.75,
+    "mood": "bright"
+   },
+   {
+    "t": 39.07,
+    "mood": "bright"
+   },
+   {
+    "t": 42.25,
+    "mood": "gentle"
+   },
+   {
+    "t": 44.15,
+    "mood": "bright"
+   },
+   {
+    "t": 44.9,
+    "mood": "bright"
+   },
+   {
+    "t": 45.81,
+    "mood": "bright"
+   },
+   {
+    "t": 48.27,
+    "mood": "bright"
+   },
+   {
+    "t": 49.41,
+    "mood": "hurt"
+   },
+   {
+    "t": 50.66,
+    "mood": "bright"
+   },
+   {
+    "t": 51.65,
+    "mood": "bright"
+   },
+   {
+    "t": 53.09,
+    "mood": "bright"
+   },
+   {
+    "t": 55.43,
+    "mood": "bright"
+   },
+   {
+    "t": 57.3,
+    "mood": "bright"
+   },
+   {
+    "t": 60.0,
+    "mood": "bright"
+   }
+  ],
+  "smileEyes": [
+   [
+    35.2,
+    35.67
+   ],
+   [
+    41.7,
+    42.17
+   ],
+   [
+    47.72,
+    48.19
+   ],
+   [
+    54.88,
+    55.35
+   ],
+   [
+    59.45,
+    59.92
+   ]
+  ],
+  "cues": [
+   {
+    "t": 28.47,
+    "wave": true
+   },
+   {
+    "t": 30.3,
+    "blink": true
+   },
+   {
+    "t": 34.3,
+    "blink": true
+   },
+   {
+    "t": 38.3,
+    "blink": true
+   },
+   {
+    "t": 39.17,
+    "wave": true
+   },
+   {
+    "t": 42.3,
+    "blink": true
+   },
+   {
+    "t": 46.3,
+    "blink": true
+   },
+   {
+    "t": 50.3,
+    "blink": true
+   },
+   {
+    "t": 54.3,
+    "blink": true
+   },
+   {
+    "t": 58.3,
+    "blink": true
+   }
+  ]
+ },
+ "v3c2": {
+  "from": 103.6,
+  "to": 134.77,
+  "skip": [
+   [
+    111.88,
+    117.48
+   ],
+   [
+    120.26,
+    124.8
+   ],
+   [
+    128.83,
+    130.72
+   ],
+   [
+    133.0,
+    134.77
+   ]
+  ],
+  "sing": true,
+  "mvrig": true,
+  "moods": [
+   {
+    "t": 103.91,
+    "mood": "bright"
+   },
+   {
+    "t": 107.81,
+    "mood": "bright"
+   },
+   {
+    "t": 111.43,
+    "mood": "bright"
+   },
+   {
+    "t": 114.73,
+    "mood": "bright"
+   },
+   {
+    "t": 117.93,
+    "mood": "gentle"
+   },
+   {
+    "t": 119.81,
+    "mood": "bright"
+   },
+   {
+    "t": 120.85,
+    "mood": "bright"
+   },
+   {
+    "t": 121.45,
+    "mood": "bright"
+   },
+   {
+    "t": 124.1,
+    "mood": "bright"
+   },
+   {
+    "t": 125.25,
+    "mood": "hurt"
+   },
+   {
+    "t": 126.5,
+    "mood": "bright"
+   },
+   {
+    "t": 127.47,
+    "mood": "bright"
+   },
+   {
+    "t": 128.95,
+    "mood": "bright"
+   },
+   {
+    "t": 131.17,
+    "mood": "bright"
+   },
+   {
+    "t": 132.55,
+    "mood": "bright"
+   }
+  ],
+  "smileEyes": [
+   [
+    107.26,
+    107.73
+   ],
+   [
+    114.18,
+    114.65
+   ],
+   [
+    119.26,
+    119.73
+   ],
+   [
+    128.4,
+    128.87
+   ]
+  ],
+  "cues": [
+   {
+    "t": 104.01,
+    "wave": true
+   },
+   {
+    "t": 105.3,
+    "blink": true
+   },
+   {
+    "t": 109.3,
+    "blink": true
+   },
+   {
+    "t": 113.3,
+    "blink": true
+   },
+   {
+    "t": 114.83,
+    "wave": true
+   },
+   {
+    "t": 117.3,
+    "blink": true
+   },
+   {
+    "t": 121.3,
+    "blink": true
+   },
+   {
+    "t": 125.3,
+    "blink": true
+   },
+   {
+    "t": 129.3,
+    "blink": true
+   },
+   {
+    "t": 133.3,
+    "blink": true
+   }
+  ]
+ },
+ "v3c3": {
+  "from": 149.81,
+  "to": 186.31,
+  "skip": [
+   [
+    161.78,
+    167.88
+   ],
+   [
+    173.76,
+    178.24
+   ],
+   [
+    182.38,
+    184.16
+   ],
+   [
+    185.95,
+    186.31
+   ]
+  ],
+  "sing": true,
+  "mvrig": true,
+  "moods": [
+   {
+    "t": 149.81,
+    "mood": "gentle"
+   },
+   {
+    "t": 155.6,
+    "mood": "bright"
+   },
+   {
+    "t": 157.55,
+    "mood": "bright"
+   },
+   {
+    "t": 161.33,
+    "mood": "bright"
+   },
+   {
+    "t": 164.97,
+    "mood": "bright"
+   },
+   {
+    "t": 168.33,
+    "mood": "bright"
+   },
+   {
+    "t": 171.47,
+    "mood": "gentle"
+   },
+   {
+    "t": 173.31,
+    "mood": "bright"
+   },
+   {
+    "t": 174.1,
+    "mood": "bright"
+   },
+   {
+    "t": 174.93,
+    "mood": "bright"
+   },
+   {
+    "t": 177.25,
+    "mood": "bright"
+   },
+   {
+    "t": 178.69,
+    "mood": "hurt"
+   },
+   {
+    "t": 179.94,
+    "mood": "bright"
+   },
+   {
+    "t": 181.13,
+    "mood": "bright"
+   },
+   {
+    "t": 182.39,
+    "mood": "bright"
+   },
+   {
+    "t": 184.61,
+    "mood": "bright"
+   }
+  ],
+  "smileEyes": [
+   [
+    157.0,
+    157.47
+   ],
+   [
+    164.42,
+    164.89
+   ],
+   [
+    170.92,
+    171.39
+   ],
+   [
+    176.7,
+    177.17
+   ],
+   [
+    184.06,
+    184.53
+   ]
+  ],
+  "cues": [
+   {
+    "t": 151.3,
+    "blink": true
+   },
+   {
+    "t": 155.3,
+    "blink": true
+   },
+   {
+    "t": 157.65,
+    "wave": true
+   },
+   {
+    "t": 159.3,
+    "blink": true
+   },
+   {
+    "t": 163.3,
+    "blink": true
+   },
+   {
+    "t": 167.3,
+    "blink": true
+   },
+   {
+    "t": 168.43,
+    "wave": true
+   },
+   {
+    "t": 171.3,
+    "blink": true
+   },
+   {
+    "t": 175.3,
+    "blink": true
+   },
+   {
+    "t": 179.3,
+    "blink": true
+   },
+   {
+    "t": 183.3,
+    "blink": true
+   }
+  ]
+ }
+}

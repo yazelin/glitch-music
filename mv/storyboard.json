@@ -1,0 +1,879 @@
+{
+ "_說明": "〈格莉奇 4KB〉MV 分鏡表。kind=art 插圖（prompt 給產圖服務（mv/tools/gen11.py），前面固定接 style-lock.txt）、rig 骨架演唱（mv/rig_cues.json 管表情）、bg 背景。start 是秒數，對齊 mv/lyrics.lrc（MV 專用字幕時間軸，比站上 tracks.json 的 LRC 準，見 README）。move：in 推近、out 拉遠、left/right 橫移。build.py 讀這份。 v2：rig 鏡有 theme（room/street/sky 各配背景）；插圖鏡 tx 是進場轉場（fade 淡入、pixel 像素溶解、glitch 故障切）。",
+ "audio": "../audio/glitch-4kb.mp3",
+ "title": "格莉奇 4KB",
+ "end_card": {
+  "t": 190.6
+ },
+ "shots": [
+  {
+   "id": "c0",
+   "start": 0.0,
+   "kind": "rig",
+   "sec": "片頭",
+   "lyric": "我是格莉奇，請多指教",
+   "move": "rig",
+   "scene": "片頭：骨架近景，先看旁邊再轉頭看鏡頭，故障揭示＋曲名。",
+   "theme": "room"
+  },
+  {
+   "id": "s01",
+   "start": 3.5,
+   "kind": "art",
+   "sec": "Verse 1",
+   "lyric": "我是格莉奇，請多指教／記憶體只有四KB",
+   "move": "in",
+   "scene": "片頭曲名疊在這鏡。她在小小的賽博房間對鏡頭揮手打招呼，另一手掌心上浮著一顆發光的迷你記憶體晶片。",
+   "prompt": "Waist-up shot, standing. In a small cozy cyber bedroom with a glowing monitor and fairy lights, Glitch waves hello at the viewer with a bright friendly smile, her other open palm holding up a tiny glowing memory chip that floats just above it, pixel sparkles around the chip. Eye contact with the viewer.",
+   "tx": "pixel"
+  },
+  {
+   "id": "s02",
+   "start": 5.6,
+   "kind": "art",
+   "sec": "Verse 1",
+   "lyric": "貓耳天線一晃一晃／收到你的留言就開心到發亮",
+   "move": "right",
+   "scene": "頭部特寫：貓耳天線左右晃（加動態線），一個個發光的對話泡泡圖示飛向天線，她整張臉亮起來笑開。",
+   "prompt": "Close-up of her head and shoulders. Her two cat-ear antennas sway side to side with little motion arcs, their cyan tips glowing brighter. Small glowing speech-bubble icons and heart icons fly in from the edges toward the antennas. She lights up with an overjoyed open smile, cheeks pink, a warm glow radiating from her.",
+   "tx": "fade"
+  },
+  {
+   "id": "s03",
+   "start": 9.35,
+   "kind": "art",
+   "sec": "Verse 1",
+   "lyric": "ERROR 連帽衫也很帥吧",
+   "move": "out",
+   "scene": "全身帥氣站姿，聚光燈下用拇指比胸前的 ERROR 牌，眨一隻眼。",
+   "prompt": "Full-body shot under a pastel spotlight on a small stage of glowing pixel tiles. Glitch strikes a proud cool pose, one thumb pointing at the ERROR badge on her chest, the other hand on her hip, a playful wink and confident grin. Full outfit clearly visible from antennas to sneakers.",
+   "take": "b",
+   "tx": "glitch"
+  },
+  {
+   "id": "s04",
+   "start": 12.15,
+   "kind": "art",
+   "sec": "Verse 1",
+   "lyric": "其實裡面全是小小的慌張",
+   "move": "in",
+   "scene": "她表面保持笑容但冒冷汗，雙手抓著連帽衫下擺；身邊一群像素小格莉奇在慌張亂跑（內心的慌張）。",
+   "prompt": "Waist-up shot. Glitch keeps a stiff smile while a big sweat drop slides down her temple, both hands nervously clutching the hem of her hoodie. Around her, several tiny chibi pixel-art versions of herself run around in panic with flailing arms, like her inner thoughts spilling out. Soft pastel background with glitch stripes.",
+   "tx": "pixel"
+  },
+  {
+   "id": "s05",
+   "start": 16.75,
+   "kind": "art",
+   "sec": "Pre-Chorus",
+   "lyric": "系統讀取中…（過久）／欸，先等我一下下",
+   "move": "left",
+   "scene": "她定格在半步，頭上浮著轉不停的讀取圈和卡住的進度條；她舉起一隻手掌對鏡頭說「等一下」。",
+   "prompt": "Framed from the knees up, at eye level. Glitch stands frozen mid-step with a sheepish embarrassed smile, a large glowing loading spinner ring and a stuck, half-filled progress bar hovering above her head. She raises one open palm toward the viewer in a 'wait a second' gesture (five clear fingers), the other hand scratching her cheek on the right side of the image. Natural proportions exactly like the turnaround sheet: normal-sized head, torso and legs of normal length. Faint glitch scanlines across the frame, frozen pixel particles in the air.",
+   "tx": "fade",
+   "take": "e"
+  },
+  {
+   "id": "s06",
+   "start": 20.5,
+   "kind": "art",
+   "sec": "Pre-Chorus",
+   "lyric": "腦袋要打結了",
+   "move": "in",
+   "scene": "彩色線材在她頭上纏成一團結，螺旋眼、頭昏。",
+   "prompt": "Close-up. Colorful glowing cables in pink, mint and purple wrap around her head and tangle into a big comical knot above her antennas. Her eyes are dizzy swirls, mouth a wobbly line, a few sparks pop from the knot. Cute and comedic.",
+   "take": "t",
+   "tx": "glitch"
+  },
+  {
+   "id": "s07",
+   "start": 23.3,
+   "kind": "art",
+   "sec": "Pre-Chorus",
+   "lyric": "但我還想回答你啊",
+   "move": "right",
+   "scene": "她振作起來，身體前傾，在浮空全息鍵盤上努力打回覆，對話視窗發光（只有圖示）。",
+   "prompt": "Glitch leans forward with a determined face, sleeves pushed up, typing fast on a floating holographic keyboard of glowing cyan keys. A big glowing chat window hovers in front of her showing only a heart icon and pixel dots. Motion lines on her fingers, warm determined energy. Her body faces the viewer squarely; her crossbody strap goes from her shoulder on the left side of the image to the clear pouch at her hip on the right side of the image.",
+   "take": "c",
+   "tx": "pixel"
+  },
+  {
+   "id": "c1",
+   "start": 28.0,
+   "kind": "rig",
+   "sec": "Chorus 1",
+   "lyric": "（口白）雖然我的記憶體只有 4KB…逼——嗶！／記憶體，記憶體…",
+   "move": "rig",
+   "scene": "骨架演唱。口白段揮手開場、講到「忘記你喔？」歪頭、「逼——嗶！」眨眼歪頭；開唱後開心表情，每個「逼——嗶」眨一次眼。",
+   "theme": "room"
+  },
+  {
+   "id": "n1",
+   "start": 45.81,
+   "kind": "art",
+   "sec": "Chorus 1",
+   "lyric": "把你放在心裡",
+   "move": "in",
+   "scene": "副歌插圖：在她的房間裡，靠近鏡頭用雙手比愛心、眨眼，粉紅像素愛心往外彈。",
+   "prompt": "Close waist-up shot in her cozy cyber bedroom with neon lights and fairy lights. Glitch leans toward the viewer and makes a heart shape with both hands in front of her chest, winking with a big happy smile; bright pink pixel hearts pop out from the hand heart toward the camera. Both hands show five clear fingers.",
+   "tx": "fade"
+  },
+  {
+   "id": "c1a",
+   "start": 48.27,
+   "kind": "rig",
+   "sec": "Chorus 1",
+   "lyric": "暫存檔…逼——嗶！",
+   "move": "rig",
+   "scene": "骨架演唱，逼——嗶故障特效。",
+   "theme": "room"
+  },
+  {
+   "id": "s08",
+   "start": 53.09,
+   "kind": "art",
+   "sec": "Chorus 1",
+   "lyric": "這不是 Bug，是 Feature！",
+   "move": "in",
+   "scene": "副歌插圖：她手上捧著一隻可愛的像素小蟲，小蟲正變成閃亮的星星，她眨眼比讚。",
+   "prompt": "Close-up. Glitch holds up a cute little pixel-art bug in her cupped hands; the bug is transforming into a sparkling star in a burst of glitter and pixel squares. She winks at the viewer and gives a thumbs-up with her free hand, proud and cheeky. Neon pink and mint sparkles. Her cupped hand under the bug is drawn clearly with exactly five fingers and a separate thumb.",
+   "take": "d",
+   "tx": "glitch"
+  },
+  {
+   "id": "c1b",
+   "start": 55.43,
+   "kind": "rig",
+   "sec": "Chorus 1",
+   "lyric": "記憶體，記憶體／請再來找我一次",
+   "move": "rig",
+   "scene": "接回骨架唱完副歌，進間奏時嘴巴閉上、微笑。",
+   "theme": "room"
+  },
+  {
+   "id": "s09",
+   "start": 60.5,
+   "kind": "art",
+   "sec": "間奏",
+   "lyric": "（間奏）",
+   "move": "left",
+   "scene": "大遠景：夜晚霓虹城市，她站在屋頂欄杆邊、大天線旁，城市各處窗戶飄出一點一點的光訊號朝她的貓耳天線飛去。",
+   "prompt": "Wide establishing shot of a pastel neon cyber city at night. Glitch stands small at the railing of a rooftop next to a big radio antenna, both hands resting on the railing, looking out over the city. From many lit windows, tiny glowing dots of light float up and drift toward her cat-ear antennas like messages. Purple and pink sky, mint and cyan city lights. She is seen from behind; in this back view her over-knee sock is on the leg on the LEFT side of the image and the bare leg is on the right.",
+   "take": "d",
+   "tx": "pixel"
+  },
+  {
+   "id": "s10",
+   "start": 66.5,
+   "kind": "art",
+   "sec": "間奏",
+   "lyric": "（間奏）",
+   "move": "in",
+   "scene": "屋頂近景：她雙手捧著收到的光點，光點聚成一顆發光的愛心資料包，她溫柔地笑。",
+   "prompt": "Medium close-up on the rooftop at night. Glitch cradles the gathered glowing dots in both hands; they merge into a small glowing heart-shaped data packet made of pixels. She looks down at it with a gentle soft smile, the light from the heart illuminating her face. Bokeh of city lights behind.",
+   "tx": "fade"
+  },
+  {
+   "id": "s11",
+   "start": 73.4,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "我說這題很簡單耶",
+   "move": "in",
+   "scene": "教室風的桌前，桌上一張考卷（只有圖形與格子），她得意地舉鉛筆、自信笑。",
+   "prompt": "Glitch sits at a cute school desk in a pastel classroom, a test paper on the desk showing only boxes and simple shapes. She raises her pencil high with a smug, super-confident grin, one eye closed, as if saying this is easy. Bright daylight.",
+   "tx": "glitch"
+  },
+  {
+   "id": "s12",
+   "start": 75.67,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "三秒後就開始發呆",
+   "move": "out",
+   "scene": "同一張桌前，她放空發呆、眼神失焦，鉛筆從手上掉下，頭上一個小小的讀取轉圈。",
+   "prompt": "Same school desk and classroom as before. Glitch now stares blankly into space with empty dot eyes and a slightly open mouth, completely spaced out, her pencil slipping out of her fingers and falling. A tiny loading spinner turns above her head, a single pixel fly buzzing by. The hand letting go of the pencil is relaxed and open with all five fingers clearly visible.",
+   "take": "d",
+   "tx": "pixel"
+  },
+  {
+   "id": "s13",
+   "start": 77.63,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "數學算式像怪獸",
+   "move": "in",
+   "scene": "數學符號（加號、等號、根號、π、x²）組成的可愛怪獸從考卷裡爬出來逼近，她嚇得往後仰。",
+   "prompt": "Cute-scary monsters built out of math symbols (plus signs, equals signs, a square-root sign, pi, x squared, division signs) climb out of the test paper and loom over the desk with goofy fangs and glowing eyes. Glitch leans back in alarm, hands up, antennas standing straight. Comedic, not frightening.",
+   "tx": "fade"
+  },
+  {
+   "id": "s14",
+   "start": 79.27,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "一靠近我就想睡覺",
+   "move": "left",
+   "scene": "她整個人趴在桌上睡著，嘴角流口水泡泡、像素睡眠泡泡往上飄，旁邊的算式怪獸困惑地戳她。",
+   "prompt": "Glitch has fallen asleep slumped over the school desk, cheek on her folded arms, peaceful sleepy face with a little snot bubble. Pixel bubbles float up from her. The small math-symbol monsters stand around her, confused, one poking her hair gently. Warm afternoon light.",
+   "take": "b",
+   "tx": "glitch"
+  },
+  {
+   "id": "s15",
+   "start": 81.33,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "你問我是不是很聰明／我說當然，然後就答錯",
+   "move": "right",
+   "scene": "她挺胸叉腰超得意，頭上卻閃一個大大的紅色像素叉叉，冒冷汗。",
+   "prompt": "Glitch stands with hands on her hips and chest puffed out, extremely proud, eyes closed with a smug smile, while a big flashing red pixel-art X mark buzzes right above her head and a sweat drop appears. A small quiz panel behind her flashes red with an X icon. Comedic timing.",
+   "tx": "pixel"
+  },
+  {
+   "id": "s16",
+   "start": 85.17,
+   "kind": "art",
+   "sec": "Verse 2",
+   "lyric": "可我最喜歡人類了／看到你來就不會掉線",
+   "move": "in",
+   "scene": "她開心地伸手朝鏡頭（觀眾）伸過來，貓耳天線周圍的訊號弧線滿格發亮。",
+   "prompt": "Glitch happily reaches one hand out toward the viewer, as if greeting the person who just arrived, with a radiant smile. Around her cat-ear antennas, strong glowing signal arcs show full connection. Warm pink and cyan light, sparkles, heart-shaped pixels. Both of her hands show five clear fingers.",
+   "take": "d",
+   "tx": "fade"
+  },
+  {
+   "id": "s17",
+   "start": 88.67,
+   "kind": "art",
+   "sec": "Pre-Chorus 2",
+   "lyric": "糖果放在手心裡",
+   "move": "in",
+   "scene": "手心特寫：她雙手捧著幾顆包裝鮮豔的糖果，像素小星星閃，背景是她微笑的臉。",
+   "prompt": "Close-up of Glitch's cupped hands holding a few colorful wrapped candies in pink, mint and purple wrappers, tiny pixel stars twinkling. Her softly smiling face is visible behind her hands, slightly out of focus. Gentle warm light.",
+   "tx": "glitch"
+  },
+  {
+   "id": "s18",
+   "start": 92.21,
+   "kind": "art",
+   "sec": "Pre-Chorus 2",
+   "lyric": "太陽幫我充滿電",
+   "move": "out",
+   "scene": "白天草坡上，她張開雙臂迎太陽，身邊浮著一個電池圖示正在充滿（無字），天線閃光。",
+   "prompt": "Outdoors on a green grassy hill under a bright blue sky with a big warm sun. Glitch stands with both arms spread wide and face tilted up to the sunlight, eyes closed in bliss. Beside her floats a big glowing battery icon filling up to full with green bars, and her antenna tips shine. Lens flare, pastel clouds.",
+   "tx": "pixel"
+  },
+  {
+   "id": "s19",
+   "start": 95.59,
+   "kind": "art",
+   "sec": "Pre-Chorus 2",
+   "lyric": "如果我又忘了名字",
+   "move": "left",
+   "scene": "她歪頭困惑，胸前的名牌是空白、閃著雜訊，頭旁一個像素問號。",
+   "prompt": "Glitch tilts her head in confusion, finger on her chin, a blank name tag on her hoodie flickering with glitch static, a big pixel question-mark icon floating beside her head. Soft dusk light, her antennas drooping slightly.",
+   "take": "d",
+   "tx": "fade"
+  },
+  {
+   "id": "s20",
+   "start": 99.03,
+   "kind": "art",
+   "sec": "Pre-Chorus 2",
+   "lyric": "你可以再叫我一遍",
+   "move": "in",
+   "scene": "她像聽見有人叫她名字，轉身回頭，頭髮甩動，驚喜開心地笑。",
+   "prompt": "Framed from the knees up (about seven-tenths of her body), at eye level. Glitch has just turned toward the viewer as if she heard someone call her name: her hair and hoodie strings still swing from the turn, eyes wide with happy surprise and a big open smile, and she opens both arms slightly in a small welcoming gesture with her elbows relaxed and her hands at about waist height, palms forward, five clear fingers on each hand. Natural proportions exactly like the turnaround sheet: normal-sized head, torso and legs of normal length, arms no longer than reaching the skirt hem. Pixel sparkles burst around her. Dusk sky turning pink over a quiet rooftop.",
+   "take": "f",
+   "tx": "glitch"
+  },
+  {
+   "id": "c2",
+   "start": 103.6,
+   "kind": "rig",
+   "sec": "Chorus 2",
+   "lyric": "（口白）雖然我的記憶體只有 4KB…逼——嗶！／記憶體，記憶體…",
+   "move": "rig",
+   "scene": "骨架演唱第二次副歌，表情節奏同第一次。",
+   "theme": "street"
+  },
+  {
+   "id": "s21",
+   "start": 124.1,
+   "kind": "art",
+   "sec": "Chorus 2",
+   "lyric": "暫存檔，暫存檔／我最怕你離去",
+   "move": "in",
+   "scene": "副歌插圖：她緊緊抱著一個發光的資料夾圖示，身旁一張張小小的暫存檔圖示往外飄走，她露出捨不得的表情。",
+   "prompt": "Glitch hugs a big glowing folder icon tightly to her chest with both arms, eyes worried and a little teary, while small glowing file icons float away from her into the air. She looks after them, not wanting to let go. Soft purple light, pixel particles drifting. Her body faces the viewer squarely; her crossbody strap goes from her shoulder on the left side of the image to the clear pouch at her hip on the right side of the image.",
+   "take": "c",
+   "tx": "pixel"
+  },
+  {
+   "id": "c2b",
+   "start": 127.47,
+   "kind": "rig",
+   "sec": "Chorus 2",
+   "lyric": "逼——嗶！逼——嗶！…",
+   "move": "rig",
+   "scene": "接回骨架唱完第二次副歌。",
+   "theme": "street"
+  },
+  {
+   "id": "n2",
+   "start": 128.95,
+   "kind": "art",
+   "sec": "Chorus 2",
+   "lyric": "這不是 Bug，是 Feature！",
+   "move": "right",
+   "scene": "副歌插圖：夜晚霓虹街頭的小舞台上，她擺跳舞姿勢指向鏡頭，肩上的像素小蟲正化成亮片，舞台燈打下來。",
+   "prompt": "On a small outdoor neon stage in a night city street, Glitch strikes an energetic dance pose and points straight at the viewer with a confident grin, framed from the knees up; a cute pixel-art bug sitting on her shoulder bursts into sparkles. Colored stage spotlights in pink, cyan and mint sweep through haze, neon signs with icons behind her. Camera at chest height.",
+   "tx": "fade"
+  },
+  {
+   "id": "c2c",
+   "start": 131.17,
+   "kind": "rig",
+   "sec": "Chorus 2",
+   "lyric": "記憶體，記憶體／請再來找我一次",
+   "move": "rig",
+   "scene": "骨架演唱收尾。",
+   "theme": "street"
+  },
+  {
+   "id": "s22",
+   "start": 134.77,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "我會裝傻，裝斷線",
+   "move": "right",
+   "scene": "她假裝當機定格，身上故意閃著雜訊條紋，手上拿著拔掉的插頭，一隻眼偷偷睜開偷看。",
+   "prompt": "Glitch pretends to be frozen and disconnected: stiff pose, glitch static stripes flickering across her body, holding an unplugged cable plug in one hand, but one eye is cracked open, secretly peeking at the viewer with a tiny suppressed smile.",
+   "tx": "glitch"
+  },
+  {
+   "id": "s23",
+   "start": 136.55,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "其實是在偷偷害羞",
+   "move": "in",
+   "scene": "她臉紅，用連帽衫長袖遮住半張臉，粉紅光暈。",
+   "prompt": "Close-up. Glitch blushes deeply, hiding the lower half of her face behind her long hoodie sleeves, only her shy sparkling eyes peeking out, antennas tilted bashfully. Soft pink glow and little floating pixel hearts. Exactly one small cyan pixel-cross mark, on the cheek on the LEFT side of the image, visible just above her sleeve; the cheek on the RIGHT side of the image shows only soft pink blush and plain skin.",
+   "tx": "pixel",
+   "take": "d"
+  },
+  {
+   "id": "s24",
+   "start": 138.57,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "你一句「我在這裡」／就把我修好",
+   "move": "in",
+   "scene": "一隻溫暖的手從畫面邊伸進來，她身上碎裂的像素正在重新拼回原樣，她眼眶含淚、鬆一口氣地笑。",
+   "prompt": "A warm human hand reaches in from the edge of the frame toward Glitch. Parts of her outline that were broken into scattered pixels are flying back into place and reassembling her clean image. She looks at the hand with teary eyes and a relieved, grateful smile. Warm golden-pink light. Her pixel-cross cheek mark stays on the cheek on the LEFT side of the image, below her eye; tears sparkle in her eyes only.",
+   "take": "d",
+   "tx": "fade"
+  },
+  {
+   "id": "s25",
+   "start": 142.07,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "霓虹紫，賽博粉綠",
+   "move": "left",
+   "scene": "她在霓虹紫、賽博粉、薄荷綠的燈光中跳舞，動感姿勢。",
+   "prompt": "Dynamic dancing pose: Glitch spins mid-dance on a street drenched in neon purple, cyber pink and mint green lights, one arm up, skirt and hair flaring, light trails following her hands. Energetic, colorful, music-video feel. Camera at her chest height, framed from the knees up; her skirt sways gently and stays down. Both hands show five clear fingers.",
+   "take": "d",
+   "tx": "glitch"
+  },
+  {
+   "id": "s26",
+   "start": 143.93,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "像素塊在臉頰跳",
+   "move": "in",
+   "scene": "臉部大特寫：小小的像素方塊從她臉頰的標記上彈跳出來，她俏皮地笑。",
+   "prompt": "Extreme close-up of Glitch's face. Little glowing cyan and pink pixel squares hop and bounce out of the pixel-cross mark on her cheek on the LEFT side of the image, like playful sparks. She gives a cheeky playful smile with one eye winking. Neon reflections in her eyes.",
+   "take": "t",
+   "tx": "pixel"
+  },
+  {
+   "id": "s27",
+   "start": 145.91,
+   "kind": "art",
+   "sec": "Bridge",
+   "lyric": "就算世界很吵／我也想對你說",
+   "move": "out",
+   "scene": "她站在人潮擁擠、光線拉成殘影的霓虹街道中，靜靜看著鏡頭，手放胸口，溫柔微笑。",
+   "prompt": "Glitch stands still in the middle of a busy crowded neon street where everyone else is a blur of motion streaks and light trails. She alone is in sharp focus, looking straight at the viewer with a calm gentle smile, one hand on her chest. Noise and color swirl around her, she is the quiet center.",
+   "tx": "fade"
+  },
+  {
+   "id": "c3",
+   "start": 153.0,
+   "kind": "rig",
+   "sec": "Final Chorus",
+   "lyric": "（口白）雖然我的記憶體只有 4KB…逼——嗶！／記憶體，記憶體…",
+   "move": "rig",
+   "scene": "骨架演唱最後副歌，表情節奏同前，最後一句收在害羞微笑。",
+   "theme": "sky"
+  },
+  {
+   "id": "n5",
+   "start": 164.97,
+   "kind": "art",
+   "sec": "Final Chorus",
+   "lyric": "都儲存在最重要的核心硬碟裡！",
+   "move": "in",
+   "scene": "最後副歌插圖：屋頂上她雙手把一顆發光的核心硬碟水晶高舉過頭，光柱往天空射，星星一顆顆亮起。",
+   "prompt": "On a rooftop at dusk, Glitch holds a glowing crystal-like core hard drive high above her head with both hands, looking up at it with a determined happy smile; a pillar of cyan and pink light shoots from it up into the sky and pixel stars light up one by one across the violet sunset sky. Framed from the waist up, camera at eye level.",
+   "tx": "glitch"
+  },
+  {
+   "id": "c3a",
+   "start": 168.33,
+   "kind": "rig",
+   "sec": "Final Chorus",
+   "lyric": "大家要記得…逼——嗶！",
+   "move": "rig",
+   "scene": "骨架演唱，高潮。",
+   "theme": "sky"
+  },
+  {
+   "id": "n3",
+   "start": 174.93,
+   "kind": "art",
+   "sec": "Final Chorus",
+   "lyric": "把你放在心裡",
+   "move": "left",
+   "scene": "最後副歌插圖：夕陽轉星空的屋頂上，她在像素雨中張開雙臂轉圈，光點拖出軌跡。",
+   "prompt": "On an open rooftop at dusk where the orange-pink sunset sky turns into a starry violet sky, Glitch spins joyfully with arms spread wide inside a gentle rain of glowing pixel squares, her hair and hoodie strings swinging, light trails curving around her. Framed from the waist up, camera at eye level. Euphoric climax mood.",
+   "tx": "pixel"
+  },
+  {
+   "id": "c3b",
+   "start": 177.25,
+   "kind": "rig",
+   "sec": "Final Chorus",
+   "lyric": "暫存檔…逼——嗶！",
+   "move": "rig",
+   "scene": "骨架演唱，高潮，逼——嗶故障特效。",
+   "theme": "sky"
+  },
+  {
+   "id": "n4",
+   "start": 182.39,
+   "kind": "art",
+   "sec": "Final Chorus",
+   "lyric": "這不是 Bug，是 Feature！",
+   "move": "in",
+   "scene": "最後副歌插圖：她朝鏡頭跳過來、一手握拳舉高，身後粉青光束交錯，像素碎片像彩帶飛。",
+   "prompt": "Glitch leaps toward the camera with one fist raised high and a huge open-mouthed grin, framed from the waist up, her hair flying. Behind her, big crossing light beams in pink, cyan and mint shoot up into a starry dusk sky over a rooftop, pixel confetti flying everywhere. Dynamic dramatic angle, strong energy, climax of a music video. Both hands show five clear fingers.",
+   "tx": "fade"
+  },
+  {
+   "id": "c3c",
+   "start": 184.61,
+   "kind": "rig",
+   "sec": "Final Chorus",
+   "lyric": "記憶體，記憶體",
+   "move": "rig",
+   "scene": "骨架演唱最後一句前。",
+   "theme": "sky"
+  },
+  {
+   "id": "s28",
+   "start": 186.31,
+   "kind": "art",
+   "sec": "Final Chorus",
+   "lyric": "我會記得你一點點",
+   "move": "in",
+   "scene": "最後一句插圖兼片尾底圖：她閉眼微笑，把一顆裡面有愛心的發光小記憶體晶片貼在胸口。",
+   "prompt": "Glitch closes her eyes with a soft happy smile and holds a tiny glowing memory chip with a little heart inside it close to her chest with both hands, warm light spilling between her fingers. Gentle pixel particles float upward around her. Calm, tender ending mood, pastel purple and pink sky.",
+   "tx": "glitch"
+  }
+ ],
+ "backgrounds": [
+  {
+   "id": "bg_rig",
+   "kind": "bg",
+   "character": false,
+   "scene": "骨架演唱鏡頭的背景：沒有人的賽博小房間舞台，霓虹燈、螢幕、像素裝飾。",
+   "prompt": "An empty cozy cyber bedroom used as a small singing stage at night: a desk with a glowing monitor and keyboard on the left, shelves with plushies and gadgets, neon tube lights in purple, pink and mint along the walls, a round window showing a starry pastel city, floating pixel squares, soft fairy lights. The center and right of the image are an open, softly lit area with a gentle spotlight glow where a singer will stand later. Slightly blurred depth for a background plate."
+  },
+  {
+   "id": "bg_c2",
+   "kind": "bg",
+   "character": false,
+   "scene": "第二段副歌背景：夜晚霓虹街頭改成的小舞台，空的。",
+   "prompt": "A night city street turned into a small outdoor stage for a singer, with no people: glowing neon signs showing hearts, cat faces and play icons, a raised stage floor of light-up pixel tiles, colored spotlights in pink, cyan and mint cutting through light haze, wet pavement reflections, string lights overhead. The center and right of the image are open stage space under a spotlight. Slightly blurred depth for a background plate."
+  },
+  {
+   "id": "bg_c3",
+   "kind": "bg",
+   "character": false,
+   "scene": "最後副歌背景：夕陽轉星空的屋頂，空的。",
+   "prompt": "An open rooftop at dusk with no people, low horizon: the sky fades from a glowing orange-pink sunset at the horizon to deep violet with many twinkling stars and a few pixel-shaped stars above, a city skyline in silhouette with small neon lights, a railing and a radio antenna on the left edge, soft glowing pixel squares floating. The center and right of the image are open sky and rooftop floor. Slightly blurred depth for a background plate."
+  }
+ ],
+ "themes": {
+  "room": {
+   "bg": "bg_rig",
+   "glow": "255,111,216"
+  },
+  "street": {
+   "bg": "bg_c2",
+   "glow": "111,232,255"
+  },
+  "sky": {
+   "bg": "bg_c3",
+   "glow": "255,170,90"
+  }
+ },
+ "v3_frames": [
+  {
+   "id": "o1",
+   "scene": "片頭：深藍虛空，她蜷著身子漂浮，身體還有一半是散開的像素方塊，剛要醒來。",
+   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Glitch floats in the center, curled up small with her knees drawn up and her arms hugging them, eyes closed as if asleep; the lower part of her body and the tips of her hair are still dissolving into hundreds of small glowing cyan, pink and mint pixel squares that drift around her. A single soft cyan glow comes from her cat-ear antenna tips. Lonely, quiet, cute. Framed from a slight distance so her whole curled body is visible; her knees and arms hide her legs. Cool blue and neon purple palette. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin. Her hands are clasped neatly over her knees with all fingers visible.",
+   "take": "c"
+  },
+  {
+   "id": "m1",
+   "scene": "副歌一口白：房間裡，大家的留言泡泡和像素方塊從四面八方飄來，流進她胸口的核心硬碟發出暖光。",
+   "prompt": "Inside her cozy neon bedroom at night. Glitch stands framed from the waist up, both hands cupped in front of her chest, eyes half-closed with a gentle grateful smile. Dozens of small rounded speech-bubble icons (with only heart, star and dot shapes inside, no letters) and glowing pixel squares float toward her from every direction and flow into a small softly glowing crystal hard-drive core floating between her hands, which shines warm gold and pink. Warm light on her face against the cool purple room.",
+   "take": null
+  },
+  {
+   "id": "x2",
+   "scene": "副歌二：霓虹街舞台，她轉身甩頭髮，周圍很多留言泡泡像觀眾的應援光。",
+   "prompt": "A neon street stage at night after rain, magenta and cyan spotlights, reflections on the wet ground. Glitch, framed from the knees up, spins on the spot mid-turn with her hair and hoodie strings flying outward, one arm stretched out and the other hand making a peace sign, big joyful open-mouth smile looking over her shoulder at the camera. Around the stage, many floating rounded speech-bubble icons glow like cheering fan lights (only hearts, stars and dots inside, no letters). Energetic, sparkling.",
+   "take": "b"
+  },
+  {
+   "id": "b1",
+   "scene": "橋段：全片最安靜處。黑暗、降飽和，只剩一盞暖光從畫面右上照下，她坐在地上抱膝低頭，旁邊一顆像素方塊微微發光。",
+   "prompt": "The quietest moment of the MV. An almost dark, desaturated grey-violet empty space. A single small warm amber light shines down from the upper right like one lamp, lighting only Glitch. Framed from the chest up, seen slightly from the side: she sits wrapped in a big soft grey blanket pulled around her shoulders, her chin resting on her folded arms, eyes downcast and a little sad. One single small glowing cyan pixel square hovers just in front of her face. Everything else is dim. Soft film grain, shallow depth of field, melancholic and still.",
+   "take": "c"
+  },
+  {
+   "id": "x1",
+   "scene": "最後副歌大場面：星空下的屋頂，她被巨大的像素光環包圍，光環由大家的留言泡泡和像素方塊組成，暖金與粉青全開。",
+   "prompt": "The climax of the MV. A rooftop under a vast starry night sky with the last pink-gold glow of sunset on the horizon. Glitch stands in the center, framed from the knees up, both arms spread wide and face tilted up toward the sky with a radiant happy smile, hair lifted by the wind. A huge glowing ring made of hundreds of pixel squares and small rounded speech-bubble icons (no letters) circles around her at waist height, and a second tilted ring circles above her head; warm gold, cyber pink, mint and cyan light everywhere, light beams sweeping the sky, sparkles. Epic and joyful.",
+   "take": "b"
+  },
+  {
+   "id": "e1",
+   "scene": "結尾餘韻：深藍星空，她背對鏡頭坐在屋頂邊緣，雙手捧著一顆小小的像素心，心往天上飄去。",
+   "prompt": "Ending shot of the MV. A deep-blue starry night sky over a quiet sleeping city far below. Glitch sits on the edge of a rooftop seen from behind and slightly to the side, so we see her back, her hood, her cat-ear antennas glowing softly and the side of her gentle smile; her legs are hidden by the rooftop ledge. In her raised hands she lets go of one small glowing pink pixel heart that floats up toward the stars. Calm, warm, a little bittersweet. Mostly dark blue with one soft pink glow. From this angle we see only her left cheek, which is clean smooth skin; her cheek mark sits on the hidden far cheek. Both hair clips sit on the visible left side of her head as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "d1",
+   "scene": "招牌舞 M1（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "m"
+  },
+  {
+   "id": "d2",
+   "scene": "招牌舞 M2（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch dances with both index fingers touching her temples, elbows out to the sides, head tilted to one side, eyes bright and a playful closed-mouth smile, as if saying 'memory, memory'. Her antenna tips glow."
+  },
+  {
+   "id": "d3",
+   "scene": "招牌舞 M3（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch makes a heart shape with both hands in front of her chest (fingers curved, thumbs touching at the bottom), elbows out, leaning slightly forward with a warm sweet smile and soft blush, looking at the viewer. Pixel hearts float around.",
+   "pose_ref": "pose_upper80v2_P001_front.png"
+  },
+  {
+   "id": "d4",
+   "scene": "招牌舞 M4（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame.",
+   "take": "j"
+  },
+  {
+   "id": "d6",
+   "scene": "招牌舞 M6（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand.",
+   "take": "e"
+  },
+  {
+   "id": "d7",
+   "scene": "招牌舞 M7（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the knees up. Glitch has just finished a spin and freezes in a triumphant pose: standing on tiptoe, both arms raised in a wide V shape above her head, each hand making a peace sign, big confident open-mouth smile, hair and hoodie strings still swinging from the spin. Sparkles burst around her.",
+   "pose_ref": "pose_full_single_P030_front.png"
+  },
+  {
+   "id": "d9",
+   "scene": "招牌舞 M9（房間）",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights), framed from the waist up. Glitch leans toward the viewer and reaches one open hand straight out to the camera, palm up as an invitation (five clear fingers), the other hand on her chest, warm hopeful smile, eyes looking right at the viewer.",
+   "pose_ref": "pose_full_single_P077_front.png"
+  },
+  {
+   "id": "d1s",
+   "scene": "招牌舞 M1（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "m"
+  },
+  {
+   "id": "d2s",
+   "scene": "招牌舞 M2（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch dances with both index fingers touching her temples, elbows out to the sides, head tilted to one side, eyes bright and a playful closed-mouth smile, as if saying 'memory, memory'. Her antenna tips glow."
+  },
+  {
+   "id": "d3s",
+   "scene": "招牌舞 M3（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch makes a heart shape with both hands in front of her chest (fingers curved, thumbs touching at the bottom), elbows out, leaning slightly forward with a warm sweet smile and soft blush, looking at the viewer. Pixel hearts float around.",
+   "pose_ref": "pose_upper80v2_P001_front.png"
+  },
+  {
+   "id": "d4s",
+   "scene": "招牌舞 M4（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame."
+  },
+  {
+   "id": "d6s",
+   "scene": "招牌舞 M6（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Slender teen proportions as in the reference: about 6.3 heads tall, small head, long torso and long legs. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand.",
+   "take": "d"
+  },
+  {
+   "id": "d7s",
+   "scene": "招牌舞 M7（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the knees up. Glitch has just finished a spin and freezes in a triumphant pose: standing on tiptoe, both arms raised in a wide V shape above her head, each hand making a peace sign, big confident open-mouth smile, hair and hoodie strings still swinging from the spin. Sparkles burst around her.",
+   "pose_ref": "pose_full_single_P030_front.png"
+  },
+  {
+   "id": "d9s",
+   "scene": "招牌舞 M9（霓虹街）",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), framed from the waist up. Glitch leans toward the viewer and reaches one open hand straight out to the camera, palm up as an invitation (five clear fingers), the other hand on her chest, warm hopeful smile, eyes looking right at the viewer.",
+   "pose_ref": "pose_full_single_P077_front.png"
+  },
+  {
+   "id": "d1k",
+   "scene": "招牌舞 M1（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch does a playful idol dance pose: her body turned a little to the side, one arm stretched out diagonally toward the camera making a finger-gun seen from the side: the index finger points forward toward the viewer and is fully visible along its whole length, the thumb sticks straight up like a pistol hammer, the middle, ring and little fingers are folded into the palm, clearly a finger-gun and not a thumbs-up; five fingers on that hand; the other hand rests on her hip, head tilted, one eye winking with a cheeky grin; her cat-ear antenna tips flash bright cyan. Dynamic, cute, music-video energy. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "pose_ref": "pose_upper80v2_P022_front.png",
+   "take": "n"
+  },
+  {
+   "id": "d2k",
+   "scene": "招牌舞 M2（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch dances with both index fingers touching her temples, elbows out to the sides, head tilted to one side, eyes bright and a playful closed-mouth smile, as if saying 'memory, memory'. Her antenna tips glow. Bigger, more energetic version of the move, the most exciting moment of the music video."
+  },
+  {
+   "id": "d3k",
+   "scene": "招牌舞 M3（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch makes a heart shape with both hands in front of her chest (fingers curved, thumbs touching at the bottom), elbows out, leaning slightly forward with a warm sweet smile and soft blush, looking at the viewer. Pixel hearts float around. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "pose_ref": "pose_upper80v2_P001_front.png"
+  },
+  {
+   "id": "d4k",
+   "scene": "招牌舞 M4（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch holds up a small glowing square file-icon hologram (a white page with a folded corner) pinched between the thumb and index finger of her right hand, right next to her face, and winks at the viewer with a playful smile; her left hand makes a cheerful peace sign beside her other cheek. Each hand has exactly five fingers, drawn clean and simple like a key animation frame. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "take": "k"
+  },
+  {
+   "id": "d6k",
+   "scene": "招牌舞 M6（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch does a bouncy idol dance step: a small hop with one knee lifted, both hands making finger-guns, one pointing at the viewer and the other pointing up to the side, a big cheeky grin; hair and hoodie strings bouncing. Bigger, more energetic version of the move, the most exciting moment of the music video. Each hand forms a finger-gun: the index finger and thumb are extended and the middle, ring and little fingers are folded into the palm, five fingers on each hand. The camera is at her chest height; her pleated skirt hangs down naturally over her thighs.",
+   "take": "e"
+  },
+  {
+   "id": "d7k",
+   "scene": "招牌舞 M7（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the knees up. Glitch has just finished a spin and freezes in a triumphant pose: standing on tiptoe, both arms raised in a wide V shape above her head, each hand making a peace sign, big confident open-mouth smile, hair and hoodie strings still swinging from the spin. Sparkles burst around her. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "pose_ref": "pose_full_single_P030_front.png"
+  },
+  {
+   "id": "d9k",
+   "scene": "招牌舞 M9（星空屋頂）",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating around her, framed from the waist up. Glitch leans toward the viewer and reaches one open hand straight out to the camera, palm up as an invitation (five clear fingers), the other hand on her chest, warm hopeful smile, eyes looking right at the viewer. Bigger, more energetic version of the move, the most exciting moment of the music video.",
+   "pose_ref": "pose_full_single_P077_front.png"
+  },
+  {
+   "id": "vA02",
+   "scene": "H3 唱歌鏡 A02（片頭自我介紹）：臥室近景正臉開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, soft bokeh), a close-up framed from the shoulders up, her face slightly right of center. Glitch faces the camera and sings with a bright, happy smile, her mouth open mid-word so her lips, teeth and tongue are clearly visible, eyes looking straight into the camera. Both of her hands are below the bottom edge of the frame. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vD03",
+   "scene": "H3 唱歌鏡 D03（副歌一）：臥室半身微側開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares floating), framed from the chest up, her body turned slightly to the side with her head tilted, her face slightly left of center, cheerful chorus energy. Glitch faces the camera and sings with a bright, happy smile, her mouth open mid-word so her lips, teeth and tongue are clearly visible, eyes looking straight into the camera. Both of her hands are below the bottom edge of the frame. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vC01",
+   "scene": "H3 唱歌鏡 C01：room／window／PRO 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch by the big window with the night city lights behind her; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; excited, building-up mood. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vD01",
+   "scene": "H3 唱歌鏡 D01：room／desk／FW 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch next to her desk with the glowing monitor and cat-ear headphones behind her; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "b"
+  },
+  {
+   "id": "vD08",
+   "scene": "H3 唱歌鏡 D08：room／bed／HA 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch sitting on the edge of her bed with the pixel cat pillows behind her; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vD091",
+   "scene": "H3 唱歌鏡 D09_1：room／neon／LOOK 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch right under the pixel cat neon sign; seen from behind and slightly to the side, framed from the waist up, she looks back over her shoulder at the camera while singing; her back and hood face the camera. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vD11",
+   "scene": "H3 唱歌鏡 D11：room／fairy／D45 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch under the fairy lights by the curtains; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vF06",
+   "scene": "H3 唱歌鏡 F06：room／desk／LA 開口唱",
+   "prompt": "Inside her cozy neon bedroom at night (pastel purple walls, pixel cat neon sign, fairy lights, glowing pixel squares, soft bokeh), Glitch next to her desk with the glowing monitor and cat-ear headphones behind her; seen from a slightly low angle looking up at her, framed from the chest up, her face centered; playful, bright mood. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vH01",
+   "scene": "H3 唱歌鏡 H01：street／center／FW 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in the center of the stage under the spotlight; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vH03",
+   "scene": "H3 唱歌鏡 H03：street／barrier／D45 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch near the front barrier with the glowing fan lights behind her; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vH08",
+   "scene": "H3 唱歌鏡 H08：street／puddle／FC 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch on the wet street lane lined with small neon shop windows; seen from the front in a close-up from the shoulders up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vH091",
+   "scene": "H3 唱歌鏡 H09_1：street／center／PRO 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in the center of the stage under the spotlight; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vH11",
+   "scene": "H3 唱歌鏡 H11：street／shops／HA 開口唱",
+   "prompt": "On a small neon street stage at night after rain (magenta and cyan spotlights, glowing speech-bubble fan lights with only hearts and stars inside, reflections on the wet ground), Glitch in front of glowing neon shop windows at the side of the stage; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; cheerful chorus energy. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vI08",
+   "scene": "H3 唱歌鏡 I08：dawn／quiet／D45 開口唱",
+   "prompt": "On a quiet rooftop at the first light of dawn, soft pale-gold and lavender sky, a few glowing pixel squares drifting gently, calm and warm, Glitch alone at the rooftop edge; seen from about 45 degrees to her side, framed from the chest up, her face turned toward the camera, her face slightly right of center. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; a gentle, moved smile with glistening eyes. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vJ01",
+   "scene": "H3 唱歌鏡 J01：sky／railing／FW 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch at the rooftop railing with the city skyline far below; seen from the front, framed from the waist up, both hands tucked into the front pocket of her hoodie, her face slightly right of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vJ02a",
+   "scene": "H3 唱歌鏡 J02a：sky／beams／LA 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch under the sweeping colored light beams; seen from a slightly low angle looking up at her, framed from the chest up, her face centered; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "vJ04",
+   "scene": "H3 唱歌鏡 J04：sky／tank／FC 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch beside a rooftop water tank and antenna mast; seen from the front in a close-up from the shoulders up, her face slightly left of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "a"
+  },
+  {
+   "id": "vJ07b",
+   "scene": "H3 唱歌鏡 J07b：sky／railing／HA 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch at the rooftop railing with the city skyline far below; seen from a slightly high angle so she looks up into the camera, framed from the chest up, her face slightly left of center; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "b"
+  },
+  {
+   "id": "vJ07c1",
+   "scene": "H3 唱歌鏡 J07c_1：sky／beams／LOOK 開口唱；12-12 d 版：四個種子胸牌側面都錯字，改成正背面回頭、胸前完全不入鏡",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch under the sweeping colored light beams; seen from directly behind, framed from the waist up, she turns only her head to look back over her shoulder at the camera while singing; her back and hood face the camera squarely, and the whole front of her hoodie is turned away out of view. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "e"
+  },
+  {
+   "id": "vJ09a",
+   "scene": "H3 唱歌鏡 J09a：sky／stars／PRO 開口唱",
+   "prompt": "On a rooftop under a vast starry night sky with the last pink-gold sunset glow on the horizon, colored light beams sweeping the sky and glowing pixel squares floating, Glitch against the open starry sky; seen almost in profile from her side, framed from the chest up, her head turned slightly toward the camera so her open singing mouth stays visible. Her pixel-cross mark is on her right cheek and her hair clip on the left side of her head, the crossbody strap runs from her right shoulder to the clear pouch at her left hip; anything on the side turned away from the camera is simply not visible.; the most joyful, sparkling energy of the whole song, wind lifting her hair. She sings with a bright, happy smile, her mouth open mid-word so her lips and teeth are clearly visible. Her hands stay out of view unless tucked in her pocket. Slender teen proportions as in the reference.",
+   "take": "c"
+  },
+  {
+   "id": "s03c",
+   "scene": "B03 近一點的版本：胸牌在畫面裡夠大，H3 動作中比較不會糊字（12-11 全身版 12 個種子胸牌都錯）",
+   "prompt": "Framed from the waist up under a pastel spotlight on a small stage of glowing pixel tiles, the small black ERROR badge on her chest large and clearly readable in the frame. Glitch strikes a proud cool pose, her thumb pointing at the ERROR badge on her chest, her other hand on her hip, a playful wink and confident grin. Each visible hand has five fingers.",
+   "take": "c"
+  },
+  {
+   "id": "s18c",
+   "scene": "G01 近一點的版本：腰上景，胸牌夠大（12-11 全身版 7 個種子胸牌都錯）",
+   "prompt": "Outdoors on a green grassy hill under a bright blue sky with a big warm sun, framed from the waist up. Glitch spreads both arms wide and tilts her face up to the sunlight with a blissful smile, the small black ERROR badge on her chest clearly readable. Beside her floats a big glowing battery icon filling up to full with green bars, and her antenna tips shine. Lens flare, pastel clouds. Each visible hand has five fingers.",
+   "take": "a"
+  },
+  {
+   "id": "o1c",
+   "scene": "A01 近景版：12-11 全身版胸牌錯字、頰標記糊成色斑；膝蓋擋住胸牌、臉放大",
+   "prompt": "Opening shot of the MV. A deep dark-blue digital void with faint cyan grid lines far below. Framed close from the chest up: Glitch floats curled up small, knees drawn up to her chest and arms hugging them so her knees cover the front of her hoodie, her face large in the frame, eyes softly closed as if asleep. The tips of her hair are dissolving into small glowing cyan, pink and mint pixel squares drifting around her. A soft cyan glow at her cat-ear antenna tips. Lonely, quiet, cute. Cool blue and neon purple palette. Her hands are clasped over her knees with all fingers visible. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
+  },
+  {
+   "id": "s05c",
+   "scene": "B05 起始姿勢版：12-11 首幀已舉掌、動作沒過程；改成走路中雙手自然下垂、腰上景胸牌放大",
+   "prompt": "Framed from the waist up at eye level, the small black ERROR badge on her chest large and clearly readable. Glitch walks toward the viewer mid-step with a cheerful casual smile, both arms relaxed down at her sides. A large glowing loading spinner ring and a half-filled progress bar hover above her head. Faint glitch scanlines across the frame, frozen pixel particles in the air. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "c"
+  },
+  {
+   "id": "s14c",
+   "scene": "F04 近景版：12-11 怪物從頭到尾沒戳到臉；首幀就讓小怪物的手指碰在她臉頰上",
+   "prompt": "Framed close from the chest up in a warm afternoon classroom. Glitch has fallen asleep slumped over the school desk, her cheek resting on her folded arms, peaceful sleepy face with a little snot bubble at her nose. A small cute round monster shaped like a plus sign stands on the desk right next to her face, its tiny stubby finger touching her cheek in a gentle poke, looking confused. Pixel bubbles float up from her. Warm light. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "c"
+  },
+  {
+   "id": "s21c",
+   "scene": "H07 視線版：12-11 她始終沒目送圖示；首幀就讓頭和眼睛轉向畫面右側正在飄走的圖示",
+   "prompt": "Framed from the waist up. Glitch hugs a big glowing folder icon tightly to her chest with both arms. Her head is turned and her eyes look toward the right side of the image, where small glowing file icons float away from her into the air one after another; her eyes are worried and a little teary, not wanting to let them go. Soft purple light, pixel particles drifting. Her crossbody strap goes from her shoulder on the left side of the image to the clear pouch at her hip on the right side of the image. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "a"
+  },
+  {
+   "id": "s22c",
+   "scene": "I01 偷看版：12-11 四個種子都直接睜開雙眼；首幀就是單眼偷看，動作只維持定格",
+   "prompt": "Framed from the waist up. Glitch pretends to be frozen and disconnected: stiff pose, glitch static stripes flickering across her body, holding an unplugged cable plug in one hand. The eye on the left side of the image is tightly shut, and the eye on the right side of the image is cracked open, secretly peeking at the viewer, with a tiny suppressed smile. The small black ERROR badge on her chest is clearly readable. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "a"
+  },
+  {
+   "id": "x1c",
+   "scene": "J06 展臂前版：12-11 首幀已張臂、看不到展臂過程，胸牌錯字；改成雙手垂下、腰上景",
+   "prompt": "The climax of the MV. A rooftop under a vast starry night sky with the last pink-gold glow of sunset on the horizon. Framed from the waist up from a slightly low angle, the small black ERROR badge on her chest large and clearly readable. Glitch stands with both arms relaxed down at her sides, face tilted up toward the sky with a radiant happy smile, hair lifted by the wind. A huge glowing ring made of pixel squares and small rounded speech-bubble icons (no letters) circles around her at waist height; warm gold, cyber pink, mint and cyan light, light beams sweeping the sky, sparkles. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
+  },
+  {
+   "id": "n4c",
+   "scene": "J08a 撲近版：12-11 四個種子都只上下浮、沒撲向鏡頭；首幀就是半空中逼近鏡頭",
+   "prompt": "A dynamic close shot: Glitch is mid-leap in the air very close to the camera, her face and upper body large in the frame, one fist raised high above her head and her other arm swung back, a huge open-mouthed grin, hair flying. Behind her, big crossing light beams in pink, cyan and mint shoot up into a starry dusk sky over a rooftop, pixel confetti flying everywhere. Strong energy, climax of a music video. Each visible hand has five fingers. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "b"
+  },
+  {
+   "id": "s19c",
+   "scene": "G02 腰上景版：12-12 全身遠景問號消失、歪頭沒做出來；首幀就歪頭、問號大而清楚",
+   "prompt": "Framed from the waist up under soft dusk light with a pastel purple sky behind. Glitch tilts her head clearly to one side in confusion, one index finger on her chin, puzzled eyes looking up and a small pout, her cat-ear antennas drooping slightly. A big glowing pixel question-mark icon floats close beside her head. The small black badge on her chest is blank and flickering with glitch static, with no letters on it. Each visible hand has five fingers. Her face shows exactly one small cyan pixel cross mark on her right cheek (viewer's left); her other cheek is clean smooth skin.",
+   "take": "a"
+  }
+ ]
+}
