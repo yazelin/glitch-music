@@ -2,7 +2,7 @@
 """v3 動畫版合成資料：mv/timeline_v3.json＋lyrics.lrc＋拍點＋卡拉 OK 逐字時間 → mv/build/data3.js（v3.html 讀）。
 H3 片段放在 mv/clips/<鍵>.mp4（選定的那一版，全幀關鍵格方便逐格取）；還沒有的鏡用首幀插圖推鏡代替。
   python3 mv/build_v3.py"""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
@@ -12,7 +12,7 @@ from karaoke import char_times  # noqa: E402
 
 TL = json.load(open(MV / 'timeline_v3.json'))['shots']
 SB = json.load(open(MV / 'storyboard.json'))
-FR = {s['id']: s for s in SB['shots'] + SB.get('backgrounds', []) + SB.get('v3_frames', [])}
+FR = {s['id']: s for s in SB.get('shots', []) + SB.get('backgrounds', []) + SB.get('v3_frames', [])}
 BEATS = json.load(open(MV / 'build' / 'beats.json'))
 B = BEATS['beats']
 DUR = 194.96
@@ -20,7 +20,7 @@ DUR = 194.96
 
 def art(fid):
     """首幀插圖 → mv/art/<id>.webp（1920×1080），已有就沿用。"""
-    t = FR[fid].get('take')
+    t = FR.get(fid, {}).get('take')
     src = MV / 'art' / 'raw' / (f'{fid}-{t}.png' if t else f'{fid}.png')
     out = MV / 'art' / f'{fid}.webp'
     if not src.exists(): return out.exists() and f'art/{fid}.webp' or None   # 首幀還沒產出：合成頁暫用骨架背景
@@ -36,8 +36,9 @@ def art(fid):
 # 歌詞
 lines = []
 for ln in open(MV / 'lyrics.lrc', encoding='utf-8'):
-    if not ln.startswith('[0'): continue
-    m, s = ln[1:9].split(':'); lines.append([int(m) * 60 + float(s), ln[10:].strip()])
+    m = re.match(r'\[(\d+):(\d+(?:\.\d+)?)\](.*)', ln)
+    if not m: continue
+    lines.append([int(m[1]) * 60 + float(m[2]), m[3].strip()])
 L = []
 for i, (t, txt) in enumerate(lines):
     if not txt: continue

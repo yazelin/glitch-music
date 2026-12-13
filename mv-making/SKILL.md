@@ -50,14 +50,17 @@ description: 替一個固定角色做一支日本動畫風的 MV：情緒線與�
 
 ```bash
 git clone https://github.com/yazelin/glitch-music && cd glitch-music
-python3 -m venv .venv-mv && .venv-mv/bin/pip install pillow demucs librosa soundfile
-cd mv && npm install && npx playwright install chromium && cd ..
-uv tool install google-colab-cli && colab usage        # 第一次會要你在瀏覽器登入，最後印出 Current balance
+sudo apt install ffmpeg fonts-noto-cjk python3-venv nodejs npm     # Debian／Ubuntu；ffmpeg 要有 libx264
+python3 -m venv .venv-mv && source .venv-mv/bin/activate            # 之後所有 python3 都是這個環境
+pip install pillow demucs librosa soundfile
+cd mv && npm install && npx playwright install --with-deps chromium && cd ..
+curl -LsSf https://astral.sh/uv/install.sh | sh                     # 已經有 uv 就跳過
+uv tool install google-colab-cli && colab usage                     # 第一次會要你在瀏覽器登入，最後印出 Current balance
 ```
 
-之後的 Python 指令都用 `.venv-mv/bin/python`（下面寫成 `python3`，請自行替換或先 `source .venv-mv/bin/activate`）。
+`colab` 裝在 `~/.local/bin`，不在 `PATH` 上就補進去。整個流程都在同一個 shell 裡做（`source .venv-mv/bin/activate` 之後），`contact.cjs` 會呼叫 `python3` 拼總覽圖，用的也是這個環境。字型不在預設位置時，用環境變數 `FONT`（一般字重）、`FONT_BLACK`（最粗字重）指定 .ttc 路徑。
 
-驗收：`python3 -c "import PIL, demucs, librosa"` 不報錯；`ffmpeg -version`、`node -v`、`colab usage` 都有輸出。
+驗收：`python3 -c "import PIL, demucs, librosa"` 不報錯；`ffmpeg -version | grep -o libx264`、`node -v`、`colab usage` 都有輸出；`ls /usr/share/fonts/opentype/noto/NotoSansCJK-{Regular,Black}.ttc` 兩個都在。
 
 ## 步驟 1：人聲、拍點、逐字時間
 
@@ -74,7 +77,15 @@ python3 mv/tools/asr_words.py mv/build/words.json                               
 - 拍點檔每一拍附 0～1 的強度，合成時特效依強度調輕重，切點對拍。
 - whisper 辨識歌聲錯字很多沒關係，`karaoke.py` 只取時間，字一律用 `lyrics.lrc`。
 
-驗收：`mv/build/beats.json` 的拍數約等於「歌長 × BPM ÷ 60」；`mv/asr_words.json` 的字數接近歌詞字數。
+字幕時間軸 `mv/lyrics.lrc`（合成頁的字幕全部讀這份）：
+
+```bash
+python3 scripts/align_lrc.py mv/build/words.json > mv/build/draft.lrc   # 歌詞讀 tracks.json 第一首（新歌放第一首，或暫時調順序）
+```
+
+草稿是一行一句；stderr 印出每行對到的字數比例，標 `!!` 或 `?.` 的行時間不可靠，要自己聽過再改。再手動整理成 MV 用的版本存成 `mv/lyrics.lrc`：時間格式 `[分:秒.百分秒]`；口白、長句拆成短句；某個時間點要收掉字幕就寫一行只有時間戳的空白行。`align_lrc.py` 把每句提前 0.25 秒，`karaoke.py` 把逐字時間提前 0.15 秒，兩個常數各管各的，看成片時字幕若整體早或晚，調這兩個數。
+
+驗收：`mv/build/beats.json` 的拍數約等於「歌長 × BPM ÷ 60」，拍點是空的就是 librosa 沒抓到節奏，換一個混音版本或手動寫拍點；`mv/asr_words.json` 每筆起訖都不是 0；隨機挑三句，用 `ffplay -ss <秒> audio/<歌>.mp3` 聽，跟 `lyrics.lrc` 時間對得上。
 
 ## 步驟 2：設計（意境、母題、編舞、逐鏡表）
 
@@ -91,13 +102,29 @@ python3 mv/tools/asr_words.py mv/build/words.json                               
 
 - `h3(id, t0, t1, 首幀id, 動作描述(英文), zone, tx, sec, sing=..., speed=..., cam=...)`：一鏡一行。`zone` 是字幕區（bottom、top、left、right、big），`tx` 是進場轉場（fade、pixel、glitch、cut），`sec` 是段落（決定字幕配色）。
 - 看得清臉、正在唱的鏡頭用 `sing=True`（或寫進 `SING_ALT` 的唱歌分段），長鏡切兩段，相鄰兩段的景別、角度、背景角落錯開。
+- 新 MV 全部用 `h3()`。`rig()` 與 `SING_ALT` 是 v1～v4 骨架鏡的遺留：`SING_ALT` 只有在它底下的唱歌分段全部選好時才會取代某個 `rig()` 鏡，沒有骨架鏡時它什麼都不做。長的唱段直接寫成幾筆 `h3(..., sing=True)`。
+- 首幀 id 以 `d` 開頭代表「舞蹈共用片段」：同一張 `d*` 首幀只生一組 H3，多個鏡頭輪流取不同段落。其他首幀的 id 不要用 `d` 開頭。
+- 把 `timeline_v3.py` 裡格莉奇的鏡頭全部換成自己的，`LINES`、`chorus()`、`dance()`、`CUT`、`EARLY` 也都是這首歌專用的。
 - `CUT = {鏡id: (起點秒, 倍速)}`：H3 片段約 4.5 秒、鏡頭常只有 2 秒，非舞蹈鏡要指定從片段哪一秒開始取，讓關鍵動作真的入鏡，倍速最多約 1.5。舞蹈鏡和唱歌鏡從頭取。
 
 ```bash
 python3 mv/tools/timeline_v3.py        # → mv/timeline_v3.json
 ```
 
-驗收：每鏡 t0 等於上一鏡 t1、最後一鏡到歌尾；每個 `frame` 在 `storyboard.json` 的 `v3_frames` 都有對應 id。
+`mv/storyboard.json` 最少要有這些欄位（`shots`、`backgrounds` 是 v1、v2 的資料，新 MV 可以省略）：
+
+```json
+{"audio": "../audio/<歌>.mp3", "title": "<歌名>", "end_card": {"t": <片尾卡出現的秒數>},
+ "v3_frames": [{"id": "o1", "prompt": "<英文提示詞>"}, {"id": "bg1", "prompt": "…", "character": false}]}
+```
+
+`mv/anime_shots.json` 沒有手寫鏡就寫 `{"shots": []}`；有的話，同 id 的手寫版優先，時間軸只會把它的長度拉長。
+
+驗收：`python3 mv/tools/timeline_v3.py` 不報錯（它會檢查每鏡 t0 等於上一鏡 t1）；最後一鏡到歌尾；每個 `frame` 在 `v3_frames` 都有對應 id：
+
+```bash
+python3 -c "import json;t=json.load(open('mv/timeline_v3.json'));f={x['id'] for x in json.load(open('mv/storyboard.json'))['v3_frames']};print('缺首幀定義', sorted({s['frame'] for s in t['shots'] if s['kind']=='h3'}-f))"
+```
 
 ## 步驟 3：畫風鎖定
 
@@ -118,7 +145,7 @@ python3 mv/tools/timeline_v3.py        # → mv/timeline_v3.json
 ```bash
 export CODEX_IMAGE_URL=https://<你的產圖服務>      # 服務規格見 mv/tools/gen11.py 開頭
 export CODEX_IMAGE_KEY=<金鑰>
-python3 mv/tools/gen11.py o1 s01 s02 --parallel 3   # → mv/art/raw/<id>.png 與 <id>.json
+python3 mv/tools/gen11.py o1 s01 s02 --parallel 3   # id 是 v3_frames 的 id（時間軸 frame 欄）→ mv/art/raw/<id>.png 與 <id>.json
 python3 mv/tools/gen11.py s05 --take b              # 重產另一版 → mv/art/raw/s05-b.png；選哪版寫在 v3_frames 該項的 take 欄
 ```
 
@@ -128,7 +155,7 @@ python3 mv/tools/gen11.py s05 --take b              # 重產另一版 → mv/art
 python3 mv/tools/gen11.py o1 s01 --dry-run          # → mv/art/raw/<id>.prompt.json：完整提示詞、參考圖路徑、要存成的檔名
 ```
 
-把 `prompt` 與兩張參考圖（`mv/refs/turnaround.webp`、`mv/refs/rig-front.png`）交給任何能帶參考圖的產圖工具（例如 Codex CLI 的內建產圖、Gemini、ChatGPT 網頁），成品存成 `save_as` 指定的 `mv/art/raw/<id>.png`（1536×1024）。後面的步驟只讀這個檔，不在乎是誰畫的。
+`pose_ref` 指的檔案不在 repo 裡（見下方規則），沒有就把該項的 `pose_ref` 拿掉。把 `prompt` 與兩張參考圖（`mv/refs/turnaround.webp`、`mv/refs/rig-front.png`）交給任何能帶參考圖的產圖工具（例如 Codex CLI 的內建產圖、Gemini、ChatGPT 網頁），成品存成 `save_as` 指定的 `mv/art/raw/<id>.png`（1536×1024）。後面的步驟只讀這個檔，不在乎是誰畫的。
 
 規則：
 
@@ -136,13 +163,22 @@ python3 mv/tools/gen11.py o1 s01 --dry-run          # → mv/art/raw/<id>.prompt
 - 重產一律從提示詞重產，輸出成新版本號，不拿上一版疊改。
 - 唱歌鏡的首幀畫近景或腰上景、開口笑著唱、看鏡頭。胸牌這類字在全身景很容易寫錯，改腰上景把字放大，或換成字不入鏡的角度。
 - 動作太晚才發生的鏡頭，首幀直接畫成動作的起始姿勢。
+- 首幀 1536×1024 會被置中裁成 H3 的 1344×768，也會被裁成 16:9 給合成頁用；重要的東西不要放在最外圈。
+
+換角色時，產圖之外還有兩處寫著格莉奇，要一起改：`mv/tools/h3_specs.py` 的 `STYLE`、`GLITCH`（角色描述）、`COMMON`（限制）、工單裡的 `voice` 與 subject 的 `key`；`mv/tools/h3_audit_prompt.txt` 的正典清單。三處跟 `style-lock.txt` 寫同一套角色規格。`v3_frames` 裡標 `character: false` 的首幀（空景），H3 工單會自動不帶角色描述與角色限制。
 
 驗收（每張都做，不合格就重產）：放大逐項對 `style-lock.txt`：不對稱特徵的方位、配件數量、唯一的字拼對、頭身比、臉跟正面半身是同一個人、每隻看得見的手逐根數到五根、構圖得體。
 
 ## 步驟 5：H3 動畫（Colab）
 
 ```bash
-SEEDS=41,42,43,44 python3 mv/tools/h3_specs.py fixA A01 B05 F04       # → mv/h3/<鍵>_s<種子>/{spec.json, first.png, audio.wav}，清單 mv/h3/fixA.txt
+# 先確認時間軸用到的首幀原圖都在（讀 mv/art/raw/<frame>.png，有 take 欄就讀 <frame>-<take>.png）
+python3 -c "
+import json,pathlib;t=json.load(open('mv/timeline_v3.json'));F={x['id']:x for x in json.load(open('mv/storyboard.json'))['v3_frames']}
+m=[s['frame'] for s in t['shots'] if s['kind']=='h3' and not pathlib.Path('mv/art/raw/%s%s.png'%(s['frame'],'-'+F[s['frame']]['take'] if F.get(s['frame'],{}).get('take') else '')).exists()]
+print('缺原圖', sorted(set(m)))"
+SEEDS=41,42 python3 mv/tools/h3_specs.py batch1 all          # all＝時間軸全部 H3 鏡＋anime_shots.json 裡非 t_ 開頭的手寫鏡
+SEEDS=41,42,43,44 python3 mv/tools/h3_specs.py fixA A01 B05   # 指定鏡 id（舞蹈鏡用首幀 id）→ mv/h3/<鍵>_s<種子>/{spec.json, first.png, audio.wav}，清單 mv/h3/fixA.txt
 SESSION=h3mvA bash mv/tools/run_h3_mv.sh mv/h3/fixA.txt                # → 每個資料夾多出 clip.mp4；log 在 mv/h3/fixA.log
 ```
 
@@ -150,7 +186,10 @@ SESSION=h3mvA bash mv/tools/run_h3_mv.sh mv/h3/fixA.txt                # → 每
 - 唱歌鏡（`sing`）會把人聲從鏡頭開始前 0.1 秒切一段寫成 `audio.wav` 一起送上去，H3 生成的嘴型就跟著唱。
 - 種子：一般鏡 2 個、舞蹈鏡 3 個；稽核後要重跑的鏡 4 個。
 - `run_h3_mv.sh` 依序試 G4、H100、A100、L4，開到哪台就整批在那台跑；全部分不到就隔 10 分鐘再輪，最多 `ROUNDS` 輪（預設 6）。不管成功、失敗、中斷都會關機，log 記開始與結束的運算單元餘額。
+- 片段長度由時間軸算：取段起點（`CUT` 的第一個數）＋鏡長 × 倍速＋0.6 秒，最少 4 秒。
 - 同一個帳號同時最多開兩台；兩批並行時 `SESSION` 要不同名。
+- Colab 機器要從 Hugging Face 下載約 55 GB 權重，裝好約 20～30 分鐘，費用照算。權重是公開的不用金鑰；遇到限流，在 `mv/tools/colab/cloud/vm/setup_h3.py` 執行下載前設 `HF_TOKEN` 環境變數再重跑。下載紀錄在 log 裡。
+- 重跑同一個鍵與種子前，先刪掉舊的 `mv/h3/<鍵>_s<種子>/clip.mp4`，不然 log 的「成品 N / N」會把舊檔算進去。
 - 費用參考：格莉奇 MV A100 一批 53 段約 4.2 小時、L4 一批 28 段約 4.8 小時；全片從 536.40 用到 246.32 單元。
 
 驗收：log 最後一行是 `[結束] … 成品 N / N`、`[關機] 完成` 且 `Active assignments: 0`；每個 `mv/h3/<鍵>_s<種子>/clip.mp4` 存在。開機沒成功時先 `colab sessions` 確認沒有殘留機器。
@@ -192,7 +231,7 @@ FPS=4 python3 mv/tools/used_windows.py /tmp/used A01 B05   # 只抽成片實際�
 
 ```bash
 python3 -m http.server 8792 &                                         # repo 根目錄
-PAGE=v3.html OUT=mv/my-mv.mp4 node mv/tools/render.cjs                # 整首約 30 分鐘；1920×1080、30fps、H.264＋AAC
+PAGE=v3.html OUT=mv/my-mv.mp4 node mv/tools/render.cjs                # 整首約 30 分鐘；1920×1080、30fps、H.264＋AAC；音訊讀 storyboard.json 的 audio（或環境變數 AUDIO）
 PAGE=v3.html OUT=mv/preview.mp4 node mv/tools/render.cjs 28 40        # 只出 28～40 秒預覽
 ```
 
@@ -203,17 +242,38 @@ PAGE=v3.html OUT=mv/preview.mp4 node mv/tools/render.cjs 28 40        # 只出 2
 
 驗收（每次出片都做）：
 
-- 抽 5 個以上時間點，成片那一格跟 `mv/clips/<鍵>.mp4` 同一時刻並排比，確認畫面真的在動、取到的是對的段落。
+- `render.cjs` 結束碼不是 0 就是失敗（頁面錯誤或 ffmpeg 出錯）。成功後 `ffprobe` 看成片有影像軌與音軌、長度等於歌長。
+- 抽 5 個以上時間點，成片那一格跟 `mv/clips/<鍵>.mp4` 同一時刻並排比，確認畫面真的在動、取到的是對的段落。對應公式：成片第 t 秒 → 片段第 `(t - 鏡頭t0) × 倍速 + 0.05 + off` 秒（`off` 在 `mv/build/data3.js` 每鏡的欄位裡）；預覽片的 0 秒是預覽起點。
+- 光敏：合成頁只管得到自己加的特效，H3 片段本身的閃動要看成片。用 `ffmpeg -i <成片> -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG -f null -` 看每格平均亮度，找一秒內亮暗大幅來回超過 3 次的地方。
 - 總覽圖：`PAGE=v3.html node mv/tools/contact.cjs mv/contact-sheet.webp`，一眼看每鏡有沒有錯。
 - 從頭看一次，對照逐鏡表逐鏡打勾。
 
 ## 步驟 9：縮圖與上傳資料
 
 ```bash
-python3 mv/tools/thumbnail.py s26            # → mv/thumbnail.jpg（字用字型排，不讓模型畫）
+THUMB_L1=格莉奇 THUMB_L2=4KB python3 mv/tools/thumbnail.py s26   # 底圖讀 mv/art/<id>.webp（build_v3.py 產的）→ mv/thumbnail.jpg；字用字型排，不讓模型畫
 ```
 
 YouTube 標題、說明、標籤照 `mv/youtube.md` 的格式寫。上傳前要作者點頭。
+
+## 換歌、換角色要改的地方（一次列完）
+
+下面這些寫的是〈格莉奇 4KB〉的內容，做新的 MV 要逐項換掉：
+
+| 位置 | 內容 |
+| --- | --- |
+| `mv/storyboard.json` | `audio`、`title`、`end_card.t`、`v3_frames` |
+| `mv/v3.html` 第 5、37～39 行 | 頁面標題、片頭卡副標、角標（歌名與作者）、片尾卡文字與網址 |
+| `mv/v3.js` 的 `grade()` | 段落調色的秒數（橋段降飽和、最後副歌暖金） |
+| `mv/v3.js` 白光炸開那段（`153.0`） | 最後副歌開場的全畫面白閃秒數 |
+| `mv/v3.js` 的 `PAL`、`KEYS` | 各段字幕配色；字幕重點詞（放大、換字型的詞） |
+| `mv/v3.js` 的 `capacity()` 與片頭亂碼 `name` | 容量條 HUD 的秒數、片頭亂碼拼出的歌名 |
+| `mv/build_v3.py` | 爆閃詞（`逼——嗶`）、`RIGSEG`、`THEMES` 的背景（只有骨架鏡用到） |
+| `mv/tools/timeline_v3.py` | 全部鏡頭、`CUT`、`EARLY` |
+| `mv/tools/h3_specs.py`、`mv/tools/h3_audit_prompt.txt` | 角色描述與正典清單（見步驟 4） |
+| `mv/tools/thumbnail.py` | `THUMB_L1`、`THUMB_L2` 與底圖 id |
+
+改完用 `python3 -m http.server 8792` 開 `http://localhost:8792/mv/v3.html`，拖到片頭、每段副歌開頭、片尾各看一次。
 
 ## 舊版做法（v1～v4，可略過）
 

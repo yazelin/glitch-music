@@ -77,7 +77,7 @@ def b64(path):
 
 def shots():
     sb = json.load(open(ROOT / "storyboard.json", encoding="utf-8"))
-    return {s["id"]: s for s in sb["shots"] + sb.get("backgrounds", []) + sb.get("v3_frames", []) if s.get("prompt")}
+    return {s["id"]: s for s in sb.get("shots", []) + sb.get("backgrounds", []) + sb.get("v3_frames", []) if s.get("prompt")}
 
 
 def gen(sid, take, dry=False):

@@ -9,7 +9,8 @@ from PIL import Image
 
 MV = Path(__file__).resolve().parents[1]
 W, H = 1344, 768
-SB = {s['id']: s for s in json.load(open(MV / 'storyboard.json'))['shots'] + json.load(open(MV / 'storyboard.json')).get('backgrounds', [])}
+_SB = json.load(open(MV / 'storyboard.json'))
+SB = {s['id']: s for s in _SB.get('shots', []) + _SB.get('backgrounds', [])}
 SHOTS = {s['id']: s for s in json.load(open(MV / 'anime_shots.json'))['shots']}
 SB.update({f['id']: f for f in json.load(open(MV / 'storyboard.json')).get('v3_frames', [])})
 # v3 時間軸的 H3 鏡：同一張舞蹈首幀（d*）只生一組，剪接時不同鏡取同一段的不同位置
@@ -17,7 +18,8 @@ _TL = json.load(open(MV / 'timeline_v3.json'))
 for t in _TL['shots'] + _TL.get('sing_alt', []):
     if t['kind'] != 'h3': continue
     key = t['frame'] if t['frame'].startswith('d') else t['id']
-    dur = max(t['t1'] - t['t0'] + 0.6, 4.0) / t.get('speed', 1.0)
+    # 合成頁從片段的 clip_a 秒起、以 speed 倍速取 (t1-t0)*speed 秒（build_v3.py、v3.js），片段至少要這麼長，再留 0.6 秒轉場餘裕
+    dur = max(t.get('clip_a', 0.0) + (t['t1'] - t['t0']) * t.get('speed', 1.0) + 0.6, 4.0)
     if key in SHOTS: SHOTS[key]['dur'] = max(SHOTS[key]['dur'], dur); continue
     SHOTS[key] = {'id': key, 'frame': t['frame'], 'dur': round(dur, 2), 'seeds': [11, 12, 13] if key.startswith('d') else [11, 12],
                   'sing': (t['t0'] - 0.1) if t.get('sing') else None, 'camera': t['cam'],
@@ -55,6 +57,7 @@ if ids == ['all']: ids = [k for k in SHOTS if not k.startswith('t_')]
 out = []
 for sid in ids:
     s = SHOTS[sid]
+    s.setdefault('has_glitch', SB.get(s['frame'], {}).get('character', True) is not False)   # 首幀標 character: false＝空景，不帶角色
     dur = max(4.0, s['dur'])
     for seed in ([int(x) for x in os.environ['SEEDS'].split(',')] if os.environ.get('SEEDS') else s['seeds']):
         d = MV / 'h3' / f'{sid}_s{seed}'; d.mkdir(parents=True, exist_ok=True)
