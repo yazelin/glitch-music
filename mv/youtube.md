@@ -12,6 +12,10 @@
 格莉奇的第一支 MV。
 她的記憶體只有 4KB，常常讀取太久、算式一看就想睡，可是每一則留言她都想記住。
 
+▍Larch 推廣連結
+用我的推廣連結註冊 Larch，我們各得 50 松果幣：
+https://larch.ink/?invite=hrpi7cvc
+
 ▍聽完整首歌、看動態歌詞
 格莉奇音樂站：https://yazelin.github.io/glitch-music/
 格莉奇 OS：https://yazelin.github.io/ai-brain-site/
